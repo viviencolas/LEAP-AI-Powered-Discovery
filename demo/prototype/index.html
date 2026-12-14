@@ -20,7 +20,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .card{background:white;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
 .label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
 .balance{font-size:44px;font-weight:800;margin:4px 0 2px;letter-spacing:-1px}
-.alert{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin-top:10px}
+.alert{background:#fbf3f1;color:var(--warn);border:1px solid #f0d9d4;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin-top:10px}
 .ok-badge{display:none;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin-top:10px}
 .btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
 .btn.primary{background:var(--accent);color:white}
@@ -35,6 +35,8 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .sim{font-size:14px;line-height:1.7;margin-top:8px}
 .sim div{opacity:0;transform:translateY(6px);transition:all .35s}
 .sim div.show{opacity:1;transform:none}
+.sim div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0}
+.sim .k{color:var(--muted)}
 .small{font-size:13px;color:var(--muted);line-height:1.5}
 .spacer{flex:1}
 </style>
@@ -50,8 +52,8 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
       <span class="label">Solde du badge</span>
       <div class="balance" id="balance">3,20 €</div>
       <span class="small">Restaurant · Toulouse Usine Aéro</span>
-      <div class="alert" id="low"><span aria-hidden="true">⚠</span><span>Solde bas : vous risquez d’être refusé en caisse ce midi (plateau moyen 8,90 €).</span></div>
-      <div class="ok-badge" id="okbadge"><span aria-hidden="true">✓</span><span id="okbadge-text">Recharge auto activée</span></div>
+      <div class="alert" id="low"><span>Solde bas : vous risquez d’être refusé en caisse ce midi (plateau moyen 8,90 €).</span></div>
+      <div class="ok-badge" id="okbadge"><span id="okbadge-text">Recharge auto activée</span></div>
       <button class="btn primary" id="cta" data-go="s2">Activer la recharge automatique</button>
     </div>
     <div class="card">
@@ -91,10 +93,10 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
     <div class="card">
       <span class="label">Et ce midi ?</span>
       <div class="sim" id="sim">
-        <div>🧾 Plateau : 8,90 € · solde : 3,20 €</div>
-        <div id="sim2">⚡ Recharge automatique : +20,00 €</div>
-        <div>✅ Paiement accepté</div>
-        <div id="sim4">💳 Nouveau solde : 14,30 €</div>
+        <div><span class="k">Plateau</span>8,90 € · solde 3,20 €</div>
+        <div id="sim2"><span class="k">Recharge automatique</span>+20,00 €</div>
+        <div><span class="k">Paiement</span>accepté</div>
+        <div id="sim4"><span class="k">Nouveau solde</span>14,30 €</div>
       </div>
       <button class="btn ghost" id="simulate">Simuler un passage en caisse</button>
     </div>
@@ -112,8 +114,8 @@ function update(){
   const txt=`Quand votre solde passe sous ${state.seuil} €, nous rechargeons ${state.montant} €`;
   document.getElementById('explain').textContent=`${txt} sur votre carte. Jamais plus de 100 € par mois.`;
   document.getElementById('rule').textContent=`${txt}.`;
-  document.getElementById('sim2').textContent=`⚡ Recharge automatique : +${fmt(state.montant)}`;
-  document.getElementById('sim4').textContent=`💳 Nouveau solde : ${fmt(3.2+state.montant-8.9)}`;
+  document.getElementById('sim2').innerHTML=`<span class="k">Recharge automatique</span>+${fmt(state.montant)}`;
+  document.getElementById('sim4').innerHTML=`<span class="k">Nouveau solde</span>${fmt(3.2+state.montant-8.9)}`;
 }
 function resetSim(){document.querySelectorAll('#sim div').forEach(d=>d.classList.remove('show'));}
 document.getElementById('simulate').addEventListener('click',()=>{resetSim();document.querySelectorAll('#sim div').forEach((d,i)=>setTimeout(()=>d.classList.add('show'),300+i*500));});

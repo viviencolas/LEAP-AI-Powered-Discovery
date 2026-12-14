@@ -45,7 +45,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
 .btn.primary{background:var(--accent);color:white}
 .btn.primary:disabled{background:#9fb8ae;cursor:default}
 .btn.ghost{background:white;border:1px solid var(--line);color:var(--text)}
-.check{font-size:44px;text-align:center;margin:8px 0}
+.check{text-align:center;margin:6px 0 10px}.check span{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:26px;font-weight:700}
 .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
 .row:last-child{border-bottom:0}
 .spacer{flex:1}
@@ -77,7 +77,7 @@ body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:ce
   <section class="screen" id="s3" aria-label="Confirmation">
     <div class="top"><h1>Réservé</h1></div>
     <div class="card">
-      <div class="check" aria-hidden="true">✅</div>
+      <div class="check" aria-hidden="true"><span>✓</span></div>
       <div class="row"><span>Jour</span><strong id="c-day">Mardi</strong></div>
       <div class="row"><span>Plat</span><strong id="c-dish">—</strong></div>
       <div class="row"><span>Retrait</span><strong>12:00 – 13:30 · comptoir rapide</strong></div>
