@@ -398,6 +398,22 @@ a{color:var(--poppy)}a:hover{color:#d63a4e}
 .footer{color:var(--muted);border-top-color:rgba(225,221,216,.7)}
 @media(max-width:790px){.layout{display:block}.sidebar{background:white}}
 </style>
+<style id="sobre">
+/* Encadrés sobres : bordure fine neutre, fond légèrement teinté ; la couleur d'accent passe par l'étiquette, jamais par une barre latérale. */
+.notebox,.milestone,.contract,.expected,.exercise{border:1px solid #e1ddd8!important;border-radius:16px;box-shadow:none}
+.notebox{background:#fdf8f7}.milestone{background:#f6faf7}.contract{background:#fdfaf3}.expected{background:#f8f6f3}.exercise{background:#f8f6f3}
+.notebox>strong,.notebox>p:first-child>strong:first-child,.milestone>strong,.contract>strong,.expected>strong{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-bottom:4px}
+.notebox>strong,.notebox>p:first-child>strong:first-child{color:var(--poppy)}
+.milestone>strong{color:#1f6a3a}.contract>strong{color:#7a5200}.expected>strong{color:var(--muted)}
+html:not([data-mon-setup]) [data-setup]{border-left:0!important;padding-left:0}
+html:not([data-mon-setup]) tr[data-setup]>td:first-child{border-left:0!important}
+html:not([data-mon-setup]) [data-setup]:not(tr):not(table)::before,html:not([data-mon-setup]) tr[data-setup]>td:first-child::before{display:inline-block;margin-bottom:4px;padding:2px 8px;border:1px solid #e1ddd8;border-radius:999px;background:#f8f6f3;color:var(--muted);font-weight:600;letter-spacing:.08em}
+/* Pas de halo coloré : ombres neutres et discrètes */
+.topright a:last-child,.button.primary,.floating,.copy-btn{box-shadow:none}
+.codewrap{box-shadow:0 1px 2px rgba(60,60,67,.06)}
+.hint{border:1px solid #e1ddd8;background:#fbfaf8}.hint[open]{background:#f8f6f3}.hint summary{color:var(--ink)}
+.setup-picker{box-shadow:none}
+</style>
 <script>try{var m=localStorage.getItem("leap-m18-outil");document.documentElement.classList.add("setup-js");if(m==="chat"||m==="agent")document.documentElement.setAttribute("data-mon-setup",m);}catch(e){document.documentElement.classList.add("setup-js");}</script>
 </head><body data-store="leap-m18-discovery-v1">
 <a class="skip" href="#main">Aller au contenu</a>
