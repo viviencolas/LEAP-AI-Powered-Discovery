@@ -95,6 +95,43 @@ TICKETS = [
     ("T-2072", "2026-11-19", "S3", "mail", "Restauration", "Créneau atelier", "Relance de notre demande de créneau de retrait à 11h15 pour les équipes postées."),
 ]
 
+# Suivi saisi par le support de niveau 1 : priorité, statut, date de clôture.
+# Volontairement imparfait (allergènes en priorité basse, suggestions fermées sans suite).
+SUIVI_TICKETS = {
+    "T-2041": ("Normale", "Fermé sans suite", "2026-09-30"),
+    "T-2042": ("Normale", "Résolu", "2026-09-30"),
+    "T-2043": ("Basse", "Fermé sans suite", "2026-10-03"),
+    "T-2044": ("Haute", "Résolu", "2026-11-03"),
+    "T-2045": ("Haute", "Résolu", "2026-11-03"),
+    "T-2046": ("Haute", "Résolu", "2026-11-03"),
+    "T-2047": ("Urgente", "Résolu", "2026-10-09"),
+    "T-2048": ("Haute", "Résolu", "2026-11-03"),
+    "T-2049": ("Haute", "Résolu", "2026-11-03"),
+    "T-2050": ("Normale", "Résolu", "2026-10-13"),
+    "T-2051": ("Haute", "Résolu", "2026-11-03"),
+    "T-2052": ("Haute", "Résolu", "2026-11-03"),
+    "T-2053": ("Basse", "Fermé sans suite", "2026-10-16"),
+    "T-2054": ("Haute", "Résolu", "2026-11-03"),
+    "T-2055": ("Haute", "Résolu", "2026-11-03"),
+    "T-2056": ("Normale", "Résolu", "2026-10-22"),
+    "T-2057": ("Basse", "Fermé sans suite", "2026-10-22"),
+    "T-2058": ("Normale", "Résolu", "2026-10-27"),
+    "T-2059": ("Haute", "Résolu", "2026-11-03"),
+    "T-2060": ("Normale", "En cours", ""),
+    "T-2061": ("Normale", "Résolu", "2026-10-31"),
+    "T-2062": ("Basse", "Fermé sans suite", "2026-10-30"),
+    "T-2063": ("Normale", "Fermé sans suite", "2026-11-04"),
+    "T-2064": ("Normale", "Résolu", "2026-11-05"),
+    "T-2065": ("Basse", "Ouvert", ""),
+    "T-2066": ("Basse", "Résolu", "2026-11-06"),
+    "T-2067": ("Basse", "Ouvert", ""),
+    "T-2068": ("Basse", "Ouvert", ""),
+    "T-2069": ("Normale", "En cours", ""),
+    "T-2070": ("Normale", "Résolu", "2026-11-18"),
+    "T-2071": ("Basse", "Ouvert", ""),
+    "T-2072": ("Normale", "En cours", ""),
+}
+
 AVIS = [
     ("A01", "Google Play", "2026-09-30", 3, "3.1.4", "Lea_N", "Pratique mais", "Pratique pour voir le menu. Par contre j'aimerais une recharge automatique du badge, je me fais refuser en caisse régulièrement."),
     ("A02", "App Store", "2026-10-01", 3, "3.1.4", "pierre.b", "Heure limite trop tôt", "La précommande ferme à 10h30, beaucoup trop tôt pour des gens en réunion toute la matinée."),
@@ -225,7 +262,8 @@ def usage_jours():
 if __name__ == "__main__":
     ecrire("verbatims-enquete.csv", ["id", "date", "site", "profil", "score_nps", "commentaire"], VERBATIMS)
     ecrire("tickets-support.csv",
-           ["id", "date", "site", "canal", "categorie_initiale", "objet", "message"], TICKETS)
+           ["id", "date", "site", "canal", "categorie_initiale", "priorite", "statut", "date_cloture", "objet", "message"],
+           [t[:5] + SUIVI_TICKETS[t[0]] + t[5:] for t in TICKETS])
     ecrire("avis-stores.csv",
            ["id", "store", "date", "note", "version", "auteur", "titre", "texte"], AVIS)
     usage_sites()
