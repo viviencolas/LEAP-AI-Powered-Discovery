@@ -7,7 +7,8 @@ Le matériau commun du module M18 : tous les participants travaillent sur les m�
 ## Commencer par
 
 1. [`contexte-tablee.md`](contexte-tablee.md) : le produit, les sites, la chronologie, la question de la mission.
-2. [`pack-complet.md`](pack-complet.md) : **toutes les sources dans un seul fichier** (environ 6 000 mots). C'est le fichier à joindre dans ChatGPT ou Claude, surtout avec une offre gratuite.
+2. [`../explorateur/index.html`](../explorateur/index.html) : l'**explorateur**, une vue par source (entretiens, verbatims, tickets façon CRM, avis façon fiche de store, tableau de bord d'usage, veille), avec recherche, filtres et exports CSV. Il fonctionne ouvert en local comme sur GitHub Pages.
+3. [`pack-complet.md`](pack-complet.md) : **toutes les sources dans un seul fichier** (environ 6 000 mots). C'est le fichier à joindre dans ChatGPT ou Claude, surtout avec une offre gratuite.
 
 ## Les sources
 
@@ -15,7 +16,7 @@ Le matériau commun du module M18 : tous les participants travaillent sur les m�
 |---------|------|--------|--------------|
 | [`entretiens/`](entretiens/) | Transcriptions d'entretiens (Markdown) | 5 entretiens, novembre 2026 | `E1-01` … `E5-16` |
 | [`verbatims-enquete.csv`](verbatims-enquete.csv) | Question ouverte de l'enquête de satisfaction T3 | 40 réponses | `V01` … `V40` |
-| [`tickets-support.csv`](tickets-support.csv) | Tickets du support, avec la catégorie saisie par le niveau 1 | 32 tickets | `T-2041` … `T-2072` |
+| [`tickets-support.csv`](tickets-support.csv) | Tickets du support, avec la catégorie, la priorité et le statut saisis par le niveau 1 | 32 tickets | `T-2041` … `T-2072` |
 | [`avis-stores.csv`](avis-stores.csv) | Avis App Store et Google Play | 34 avis | `A01` … `A34` |
 | [`usage-hebdo-sites.csv`](usage-hebdo-sites.csv) | Indicateurs hebdomadaires par site, semaines 40 à 47 | 32 lignes | `U-SITES` |
 | [`usage-app-hebdo.csv`](usage-app-hebdo.csv) | Santé de l'application : versions, rechargements, déconnexions, avis | 8 lignes | `U-APP` |
@@ -34,11 +35,12 @@ Le matériau commun du module M18 : tous les participants travaillent sur les m�
 
 ## Régénérer les fichiers
 
-Les CSV sont produits par [`../outils/generer_donnees.py`](../outils/generer_donnees.py) et le pack par [`../outils/construire_pack.py`](../outils/construire_pack.py). Si vous modifiez une source, relancez les deux scripts :
+Les CSV sont produits par [`../outils/generer_donnees.py`](../outils/generer_donnees.py), le pack par [`../outils/construire_pack.py`](../outils/construire_pack.py) et les données de l'explorateur par [`../outils/construire_explorateur.py`](../outils/construire_explorateur.py). Si vous modifiez une source, relancez les trois scripts :
 
 ```bash
 python3 outils/generer_donnees.py
 python3 outils/construire_pack.py
+python3 outils/construire_explorateur.py
 ```
 
 ## En mission réelle

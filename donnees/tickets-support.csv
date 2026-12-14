@@ -1,33 +1,33 @@
-id,date,site,canal,categorie_initiale,objet,message
-T-2041,2026-09-29,S3,borne,Paiement,Passage refusé en caisse,"Bonjour, mon badge a été refusé en caisse ce midi pour solde insuffisant alors que je pensais avoir rechargé. J'ai dû ressortir de la file pour aller à la borne. Est-il possible d'être prévenu avant ?"
-T-2042,2026-09-30,S1,app,Restauration,Précommande annulée,Ma précommande de ce jour a été annulée à 11h52 avec le motif « plat indisponible ». J'ai été remboursé mais il ne restait plus rien au comptoir. C'est la deuxième fois.
-T-2043,2026-10-02,S4,mail,Application,Commander la veille,Est-il prévu de pouvoir précommander la veille ? Le matin je suis en rendez-vous client et je rate toujours l'heure limite.
-T-2044,2026-10-06,S1,app,Paiement,Rechargement Apple Pay impossible,"Depuis la mise à jour de ce matin, le rechargement via Apple Pay échoue avec le message « Erreur 502 ». J'ai essayé trois fois."
-T-2045,2026-10-06,S4,app,Application,Déconnexion permanente,L'application me demande de me reconnecter à chaque ouverture depuis la version 3.2.0.
-T-2046,2026-10-07,S3,app,Paiement,Rechargement en échec,Rechargement CB refusé dans l'appli alors que ma carte fonctionne partout ailleurs.
-T-2047,2026-10-07,S1,mail,Paiement,Double débit,J'ai été débité deux fois de 20 € lors d'un rechargement qui affichait une erreur. Merci de me rembourser.
-T-2048,2026-10-08,S1,app,Application,Reconnexion à chaque fois,"Je dois saisir mon mot de passe à chaque ouverture, c'est insupportable. La reconnaissance faciale ne marche plus."
-T-2049,2026-10-09,S2,app,Paiement,Recharge Google Pay,Impossible de recharger avec Google Pay depuis la mise à jour.
-T-2050,2026-10-12,S2,mail,Autre,Restaurant fermé,Je suis venu déjeuner et le restaurant était fermé. Aucune information dans l'application. J'ai encore 35 € sur mon badge.
-T-2051,2026-10-13,S1,app,Paiement,Rechargement échoue toujours,"Le rechargement ne fonctionne toujours pas, une semaine après. Je dois aller à la borne tous les jours."
-T-2052,2026-10-14,S3,app,Application,Déconnexion,Déconnecté à chaque lancement. Je n'utilise plus l'application.
-T-2053,2026-10-15,S4,mail,Autre,Information allergènes,Pourriez-vous indiquer les allergènes des plats dans l'application ? Ma fille travaille sur le site et elle est allergique à l'arachide. La mention « voir au comptoir » n'est pas suffisante.
-T-2054,2026-10-16,S4,app,Paiement,Recharge impossible,Le paiement tourne dans le vide puis affiche une erreur. Version 3.2.0 sur Android.
-T-2055,2026-10-20,S1,app,Paiement,Toujours pas de recharge,"La version 3.2.1 n'a rien changé, Apple Pay échoue une fois sur deux."
-T-2056,2026-10-21,S1,mail,Paiement,Remboursement précommande annulée,Ma précommande a encore été annulée à 11h50. Je demande le remboursement et je voudrais comprendre pourquoi une précommande payée n'est pas garantie.
-T-2057,2026-10-22,S1,app,Application,Menu vide le matin,"Le menu est vide quand j'ouvre l'appli à 8h30, message « pas encore disponible ». Bug ?"
-T-2058,2026-10-23,S2,mail,Paiement,Remboursement solde badge,"Suite à la fermeture du restaurant pendant deux semaines, je demande le remboursement de mon solde ou une compensation."
-T-2059,2026-10-27,S3,app,Paiement,Recharge en échec,"Recharge refusée encore aujourd'hui, erreur de paiement."
-T-2060,2026-10-28,S3,mail,Restauration,Créneau de retrait,Le retrait des précommandes ouvre à 11h45. Notre équipe déjeune de 11h15 à 11h45. Serait-il possible d'ouvrir un créneau plus tôt pour l'atelier ?
-T-2061,2026-10-29,S4,mail,Restauration,Sésame non signalé,"La vinaigrette du plat 2 contenait du sésame, ce n'était indiqué nulle part. J'ai fait une réaction allergique légère. Merci de vérifier vos informations."
-T-2062,2026-10-30,S1,app,Application,Bouton précommande grisé,Le bouton précommander affiche « précommande fermée » à 10h40. Est-ce un bug ? Le menu est toujours affiché.
-T-2063,2026-11-03,S3,borne,Paiement,Solde insuffisant,"Refusé en caisse, solde trop bas. Pas de borne près de l'atelier. Une recharge automatique existe-t-elle ?"
-T-2064,2026-11-04,S2,app,Restauration,Précommande annulée,Précommande annulée à 11h45 pour rupture. Il faudrait réserver le plat au moment de la commande.
-T-2065,2026-11-05,S1,app,Application,Recharge automatique,"Suggestion : une recharge automatique quand le solde passe sous un seuil, comme pour le télépéage."
-T-2066,2026-11-06,S4,app,Autre,Merci,"La nouvelle version a réglé mes problèmes de connexion et de rechargement, merci."
-T-2067,2026-11-10,S1,app,Application,Précommande pour la semaine,Je suis sur site le mardi et le jeudi. Pourrait-on précommander ces deux jours dès le lundi ?
-T-2068,2026-11-12,S1,app,Application,Filtre régime,Est-il possible d'ajouter un filtre sans gluten / végétarien sur le menu ?
-T-2069,2026-11-13,S3,borne,Paiement,Refus en caisse,Encore un refus pour solde insuffisant. Je ne vois mon solde nulle part sans ouvrir l'appli.
-T-2070,2026-11-17,S4,app,Restauration,Précommande annulée,"Annulation à 11h48, plat indisponible. Je ne précommanderai plus."
-T-2071,2026-11-18,S1,app,Application,Mode sombre,Un mode sombre serait apprécié.
-T-2072,2026-11-19,S3,mail,Restauration,Créneau atelier,Relance de notre demande de créneau de retrait à 11h15 pour les équipes postées.
+id,date,site,canal,categorie_initiale,priorite,statut,date_cloture,objet,message
+T-2041,2026-09-29,S3,borne,Paiement,Normale,Fermé sans suite,2026-09-30,Passage refusé en caisse,"Bonjour, mon badge a été refusé en caisse ce midi pour solde insuffisant alors que je pensais avoir rechargé. J'ai dû ressortir de la file pour aller à la borne. Est-il possible d'être prévenu avant ?"
+T-2042,2026-09-30,S1,app,Restauration,Normale,Résolu,2026-09-30,Précommande annulée,Ma précommande de ce jour a été annulée à 11h52 avec le motif « plat indisponible ». J'ai été remboursé mais il ne restait plus rien au comptoir. C'est la deuxième fois.
+T-2043,2026-10-02,S4,mail,Application,Basse,Fermé sans suite,2026-10-03,Commander la veille,Est-il prévu de pouvoir précommander la veille ? Le matin je suis en rendez-vous client et je rate toujours l'heure limite.
+T-2044,2026-10-06,S1,app,Paiement,Haute,Résolu,2026-11-03,Rechargement Apple Pay impossible,"Depuis la mise à jour de ce matin, le rechargement via Apple Pay échoue avec le message « Erreur 502 ». J'ai essayé trois fois."
+T-2045,2026-10-06,S4,app,Application,Haute,Résolu,2026-11-03,Déconnexion permanente,L'application me demande de me reconnecter à chaque ouverture depuis la version 3.2.0.
+T-2046,2026-10-07,S3,app,Paiement,Haute,Résolu,2026-11-03,Rechargement en échec,Rechargement CB refusé dans l'appli alors que ma carte fonctionne partout ailleurs.
+T-2047,2026-10-07,S1,mail,Paiement,Urgente,Résolu,2026-10-09,Double débit,J'ai été débité deux fois de 20 € lors d'un rechargement qui affichait une erreur. Merci de me rembourser.
+T-2048,2026-10-08,S1,app,Application,Haute,Résolu,2026-11-03,Reconnexion à chaque fois,"Je dois saisir mon mot de passe à chaque ouverture, c'est insupportable. La reconnaissance faciale ne marche plus."
+T-2049,2026-10-09,S2,app,Paiement,Haute,Résolu,2026-11-03,Recharge Google Pay,Impossible de recharger avec Google Pay depuis la mise à jour.
+T-2050,2026-10-12,S2,mail,Autre,Normale,Résolu,2026-10-13,Restaurant fermé,Je suis venu déjeuner et le restaurant était fermé. Aucune information dans l'application. J'ai encore 35 € sur mon badge.
+T-2051,2026-10-13,S1,app,Paiement,Haute,Résolu,2026-11-03,Rechargement échoue toujours,"Le rechargement ne fonctionne toujours pas, une semaine après. Je dois aller à la borne tous les jours."
+T-2052,2026-10-14,S3,app,Application,Haute,Résolu,2026-11-03,Déconnexion,Déconnecté à chaque lancement. Je n'utilise plus l'application.
+T-2053,2026-10-15,S4,mail,Autre,Basse,Fermé sans suite,2026-10-16,Information allergènes,Pourriez-vous indiquer les allergènes des plats dans l'application ? Ma fille travaille sur le site et elle est allergique à l'arachide. La mention « voir au comptoir » n'est pas suffisante.
+T-2054,2026-10-16,S4,app,Paiement,Haute,Résolu,2026-11-03,Recharge impossible,Le paiement tourne dans le vide puis affiche une erreur. Version 3.2.0 sur Android.
+T-2055,2026-10-20,S1,app,Paiement,Haute,Résolu,2026-11-03,Toujours pas de recharge,"La version 3.2.1 n'a rien changé, Apple Pay échoue une fois sur deux."
+T-2056,2026-10-21,S1,mail,Paiement,Normale,Résolu,2026-10-22,Remboursement précommande annulée,Ma précommande a encore été annulée à 11h50. Je demande le remboursement et je voudrais comprendre pourquoi une précommande payée n'est pas garantie.
+T-2057,2026-10-22,S1,app,Application,Basse,Fermé sans suite,2026-10-22,Menu vide le matin,"Le menu est vide quand j'ouvre l'appli à 8h30, message « pas encore disponible ». Bug ?"
+T-2058,2026-10-23,S2,mail,Paiement,Normale,Résolu,2026-10-27,Remboursement solde badge,"Suite à la fermeture du restaurant pendant deux semaines, je demande le remboursement de mon solde ou une compensation."
+T-2059,2026-10-27,S3,app,Paiement,Haute,Résolu,2026-11-03,Recharge en échec,"Recharge refusée encore aujourd'hui, erreur de paiement."
+T-2060,2026-10-28,S3,mail,Restauration,Normale,En cours,,Créneau de retrait,Le retrait des précommandes ouvre à 11h45. Notre équipe déjeune de 11h15 à 11h45. Serait-il possible d'ouvrir un créneau plus tôt pour l'atelier ?
+T-2061,2026-10-29,S4,mail,Restauration,Normale,Résolu,2026-10-31,Sésame non signalé,"La vinaigrette du plat 2 contenait du sésame, ce n'était indiqué nulle part. J'ai fait une réaction allergique légère. Merci de vérifier vos informations."
+T-2062,2026-10-30,S1,app,Application,Basse,Fermé sans suite,2026-10-30,Bouton précommande grisé,Le bouton précommander affiche « précommande fermée » à 10h40. Est-ce un bug ? Le menu est toujours affiché.
+T-2063,2026-11-03,S3,borne,Paiement,Normale,Fermé sans suite,2026-11-04,Solde insuffisant,"Refusé en caisse, solde trop bas. Pas de borne près de l'atelier. Une recharge automatique existe-t-elle ?"
+T-2064,2026-11-04,S2,app,Restauration,Normale,Résolu,2026-11-05,Précommande annulée,Précommande annulée à 11h45 pour rupture. Il faudrait réserver le plat au moment de la commande.
+T-2065,2026-11-05,S1,app,Application,Basse,Ouvert,,Recharge automatique,"Suggestion : une recharge automatique quand le solde passe sous un seuil, comme pour le télépéage."
+T-2066,2026-11-06,S4,app,Autre,Basse,Résolu,2026-11-06,Merci,"La nouvelle version a réglé mes problèmes de connexion et de rechargement, merci."
+T-2067,2026-11-10,S1,app,Application,Basse,Ouvert,,Précommande pour la semaine,Je suis sur site le mardi et le jeudi. Pourrait-on précommander ces deux jours dès le lundi ?
+T-2068,2026-11-12,S1,app,Application,Basse,Ouvert,,Filtre régime,Est-il possible d'ajouter un filtre sans gluten / végétarien sur le menu ?
+T-2069,2026-11-13,S3,borne,Paiement,Normale,En cours,,Refus en caisse,Encore un refus pour solde insuffisant. Je ne vois mon solde nulle part sans ouvrir l'appli.
+T-2070,2026-11-17,S4,app,Restauration,Normale,Résolu,2026-11-18,Précommande annulée,"Annulation à 11h48, plat indisponible. Je ne précommanderai plus."
+T-2071,2026-11-18,S1,app,Application,Basse,Ouvert,,Mode sombre,Un mode sombre serait apprécié.
+T-2072,2026-11-19,S3,mail,Restauration,Normale,En cours,,Créneau atelier,Relance de notre demande de créneau de retrait à 11h15 pour les équipes postées.

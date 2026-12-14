@@ -19,19 +19,33 @@ h2{font-size:24px;letter-spacing:-.04em;margin:44px 0 16px;color:var(--dark)}
 .card b{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--poppy)}.card strong{font-size:17px;color:var(--dark)}.card span{font-size:13px;color:var(--muted);line-height:1.55}
 table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:white;font-size:14px;box-shadow:var(--shadow-sm)}th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}th{background:#efeeee}tr:last-child td{border-bottom:0}td:first-child{font-weight:700;color:var(--poppy);white-space:nowrap}
 footer{margin-top:50px;font-size:12px;color:#777674;border-top:1px solid var(--line);padding-top:20px}
+/* Identité LEAP */
+:root{--bg:#fefdfb;--text:#3c3c43;--muted:#62626a;--line:#e1ddd8;--poppy:#fa596b;--poppy-light:#ff9399;--dark:#3c3c43;--shadow-sm:0 8px 40px -12px rgba(78,78,87,.15);--shadow-md:0 18px 50px -16px rgba(78,78,87,.22)}
+body{font-family:'Montserrat','Inter',system-ui,sans-serif;font-weight:300}a{color:var(--poppy)}
+.topbar{height:72px;background:rgba(254,253,251,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(225,221,216,.7)}
+.brand-logo{height:30px}.brand-divider{width:1px;height:22px;background:var(--line)}.brand-program{font-size:13px;font-weight:600}.brand-program small{font-weight:300}
+.hero{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);color:var(--text);border-radius:28px;box-shadow:var(--shadow-sm)}
+.hero::after{border:0;box-shadow:none;inset:0;top:0;right:0;width:auto;height:auto;transform:none;border-radius:0;background:radial-gradient(55% 70% at 12% 18%,rgba(250,89,107,.18),transparent 70%),radial-gradient(45% 60% at 88% 22%,rgba(248,216,219,.85),transparent 70%),radial-gradient(50% 60% at 70% 105%,rgba(232,224,212,.8),transparent 70%)}
+.eyebrow{color:var(--poppy);letter-spacing:.18em;font-weight:600;font-size:11px}
+.hero h1{font-weight:700;letter-spacing:-.025em;line-height:1.05}.hero h1 span{color:var(--poppy)}
+.hero p{color:rgba(60,60,67,.78)}.chip{background:white;border:1px solid rgba(60,60,67,.15);border-radius:999px;color:var(--text)}
+h2{font-weight:700;letter-spacing:-.025em}
+.card{border-radius:24px;border-color:rgba(225,221,216,.7);box-shadow:var(--shadow-sm)}.card b{letter-spacing:.14em;font-weight:600}.card strong{font-weight:600}
+table{border-radius:20px;box-shadow:var(--shadow-sm)}th{background:#f3f1ee;font-weight:600}
 </style></head><body>
-<header class="topbar"><img class="brand-logo" src="assets/devoteam-logo.png" alt="Devoteam"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">LEAP · M18 <small>/ AI-Powered Discovery</small></span></header>
+<header class="topbar"><img class="brand-logo" src="assets/devoteam-leap-lockup.png" alt="Devoteam LEAP"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">M18 <small>/ AI-Powered Discovery</small></span></header>
 <main>
 <section class="hero"><div class="eyebrow">LEAP / Phase 03 Product Leadership / Module 18</div><h1>Des signaux bruts<br><span>à l’opportunité validée.</span></h1><p>Accélérer et fiabiliser la découverte produit grâce à l’IA : comprendre plus vite les utilisateurs, faire émerger les vrais problèmes et valider les opportunités avant d’investir dans le delivery.</p><div class="chips"><span class="chip">2 h · 68 min de pratique</span><span class="chip">PO, PM, Product Designers, Développeurs</span><span class="chip">Prérequis : M4 Prompt Engineering</span><span class="chip">Offre gratuite ou Plus / Pro</span></div></section>
 <h2>Participants</h2>
 <div class="grid">
 <a class="card" href="guide-participant/index.html"><b>Guide</b><strong>Guide participant</strong><span>Méthode, dix prompts, vérifications et jalons des quatre exercices.</span></a>
-<a class="card" href="donnees/README.md"><b>Données</b><strong>Le jeu de données Tablée</strong><span>Entretiens, verbatims, tickets, avis, usage, veille. Fictif et commun à tous.</span></a>
+<a class="card" href="explorateur/index.html"><b>Données</b><strong>Explorateur du jeu de données</strong><span>Une vue par source : entretiens, verbatims, tickets (CRM), avis (store), usage (analytics), veille. Exports CSV.</span></a>
+<a class="card" href="donnees/README.md"><b>Fichiers</b><strong>Le jeu de données Tablée</strong><span>Les fichiers sources, leurs identifiants et le mode d’emploi selon l’outil.</span></a>
 <a class="card" href="donnees/pack-complet.md" download><b>Fichier</b><strong>Le pack complet</strong><span>Toutes les sources dans un seul fichier, à joindre à ChatGPT ou Claude.</span></a>
 </div>
 <h2>Animateur</h2>
 <div class="grid">
-<a class="card" href="supports/support-animateur.html"><b>Slides</b><strong>Support animateur</strong><span>23 slides, notes, téléprompteur, vue présentateur (P) et minuteurs (T).</span></a>
+<a class="card" href="supports/support-animateur.html"><b>Slides</b><strong>Support animateur</strong><span>24 slides, notes, téléprompteur, vue présentateur (P) et minuteurs (T).</span></a>
 <a class="card" href="demo/README.md"><b>Démo</b><strong>La note de l’app chute</strong><span>Scénario de bout en bout, prompts, sorties attendues et <a href="demo/prototype/index.html">prototype</a>.</span></a>
 <a class="card" href="animateur/guide-animateur.md"><b>Préparation</b><strong>Guide animateur</strong><span>Liste de contrôle, déroulé détaillé, plans B. Corrigé dans <code>animateur/corrige.md</code>.</span></a>
 </div>

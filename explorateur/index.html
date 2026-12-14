@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorateur du jeu de données Tablée · M18 AI-Powered Discovery | LEAP Devoteam</title>
+<meta name="description" content="Explorateur du jeu de données fictif Tablée du module LEAP M18 : entretiens, verbatims, tickets support, avis stores, données d’usage et veille concurrentielle.">
+<meta name="theme-color" content="#3c3c3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233c3c3a'/%3E%3Ctext x='10' y='46' font-family='Arial' font-size='40' font-weight='bold' fill='%23f8485e'%3Eai%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <a class="brand" href="../index.html"><img class="brand-logo" src="../assets/devoteam-leap-lockup.png" alt="Devoteam LEAP"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">M18 · AI-Powered Discovery <small>/ Explorateur de données Tablée</small></span></a>
+  <nav class="topright" aria-label="Liens du module"><a href="../guide-participant/index.html">Guide participant</a><a href="../donnees/contexte-tablee.md">Contexte</a><a href="../donnees/pack-complet.md" download>Télécharger le pack</a></nav>
+</header>
+
+<main id="contenu">
+  <section class="band" aria-labelledby="titre">
+    <div class="band-text">
+      <div class="eyebrow">Jeu de données fictif · module 18 · AI-Powered Discovery</div>
+      <h1 id="titre">Les sources de Tablée, <span>telles quelles.</span></h1>
+      <p>Une vue par source, construite à partir des fichiers de <code>donnees/</code>, sans retouche : les doublons, le bruit et les biais sont toujours là. Utilisez-la pour lire, filtrer et vérifier ce que l’IA vous dit.</p>
+    </div>
+    <div class="band-stats" id="band-stats" aria-label="Volumes"></div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Sources">
+    <a role="tab" href="#entretiens" data-tab="entretiens">Entretiens</a>
+    <a role="tab" href="#verbatims" data-tab="verbatims">Verbatims</a>
+    <a role="tab" href="#tickets" data-tab="tickets">Tickets support</a>
+    <a role="tab" href="#avis" data-tab="avis">Avis stores</a>
+    <a role="tab" href="#usage" data-tab="usage">Données d’usage</a>
+    <a role="tab" href="#veille" data-tab="veille">Veille concurrentielle</a>
+  </nav>
+
+  <section class="panel" id="panel-entretiens" role="tabpanel" aria-label="Entretiens"></section>
+  <section class="panel" id="panel-verbatims" role="tabpanel" aria-label="Verbatims"></section>
+  <section class="panel" id="panel-tickets" role="tabpanel" aria-label="Tickets support"></section>
+  <section class="panel" id="panel-avis" role="tabpanel" aria-label="Avis stores"></section>
+  <section class="panel" id="panel-usage" role="tabpanel" aria-label="Données d’usage"></section>
+  <section class="panel" id="panel-veille" role="tabpanel" aria-label="Veille concurrentielle"></section>
+
+  <footer class="footer">LEAP · Devoteam · Module 18 · AI-Powered Discovery. Données entièrement fictives, chargées depuis <code>explorateur/donnees.js</code>, généré à partir de <code>donnees/</code> par <code>outils/construire_explorateur.py</code>.</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="donnees.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

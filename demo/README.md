@@ -8,7 +8,7 @@ Douze minutes, en direct, de bout en bout : des avis et tickets bruts jusqu'à u
 
 1. L'IA trie et compte vite ; **l'humain vérifie** (citations, chiffres, doublons).
 2. Un signal a trois destinations : le **bruit** (fermeture de Lyon, doublon), le **delivery** (le bug de la 3.2, déjà corrigé), la **discovery** (le problème structurel qui reste).
-3. Une opportunité se formule comme un problème utilisateur, se traduit en **hypothèse testable**, et se teste avec un **prototype minimal** et un **humain**.
+3. Une opportunité se formule comme un problème utilisateur ; **l'IA présente les options, l'humain choisit** ; le choix se traduit en **hypothèse testable**, et se teste avec un **prototype minimal** et un **humain**.
 
 ## Préparation (la veille, 15 minutes)
 
@@ -27,7 +27,7 @@ Douze minutes, en direct, de bout en bout : des avis et tickets bruts jusqu'à u
 | 00:00–02:00 | 1 · Trier | D1 | « L'IA compte vite. Mais regardez : elle doit séparer ce qui concerne l'app de ce qui ne la concerne pas. » |
 | 02:00–04:00 | 2 · Quantifier | D2 | « Je recalcule un chiffre devant vous. » |
 | 04:00–06:00 | 3 · Contredire | D3 | « Je cherche ce qui existait avant le bug. Et je vérifie trois citations. » |
-| 06:00–08:00 | 4 · Décider | D4 | « Le bug n'est pas une opportunité : il part au delivery. Ce qui reste, c'est un problème utilisateur. » |
+| 06:00–08:00 | 4 · Décider | D4a, votre choix, D4b | « Le bug n'est pas une opportunité : il part au delivery. L'IA me présente les options ; c'est moi qui choisis. » |
 | 08:00–11:00 | 5 · Prototyper | D5 | « Trois écrans, pas un de plus. » |
 | 11:00–12:00 | 6 · Tester | D6 | « Je me tais et j'observe. » Puis la carte d'apprentissage. |
 
@@ -83,20 +83,38 @@ Sortie attendue : [`sorties-attendues/03-contradiction.md`](sorties-attendues/03
 
 ### D4 · Décider · 2 min
 
+L'IA présente les options et s'arrête ; l'animateur choisit à voix haute, puis l'IA rédige pour l'idée retenue.
+
 ```text
-Formule l'opportunité qui reste une fois le bug corrigé, comme un
+D4a · Formule l'opportunité qui reste une fois le bug corrigé, comme un
 problème utilisateur et non comme une fonctionnalité.
-1. Deux idées de solution, avec un score ICE (1 à 10) justifié par une
-   hypothèse pour chaque note.
-2. Pour la meilleure idée, une carte d'hypothèse :
+Propose deux idées de solution avec un score ICE (1 à 10), chaque note
+justifiée par une hypothèse. Si aucune source ne justifie une note,
+écris null et la question à poser. Une idée qui ne repose que sur une
+seule source est marquée « preuve faible ».
+Ne choisis pas : présente les deux idées dans un tableau et attends
+ma décision.
+```
+
+Votre choix, tapé en direct :
+
+```text
+Je retiens la recharge automatique parce qu'elle traite la cause du
+refus (E2-10, V30, T-2065). Ce qui me ferait changer d'avis : si la
+plupart des testeurs refusent un prélèvement automatique.
+```
+
+```text
+D4b · Pour l'idée que j'ai retenue, rédige :
+1. Une carte d'hypothèse :
    Nous croyons que... pour... résoudra...
    Nous le saurons quand...
    Risque principal : valeur, utilisabilité, faisabilité ou viabilité.
-3. Un brief de prototype en 8 lignes : 3 écrans, données fictives, et
+2. Un brief de prototype en 8 lignes : 3 écrans, données fictives, et
    ce qu'on ne construit pas.
 ```
 
-Sortie attendue : [`sorties-attendues/04-opportunite.md`](sorties-attendues/04-opportunite.md). Verbalisez : « Le bug part au delivery avec un post-mortem ; il n'entre pas dans l'arbre d'opportunités. »
+Sortie attendue : [`sorties-attendues/04-opportunite.md`](sorties-attendues/04-opportunite.md). Verbalisez : « Le bug part au delivery avec un post-mortem ; il n'entre pas dans l'arbre d'opportunités. » Et : « L'IA m'a présenté deux options ; la décision est la mienne, avec sa raison écrite. » Si l'IA choisit d'elle-même, montrez-le : c'est exactement ce qu'on lui a demandé de ne pas faire.
 
 ### D5 · Prototyper · 3 min
 
