@@ -1,0 +1,41 @@
+id,date,site,profil,score_nps,commentaire
+V01,2026-10-05,S1,bureau,4,"Le menu arrive à 9h45 et la précommande ferme à 10h30. Je suis en réunion à ce moment-là, donc je ne précommande jamais."
+V02,2026-10-05,S1,bureau,5,À 12h45 il ne reste plus que des pâtes. Le plat du jour est toujours épuisé.
+V03,2026-10-05,S2,bureau,3,"Trop cher pour ce que c'est. 8,90 € le plateau, ça a encore augmenté."
+V04,2026-10-06,S4,bureau,6,J'aimerais pouvoir commander la veille. Le matin je n'ai pas le temps.
+V05,2026-10-06,S3,atelier,3,La queue mange la moitié de la pause.
+V06,2026-10-06,S3,atelier,4,"Refusé en caisse pour solde insuffisant, j'ai dû retourner à la borne de rechargement. Dix minutes perdues."
+V07,2026-10-06,S1,bureau,5,"Précommande fermée à 10h30, c'est beaucoup trop tôt. Je pense à manger vers 11h30."
+V08,2026-10-07,S4,bureau,2,"Allergènes : voir au comptoir. Sérieusement ? En 2026 ? Je suis cœliaque, je ne peux pas précommander à l'aveugle."
+V09,2026-10-07,S2,bureau,5,"Le plat que je voulais était épuisé à 12h30, comme d'habitude."
+V10,2026-10-07,S1,bureau,3,Ma précommande a été annulée à 11h50 pour plat indisponible. Plus jamais.
+V11,2026-10-07,S4,bureau,6,"Le menu devrait être visible la veille, au moins dans les grandes lignes."
+V12,2026-10-08,S1,bureau,4,Vingt minutes de queue entre 12h15 et 13h. Il faudrait savoir quand il y a moins de monde.
+V13,2026-10-08,S3,atelier,5,Le plat chaud est souvent fini pour le deuxième service.
+V14,2026-10-08,S1,bureau,4,Les prix ont augmenté sans que la qualité suive.
+V15,2026-10-08,S2,bureau,5,"Impossible de précommander après 10h30, alors qu'à 11h le menu est toujours le même. Je ne comprends pas cette limite."
+V16,2026-10-09,S3,atelier,2,"Le retrait des précommandes commence à 11h45, nous on mange à 11h15. L'appli ne sert à rien pour les équipes."
+V17,2026-10-09,S1,bureau,6,Un filtre végétarien et sans porc serait le minimum.
+V18,2026-10-09,S4,bureau,3,"Depuis la mise à jour, impossible de recharger avec Apple Pay et l'appli me déconnecte à chaque ouverture."
+V19,2026-10-09,S1,bureau,6,Je me suis fait avoir trois fois par l'heure limite. J'ai abandonné la précommande.
+V20,2026-10-10,S4,bureau,5,Rupture du plat principal avant 13h quasiment tous les jours.
+V21,2026-10-10,S1,bureau,9,"Super appli, il manque juste un programme de fidélité avec des points."
+V22,2026-10-10,S3,atelier,3,"Trop d'attente à la caisse, une seule caisse ouverte."
+V23,2026-10-10,S3,atelier,4,Le plateau est cher pour un ouvrier.
+V24,2026-10-12,S4,bureau,5,"Je vois le menu à 11h, précommande déjà fermée. Frustrant."
+V25,2026-10-12,S1,bureau,4,Précommande annulée par le restaurant deux fois en un mois. On ne peut pas compter dessus.
+V26,2026-10-12,S4,bureau,3,"Végétalienne, je ne sais jamais ce que je peux manger. Les infos ne sont pas dans l'appli."
+V27,2026-10-13,S1,bureau,5,"Si je descends après 12h40, il n'y a plus de choix."
+V28,2026-10-13,S3,atelier,1,"Équipe de nuit : rien du tout. Deux distributeurs, c'est tout. On est oubliés."
+V29,2026-10-13,S2,bureau,4,La file d'attente est interminable entre 12h et 13h.
+V30,2026-10-14,S3,atelier,4,"Je ne pense jamais à recharger mon badge, il faudrait que ce soit automatique."
+V31,2026-10-14,S1,bureau,6,Pouvoir réserver ses déjeuners de la semaine en fonction de ses jours sur site serait top.
+V32,2026-10-14,S4,bureau,9,Le retrait au comptoir dédié est super rapide quand on a précommandé.
+V33,2026-10-15,S1,bureau,4,"Allergique aux fruits à coque, je dois demander à chaque fois au comptoir. Personne ne sait vraiment."
+V34,2026-10-15,S3,atelier,3,"Un créneau de retrait à 11h15 pour l'atelier, svp."
+V35,2026-10-15,S2,bureau,5,Le plat du jour est toujours fini quand j'arrive à 12h45.
+V36,2026-10-15,S4,bureau,5,"Prix en hausse, portions en baisse."
+V37,2026-10-16,S3,atelier,4,On fait la queue alors qu'on a 30 minutes de pause.
+V38,2026-10-16,S1,bureau,6,"Solde insuffisant découvert en caisse, devant tout le monde. Un rappel ou une recharge auto serait bienvenu."
+V39,2026-10-16,S2,bureau,8,"Les photos des plats donnent envie, l'appli est simple."
+V40,2026-10-16,S2,bureau,2,La nouvelle version plante au moment du paiement.

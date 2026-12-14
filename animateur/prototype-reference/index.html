@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablée · précommande dès la veille · prototype de référence</title>
+<style>
+:root{--accent:#1f7a5a;--accent-soft:#e6f3ee;--text:#1f2a2e;--muted:#5f6b70;--line:#e3e7e8;--amber:#8a5a00;--amber-soft:#fff4dc;--bg:#f4f6f6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#d9dfdf;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+.note{font-size:12px;color:#4a5558;max-width:390px;text-align:center}
+.phone{width:390px;height:844px;max-width:100vw;max-height:100vh;background:var(--bg);border-radius:38px;box-shadow:0 30px 60px rgba(0,0,0,.18),0 0 0 10px #1f2a2e;overflow:hidden;display:flex;flex-direction:column}
+.status{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600}
+.screen{display:none;flex:1;flex-direction:column;padding:8px 20px 24px;overflow:auto}
+.screen.on{display:flex}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.top h1{font-size:20px;margin:0}
+.logo{font-weight:800;font-size:22px;color:var(--accent);letter-spacing:-.5px}
+.back{border:0;background:white;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.card{background:white;border-radius:18px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:12px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.day{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.day:last-child{border-bottom:0}
+.day .d{width:46px;text-align:center}
+.day .d b{display:block;font-size:18px}
+.day .d span{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.day .info{flex:1;font-size:14px;line-height:1.35}
+.day .info small{display:block;color:var(--muted);font-size:12px}
+.pill{border:1px solid var(--line);background:white;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--text);white-space:nowrap}
+.pill.on{background:var(--accent);border-color:var(--accent);color:white}
+.pill.done{background:var(--accent-soft);border-color:var(--accent-soft);color:var(--accent)}
+.pill:disabled{opacity:.45;cursor:default}
+.dish{display:flex;gap:12px;align-items:flex-start;padding:12px;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;cursor:pointer;background:white}
+.dish.sel{border-color:var(--accent);background:var(--accent-soft)}
+.dish .emoji{font-size:28px;line-height:1}
+.dish .t{flex:1}
+.dish .t b{display:block;font-size:15px}
+.dish .t small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.dish .p{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;background:#eef1f2;color:#3f4a4e}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+.btn.primary{background:var(--accent);color:white}
+.btn.primary:disabled{background:#9fb8ae;cursor:default}
+.btn.ghost{background:white;border:1px solid var(--line);color:var(--text)}
+.check{font-size:44px;text-align:center;margin:8px 0}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row:last-child{border-bottom:0}
+.spacer{flex:1}
+</style>
+</head>
+<body>
+<p class="note">Prototype de référence du module LEAP M18 (exercice 4, plan B) · données fictives.</p>
+<main class="phone" aria-label="Prototype Tablée">
+  <div class="status"><span>21:14</span><span>●●● 5G</span></div>
+
+  <section class="screen on" id="s1" aria-label="Ma semaine">
+    <div class="top"><span class="logo">Tablée</span></div>
+    <div class="card">
+      <span class="label">Ma semaine sur site</span>
+      <p class="small" style="margin:4px 0 0">Réservez vos déjeuners dès maintenant : la portion est mise de côté pour vous.</p>
+      <div id="days"></div>
+    </div>
+    <p class="small">Menus connus jusqu’à vendredi. Les plats marqués « peut changer » sont confirmés le matin même.</p>
+  </section>
+
+  <section class="screen" id="s2" aria-label="Choisir un plat">
+    <div class="top"><button class="back" data-go="s1" aria-label="Retour">←</button><h1 id="s2-title">Mardi</h1></div>
+    <div id="dishes"></div>
+    <p class="small">Allergènes : les 14 allergènes réglementaires sont indiqués pour chaque plat.</p>
+    <div class="spacer"></div>
+    <button class="btn primary" id="reserve" disabled>Réserver ce plat</button>
+  </section>
+
+  <section class="screen" id="s3" aria-label="Confirmation">
+    <div class="top"><h1>Réservé</h1></div>
+    <div class="card">
+      <div class="check" aria-hidden="true">✅</div>
+      <div class="row"><span>Jour</span><strong id="c-day">Mardi</strong></div>
+      <div class="row"><span>Plat</span><strong id="c-dish">—</strong></div>
+      <div class="row"><span>Retrait</span><strong>12:00 – 13:30 · comptoir rapide</strong></div>
+      <div class="row"><span>Portion</span><strong>mise de côté pour vous</strong></div>
+    </div>
+    <p class="small">Modification ou annulation gratuite jusqu’à 10:30 le jour même. Le montant est prélevé sur votre badge au retrait.</p>
+    <div class="spacer"></div>
+    <button class="btn ghost" data-go="s1">Réserver un autre jour</button>
+  </section>
+</main>
+<script>
+const DAYS=[
+  {id:'lun',n:'14',l:'Lun',label:'Lundi',site:false},
+  {id:'mar',n:'15',l:'Mar',label:'Mardi',site:true},
+  {id:'mer',n:'16',l:'Mer',label:'Mercredi',site:false},
+  {id:'jeu',n:'17',l:'Jeu',label:'Jeudi',site:true},
+  {id:'ven',n:'18',l:'Ven',label:'Vendredi',site:false}
+];
+const DISHES=[
+  {e:'🐟',t:'Curry de poisson, riz basmati',p:'6,40 €',tags:['Poisson','Lait'],warn:'peut changer'},
+  {e:'🍝',t:'Lasagnes végétariennes',p:'5,90 €',tags:['Gluten','Lait','Œuf','Végétarien']},
+  {e:'🍗',t:'Poulet rôti, haricots verts',p:'6,20 €',tags:['Sans allergène majeur']},
+  {e:'🥗',t:'Bowl quinoa, pois chiches',p:'5,60 €',tags:['Sésame','Végétalien']}
+];
+const booked={};let current=null,chosen=null;
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s1')renderDays();}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+function renderDays(){
+  const box=document.getElementById('days');box.innerHTML='';
+  DAYS.forEach(d=>{
+    const row=document.createElement('div');row.className='day';
+    const info=booked[d.id]?`<b>${booked[d.id]}</b><small>Portion réservée</small>`:(d.site?`Sur site<small>Menu disponible</small>`:`Télétravail<small>Touchez « Sur site » si vous venez</small>`);
+    row.innerHTML=`<div class="d"><span>${d.l}</span><b>${d.n}</b></div><div class="info">${info}</div>`;
+    const b=document.createElement('button');b.className='pill'+(booked[d.id]?' done':d.site?' on':'');
+    b.textContent=booked[d.id]?'Réservé ✓':d.site?'Choisir':'Sur site ?';
+    b.addEventListener('click',()=>{if(booked[d.id])return;if(!d.site){d.site=true;renderDays();return;}openDay(d);});
+    row.appendChild(b);box.appendChild(row);
+  });
+}
+function openDay(d){
+  current=d;chosen=null;document.getElementById('s2-title').textContent=d.label+' '+d.n+' déc.';
+  const box=document.getElementById('dishes');box.innerHTML='';
+  DISHES.forEach(x=>{
+    const el=document.createElement('div');el.className='dish';el.tabIndex=0;
+    el.innerHTML=`<span class="emoji" aria-hidden="true">${x.e}</span><span class="t"><b>${x.t}</b><span class="tags">${x.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${x.warn?`<span class="tag warn">${x.warn}</span>`:''}</span></span><span class="p">${x.p}</span>`;
+    el.addEventListener('click',()=>{chosen=x;box.querySelectorAll('.dish').forEach(o=>o.classList.toggle('sel',o===el));document.getElementById('reserve').disabled=false;});
+    box.appendChild(el);
+  });
+  document.getElementById('reserve').disabled=true;show('s2');
+}
+document.getElementById('reserve').addEventListener('click',()=>{
+  booked[current.id]=chosen.t;
+  document.getElementById('c-day').textContent=current.label+' '+current.n+' déc.';
+  document.getElementById('c-dish').textContent=chosen.t;show('s3');
+});
+renderDays();
+</script>
+</body>
+</html>

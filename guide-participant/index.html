@@ -1,0 +1,716 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M18 · AI-Powered Discovery · Guide participant | LEAP Devoteam</title><meta name="description" content="LEAP M18 AI-Powered Discovery : guide participant. Synthèse de recherche, analyse de signaux, opportunités et hypothèses, prototypage et test de concept avec l’IA, limites et biais."><meta name="theme-color" content="#3c3c3a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233c3c3a'/%3E%3Ctext x='10' y='46' font-family='Arial' font-size='40' font-weight='bold' fill='%23f8485e'%3Eai%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><style>
+
+:root{--bg:#fbfcff;--text:#202638;--muted:#64748b;--blue:#2458c6;--blue2:#1647b1;--line:#e4e9f1;--panel:#fff;--code:#111827;--pink:#f6f8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg);font-size:15px;line-height:1.75}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+.topbar{height:62px;position:sticky;z-index:20;top:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 clamp(15px,3vw,42px);gap:20px}
+.brand{font-weight:780;font-size:17px;letter-spacing:-.5px;white-space:nowrap}.brand em{font-style:normal;color:var(--blue)}.brand .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--blue);margin-right:9px}
+.topright{margin-left:auto;display:flex;gap:12px;align-items:center}.topright a{font-size:13px;font-weight:650;color:#475569;border:1px solid var(--line);border-radius:7px;padding:6px 10px}.topright a:hover{background:#f2f5fb;text-decoration:none}
+.layout{display:grid;grid-template-columns:260px minmax(0,870px) 1fr;gap:0;max-width:1520px;margin:auto;min-height:calc(100vh - 62px)}
+.sidebar{position:sticky;top:62px;height:calc(100vh - 62px);overflow:auto;border-right:1px solid var(--line);padding:29px 16px 28px 25px;background:#fff}.sidehead{font-size:11px;letter-spacing:1.3px;color:#818da5;font-weight:850;text-transform:uppercase;margin:10px 12px 16px}.sidebar nav{display:flex;flex-direction:column;gap:2px}.sidebar a{border-radius:8px;padding:9px 12px;font-size:13px;color:#3d4860;line-height:1.4}.sidebar a:hover,.sidebar a.active{background:#edf2ff;color:#1745b3;text-decoration:none;font-weight:650}.sidebottom{margin-top:25px;padding:14px;border:1px solid var(--line);border-radius:12px;font-size:12px;line-height:1.6;color:var(--muted)}.progressbox{margin-top:15px}.progressbar{height:6px;background:#e9edf5;border-radius:8px;overflow:hidden}.progressbar>div{height:100%;width:0;background:#325fc8;transition:.2s}.progresslabel{font-size:11px;color:var(--muted);margin-top:6px}
+.article{padding:34px clamp(22px,4.6vw,70px) 90px;max-width:940px;width:100%;margin:auto;min-width:0}.breadcrumb{display:flex;gap:9px;color:#8793a9;font-size:13px;align-items:center;margin-bottom:12px}.hero{padding:28px 32px 30px;background:linear-gradient(120deg,#ecf2ff,#f7f8ff 64%,#fff);border:1px solid #dbe6ff;border-radius:17px;margin-bottom:32px}.eyebrow{text-transform:uppercase;font-size:11px;letter-spacing:1.8px;font-weight:850;color:#315cc4}.hero h1{font-size:33px;letter-spacing:-1.4px;line-height:1.17;margin:12px 0 12px;color:#182643}.hero p{margin:0;font-size:14px;color:#526381;line-height:1.6}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:21px}.chip{background:#fff;border:1px solid #d8e1f7;color:#34548b;font-size:12px;font-weight:650;border-radius:999px;padding:6px 11px}
+.article h2,.article h3{scroll-margin-top:85px}.article h2{font-size:24px;letter-spacing:-.7px;margin:46px 0 16px;line-height:1.25;border-top:1px solid var(--line);padding-top:32px}.article h3{font-size:18px;letter-spacing:-.3px;margin:28px 0 12px;line-height:1.3}.article>p,.article>ul,.article>ol{margin:12px 0}.article strong{color:#18243b}
+.article ul,.article ol{padding-left:24px}.article li{margin:4px 0}.article table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.5;margin:19px 0 25px;background:#fff}.article th{background:#eef3fb;color:#34425d;text-align:left;font-weight:720}.article th,.article td{border:1px solid #dce4ef;padding:10px 12px;vertical-align:top}.article tr:nth-child(even) td{background:#fcfdff}
+.notebox{margin:24px 0;border:1px solid #dce7ff;background:#f2f6ff;border-left:4px solid #5b7fce;border-radius:0 9px 9px 0;padding:12px 20px;font-size:14px}.notebox p{margin:3px 0}.notebox strong{color:#1c4ba7}
+.codewrap{margin:17px 0 23px;background:var(--code);border:1px solid #273347;border-radius:11px;overflow:hidden;box-shadow:0 5px 17px rgba(18,32,60,.06)}.codebar{height:36px;padding:0 12px 0 16px;display:flex;align-items:center;color:#94a3b8;border-bottom:1px solid #2b3548;background:#202c40;font-size:11px;font-family:monospace}.copy-btn{margin-left:auto;padding:4px 9px;color:#e5edff;background:#33435f;border:1px solid #465776;cursor:pointer;border-radius:5px;font-size:11px}.copy-btn:hover{background:#485c7c}.codewrap pre{overflow:auto;margin:0;padding:15px 18px;color:#e6edf9;font-size:12.5px;line-height:1.58;tab-size:2}.codewrap code{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace;white-space:pre}.article p>code,.article li>code,.article td>code{color:#a12357;background:#f5eef4;padding:2px 5px;border-radius:4px;font-size:12px;overflow-wrap:anywhere}
+.article hr{border:0;border-top:1px solid var(--line);margin:34px 0}.check-item{list-style:none;margin-left:-16px!important}.task-checkbox{accent-color:var(--blue);width:16px;height:16px;vertical-align:middle;margin-right:6px;cursor:pointer}
+.footer{padding-top:28px;border-top:1px solid var(--line);margin-top:45px;font-size:13px;color:#8993a6}.floating{position:fixed;right:24px;bottom:24px;background:#1d4fc2;color:white;border:0;padding:10px 13px;border-radius:11px;box-shadow:0 5px 18px #2458c622;cursor:pointer;font-size:12px;z-index:21}.floating:hover{background:#1541aa}
+@media(max-width:1100px){.layout{grid-template-columns:230px minmax(0,1fr)}.sidebar{padding-left:12px}.article{padding-left:35px;padding-right:35px}}
+@media(max-width:760px){.layout{display:block}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:12px 20px}.sidebar nav{display:none}.sidebar.open nav{display:flex}.sidebar .sidebottom{display:none}.sidehead{margin:0;font-size:12px;cursor:pointer}.article{padding:22px 19px 70px}.hero{padding:22px 18px}.hero h1{font-size:27px}.topright a{font-size:11px}.article h2{font-size:22px}.floating{right:12px;bottom:12px}}
+@media print{.topbar,.sidebar,.floating,.copy-btn{display:none!important}.layout{display:block}.article{padding:0;max-width:100%}.hero{background:white;border:none;padding:0}.codewrap{break-inside:avoid;box-shadow:none}.article h2{page-break-after:avoid}.codewrap pre{white-space:pre-wrap;overflow:visible}}
+
+/* Agentic SDLC lab | Devoteam brand styling
+   Based on the design system supplied for this workshop.
+   Montserrat is loaded from Google Fonts; no proprietary brand assets are bundled. */
+:root {
+  --bg: #efeeee;
+  --text: #3c3c3a;
+  --muted: #62625f;
+  --blue: #f8485e;
+  --blue2: #e63e53;
+  --line: #e3e0df;
+  --panel: #fff;
+  --code: #333331;
+  --pink: #fddade;
+  --poppy: #f8485e;
+  --poppy-light: #fca2ae;
+  --poppy-lighter: #fddade;
+  --dark: #3c3c3a;
+  --shadow-sm: 0 4px 18px rgba(60,60,58,.035);
+  --shadow-md: 0 14px 38px rgba(60,60,58,.07);
+  --shadow-lg: 0 28px 70px rgba(60,60,58,.13);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif; font-size: 15px; font-weight: 400; line-height: 1.75; -webkit-font-smoothing: antialiased; }
+body ::selection { background: var(--poppy-lighter); color: var(--dark); }
+a { color: #c12a40; text-decoration: none; transition: color .18s ease-out, opacity .18s ease-out; }
+a:hover { color: #a71c32; text-decoration: underline; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--poppy); outline-offset: 3px; }
+
+/* The required brand-first lockup */
+.topbar { position:sticky; top:0; height:82px; z-index:30; display:flex; align-items:center; gap:22px; padding:0 clamp(22px, 4.4vw, 80px); background:rgba(255,255,255,.98); border-bottom:1px solid var(--line); box-shadow: 0 2px 16px rgba(60,60,58,.035); }
+.brand { display:flex; align-items:center; gap:19px; font-size:16px; font-weight:600; color:var(--dark); line-height:1.2; letter-spacing:-.04em; white-space:nowrap; }
+.brand-logo { display:block; height:46px; width:auto; max-width:220px; object-fit:contain; }
+.brand-divider { display:inline-block; height:29px; width:2px; border-radius:2px; background:var(--poppy); }
+.brand-program { color:var(--dark); font-size:14px; font-weight:700; letter-spacing:-.035em; }
+.brand-program small { color:#787875; font-weight:400; font-size:12px; letter-spacing:0; }
+.topright { margin-left:auto; display:flex; gap:10px; align-items:center; }
+.topright a { display:inline-flex; align-items:center; justify-content:center; min-height:39px; padding:8px 16px; font-size:12px; font-weight:600; color:var(--dark); border:1px solid #d9d7d5; border-radius:60px; white-space:nowrap; background:transparent; transition:transform .18s ease-out,background .18s ease-out,border-color .18s ease-out; }
+.topright a:hover { background:var(--bg); border-color:#c8c5c2; text-decoration:none; transform:translateY(-1px); }
+.topright a:last-child { background:var(--poppy); border-color:var(--poppy); color:white; }
+.topright a:last-child:hover { background:#e63e53; }
+
+/* Comfortable reading column and sticky chapter navigation */
+.layout { display:grid; grid-template-columns:minmax(238px, 270px) minmax(0, 930px); max-width:1400px; margin:auto; min-height:calc(100vh - 82px); background:white; border-left:1px solid #e6e4e3; border-right:1px solid #e6e4e3; }
+.sidebar { position:sticky; top:82px; height:calc(100vh - 82px); overflow-y:auto; padding:36px 18px 28px 21px; background:#f7f6f6; border-right:1px solid var(--line); scrollbar-width:thin; }
+.sidehead { color:#757470; font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; margin:8px 14px 20px; cursor:pointer; }
+.sidebar nav { display:flex; flex-direction:column; gap:5px; }
+.sidebar a { color:#595956; font-size:12px; line-height:1.55; font-weight:500; padding:10px 14px; border-left:2px solid transparent; border-radius:12px; transition:background .2s ease-out, border-color .2s ease-out, color .2s ease-out; }
+.sidebar a:hover { background:white; border-left-color:var(--poppy-light); color:var(--dark); text-decoration:none; }
+.sidebar a.active { background:white; border-left-color:var(--poppy); color:var(--dark); font-weight:700; box-shadow:var(--shadow-sm); }
+.sidebottom { margin-top:28px; border:1px solid #e2dedd; border-radius:15px; padding:20px; color:var(--muted); background:white; box-shadow:var(--shadow-sm); font-size:12px; line-height:1.65; }
+.sidebottom strong { font-weight:700; color:var(--dark); }
+.progressbox { margin-top:17px; }
+.progressbar { background:var(--poppy-lighter); height:7px; border-radius:60px; overflow:hidden; }
+.progressbar>div { height:100%; background:var(--poppy); border-radius:60px; transition:width .2s ease-out; }
+.progresslabel { font-size:12px; color:var(--muted); margin-top:9px; }
+
+.article { padding:42px clamp(24px, 4.3vw, 76px) 96px; max-width:none; min-width:0; width:100%; margin:0; }
+.breadcrumb { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:0 0 25px; color:#787875; font-size:12px; font-weight:500; }
+.breadcrumb span { color:var(--poppy); }
+
+/* Dark charcoal hero: the one light-trail focal area on this page */
+.hero { position:relative; overflow:hidden; min-height:355px; display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(190px, .65fr); align-items:center; gap:32px; background:var(--dark); border:0; border-radius:25px; padding:clamp(28px, 4vw, 50px); margin:0 0 40px; isolation:isolate; box-shadow:var(--shadow-md); }
+.hero::before { content:''; position:absolute; inset:auto -11% -100px 34%; height:185px; background:radial-gradient(ellipse at 50% 45%,rgba(248,72,94,.25),rgba(248,72,94,0) 65%); filter:blur(28px); pointer-events:none; z-index:-1; }
+.hero::after { content:''; position:absolute; top:20%; right:-14%; width:66%; height:225px; border-top:3px solid rgba(248,72,94,.68); border-radius:50%; transform:rotate(-18deg); box-shadow:0 -5px 26px 3px rgba(248,72,94,.25); pointer-events:none; z-index:-1; }
+.hero-content { position:relative; z-index:1; }
+.eyebrow { color:var(--poppy-light); font-size:12px; text-transform:uppercase; letter-spacing:.08em; font-weight:700; margin-bottom:16px; }
+.hero h1 { margin:0 0 18px; font-size:clamp(33px, 3.6vw, 49px); line-height:1.13; font-weight:300; color:white; letter-spacing:-.047em; max-width:610px; }
+.hero h1 .hero-emphasis { color:var(--poppy-light); font-weight:700; }
+.hero p { max-width:580px; color:#f5f4f3; font-size:14px; font-weight:400; line-height:1.65; }
+.hero p strong { color:white; font-weight:700; }
+.chips { display:flex; flex-wrap:wrap; gap:9px; margin-top:25px; }
+.chip { display:inline-block; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); color:white; border-radius:12px; padding:6px 11px; font-size:12px; font-weight:600; line-height:1.5; }
+.hero-aside { position:relative; z-index:1; display:flex; flex-direction:column; gap:12px; align-self:stretch; justify-content:center; }
+.hero-metric { padding:24px 22px; border:1px solid rgba(255,255,255,.55); background:rgba(255,255,255,.78); backdrop-filter:blur(13px); -webkit-backdrop-filter:blur(13px); border-radius:15px; color:var(--dark); box-shadow:var(--shadow-sm); }
+.hero-metric .metric-label { display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; color:var(--dark); }
+.hero-metric strong { display:block; font-size:56px; line-height:1.1; font-weight:800; letter-spacing:-.06em; color:var(--dark); margin:5px 0; }
+.hero-metric .metric-caption { display:block; color:var(--dark); font-size:12px; font-weight:500; }
+.hero-meta { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.hero-mini { border-radius:15px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3); color:white; padding:15px 12px; min-width:0; }
+.hero-mini strong { display:block; font-size:18px; font-weight:700; line-height:1.4; color:white; }
+.hero-mini span { display:block; font-size:12px; color:#f8f6f6; line-height:1.5; }
+
+.article>p { margin:14px 0; }
+.article>p strong { color:var(--dark); }
+.article h2,.article h3 { scroll-margin-top:105px; color:var(--dark); }
+.article h2 { margin:52px 0 23px; border-top:1px solid var(--line); padding-top:35px; font-size:30px; font-weight:700; letter-spacing:-.045em; line-height:1.3; }
+.article h3 { margin:32px 0 13px; font-size:22px; font-weight:600; letter-spacing:-.025em; line-height:1.3; }
+.article ul,.article ol { padding-left:25px; }
+.article li { margin:6px 0; }
+.article li::marker { color:var(--poppy); }
+.article strong { color:var(--dark); font-weight:700; }
+.article table { border-spacing:0; border-collapse:separate; border-radius:15px; overflow:hidden; border:1px solid var(--line); background:white; width:100%; font-size:13px; line-height:1.65; margin:23px 0 28px; box-shadow:var(--shadow-sm); }
+.article th { background:#efeeee; color:var(--dark); font-weight:700; }
+.article th,.article td { padding:13px 15px; border:0; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+.article tr:last-child td { border-bottom:0; }
+.article tr:nth-child(even) td { background:#faf9f9; }
+.article tr:hover td { background:#fdf5f6; }
+.notebox { margin:25px 0; border:1px solid #f1c1c8; border-left:4px solid var(--poppy); background:#fff7f8; padding:18px 22px; border-radius:15px; font-size:14px; box-shadow:var(--shadow-sm); }
+.notebox p { margin:3px 0; }
+.notebox strong { color:var(--dark); }
+.article hr { border:0; border-top:1px solid var(--line); margin:40px 0; }
+.article p>code,.article li>code,.article td>code,.article blockquote code { background:#fae8eb; color:#9f2a3b; border-radius:6px; padding:3px 6px; font-size:12px; overflow-wrap:anywhere; }
+
+/* Learning-lab command cards remain readable and copyable */
+.codewrap { background:var(--dark); border:1px solid #5a5956; border-radius:15px; margin:22px 0 26px; overflow:hidden; box-shadow:var(--shadow-md); }
+.codebar { display:flex; align-items:center; min-height:47px; padding:0 16px 0 20px; background:#474745; border-bottom:1px solid #646360; color:#e7e4e3; font:600 12px 'Montserrat','Segoe UI',sans-serif; }
+.copy-btn { margin-left:auto; background:#f8485e; border:1px solid #f8485e; color:white; padding:8px 15px; border-radius:60px; min-height:30px; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; cursor:pointer; transition:background .18s ease-out,transform .18s ease-out; }
+.copy-btn:hover { background:#e63e53; transform:translateY(-1px); }
+.copy-btn:active,.topright a:active,.floating:active { transform:scale(.98); }
+.codewrap pre { color:#fff; background:transparent; padding:23px 25px; margin:0; line-height:1.75; font-size:13px; font-weight:400; tab-size:2; overflow:auto; }
+.codewrap code { color:#fff; white-space:pre; font-family:ui-monospace,'SFMono-Regular',Consolas,monospace; }
+.check-item { list-style:none; margin-left:-16px!important; }
+.task-checkbox { width:17px; height:17px; accent-color:var(--poppy); vertical-align:middle; cursor:pointer; margin-right:8px; }
+.footer { color:#777674; border-top:1px solid var(--line); font-size:12px; padding-top:24px; margin-top:58px; }
+.floating { position:fixed; bottom:25px; right:27px; z-index:25; background:var(--poppy); color:white; border:1px solid var(--poppy); padding:12px 20px; border-radius:60px; font:700 12px 'Montserrat',sans-serif; cursor:pointer; box-shadow:0 12px 30px rgba(248,72,94,.22); transition:background .18s ease-out,transform .18s ease-out; }
+.floating:hover { background:#e63e53; transform:translateY(-2px); }
+
+@media (max-width:1100px) {
+  .layout { grid-template-columns:minmax(210px,230px) minmax(0,1fr); }
+  .article { padding:35px 35px 80px; }
+  .hero { grid-template-columns:minmax(0,1fr) 190px; gap:22px; padding:32px; }
+  .hero h1 { font-size:37px; }
+  .brand { gap:12px; }
+  .topbar { padding:0 20px; }
+}
+@media (max-width:790px) {
+  .topbar { min-height:73px; height:auto; flex-wrap:wrap; justify-content:space-between; padding:15px 18px; }
+  .brand { width:100%; }
+  .brand-logo { height:38px; }
+  .topright { margin-left:0; width:100%; gap:8px; }
+  .topright a { flex:1; font-size:12px; padding:8px 6px; }
+  .layout { display:block; }
+  .sidebar { position:static; height:auto; padding:12px 19px 14px; border-right:0; border-bottom:1px solid var(--line); }
+  .sidehead { margin:3px 0 5px; }
+  .sidebar nav { display:none; margin-top:12px; }
+  .sidebar.open nav { display:flex; }
+  .sidebar .sidebottom { display:none; }
+  .article { padding:26px 20px 70px; }
+  .hero { grid-template-columns:1fr; min-height:0; gap:22px; padding:28px 24px; }
+  .hero h1 { font-size:clamp(31px,7vw,39px); }
+  .hero-aside { display:grid; grid-template-columns:1fr 1fr; }
+  .hero-metric { padding:16px; }
+  .hero-metric strong { font-size:39px; }
+  .hero-meta { grid-template-columns:1fr; }
+  .hero-mini { padding:11px 14px; }
+  .article h2 { font-size:25px; }
+  .article h3 { font-size:19px; }
+  .article table { display:block; overflow-x:auto; }
+  .floating { right:12px; bottom:12px; }
+}
+@media(max-width:430px){
+  .brand-logo { height:38px; }
+  .brand-program small { display:none; }
+  .hero-aside { grid-template-columns:1fr; }
+  .hero-meta { grid-template-columns:1fr 1fr; }
+  .topright a { font-size:12px; }
+  .article { padding:24px 16px 65px; }
+  .codewrap pre { padding:17px 15px; }
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
+@media print {
+  body,.layout { background:white; }
+  .topbar,.sidebar,.floating,.copy-btn { display:none!important; }
+  .layout { display:block; border:0; }
+  .article { padding:0; max-width:100%; }
+  .hero { background:#3c3c3a!important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .codewrap { break-inside:avoid; }
+  .codewrap pre { white-space:pre-wrap; }
+  .article h2 { break-after:avoid; }
+}
+
+
+
+/* Guide additions to the reference lab's shared presentation. */
+.brand:hover{text-decoration:none}.sidehead{border:0;background:none;text-align:left;font-family:inherit}.section-meta{font-size:12px;color:var(--muted);font-weight:600}.chapter{display:block}.chapter h2{scroll-margin-top:108px}.step{display:block}.step-num{display:none}.step h3{margin-top:30px}.table-wrap{max-width:100%;overflow-x:auto}.article .table-wrap table{display:table;min-width:450px}.codebar{height:auto;padding-top:9px;padding-bottom:9px;gap:12px}.codebar>span{flex:1}.copy-btn{flex:0 0 auto}.codewrap pre{white-space:pre-wrap;overflow-wrap:anywhere}.codewrap code{white-space:pre-wrap}.article code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.article p code{font-size:12px}.check{display:flex;align-items:flex-start;gap:10px;font-size:14px;margin:12px 0;cursor:pointer}.check input{width:17px;height:17px;accent-color:var(--poppy);margin-top:4px;flex:0 0 auto}.check:has(input:checked) span{color:#666}.button{display:inline-flex;border:1px solid #d9d7d5;border-radius:60px;padding:9px 17px;font:600 12px Montserrat,sans-serif;color:var(--dark);background:white;align-items:center;gap:15px;cursor:pointer}.button:hover{background:#efeeee;text-decoration:none}.button.primary{background:var(--poppy);color:white;border-color:var(--poppy)}.text-link{font-size:13px;margin-left:10px;font-weight:600}.exercise{background:#f7f6f6;border-left:4px solid var(--poppy);padding:20px 23px;font-size:17px}.article details{background:#f7f6f6;border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin:22px 0}.article summary{cursor:pointer;font-weight:600}.article details p{margin:12px 0 0}.resource-list>a{display:block;padding:20px 0;border-bottom:1px solid var(--line)}.resource-list span{display:block;font-size:12px;color:var(--muted);margin-top:5px}.muted{font-size:12px;color:var(--muted)}.sidebottom label{display:block;font-size:12px;margin:14px 0 6px;font-weight:600}.sidebottom select{font:500 12px Montserrat,sans-serif;background:white;border:1px solid #d9d7d5;border-radius:8px;padding:8px;width:100%}.identity-help{font-size:10px!important}.sidebottom p{margin:12px 0 0}#print{border:0;background:transparent;font-family:inherit;font-size:12px;color:#c12a40;cursor:pointer;margin-top:12px;padding:0;display:block}#toast{position:fixed;bottom:80px;right:25px;background:#3c3c3a;color:white;border:1px solid #777;padding:12px 18px;border-radius:12px;font-size:12px;max-width:340px;z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}.skip{position:fixed;top:-100px;left:10px;background:white;padding:12px;z-index:100}.skip:focus{top:10px}:focus-visible{outline:3px solid var(--poppy);outline-offset:3px}.hero-mini strong{color:white!important}.hero h1{font-size:clamp(32px,3.5vw,48px)}
+@media(max-width:790px){.sidebar.open .sidebottom{display:block}.sidebar .sidebottom{margin-top:14px}.sidehead{display:block;width:100%}.topbar{position:relative}.text-link{display:inline-block;margin:12px 0}.chapter h2{scroll-margin-top:20px}.article h2{overflow-wrap:anywhere}.codebar{font-size:10px}.copy-btn{font-size:11px;padding:7px 10px}.codewrap pre{font-size:11.5px}.hero-aside{display:grid}.article .table-wrap table{min-width:420px}#toast{right:12px;left:12px;max-width:none}.layout{border:0}.floating{font-size:11px;padding:10px 15px}}
+@media print{.skip,#toast,#print,#reset-progress{display:none!important}.chapter{display:block!important}.hero{break-inside:avoid}.codewrap{break-inside:auto}.codewrap pre{white-space:pre-wrap!important}.table-wrap{overflow:visible}.article .table-wrap table{min-width:0}.check{break-inside:avoid}.article details>*{display:block}.article h2{break-after:avoid}}
+
+/* Additional components, in the same visual language. */
+.sidebottom input[type=text]{font:500 12px Montserrat,'Segoe UI',Arial,sans-serif;background:white;border:1px solid #d9d7d5;border-radius:8px;padding:8px;width:100%;color:var(--dark)}
+.sidebottom input[type=text][aria-invalid=true]{border-color:var(--poppy);background:#fff7f8}
+.expected{margin:18px 0 22px;border:1px solid #d9d7d5;border-left:4px solid var(--dark);background:#f7f6f6;padding:14px 20px;border-radius:15px;font-size:14px}
+.expected>strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dark)}
+.expected p{margin:4px 0 0}
+.dl-btn{flex:0 0 auto;background:transparent;border:1px solid #8b8a86;color:#fff;padding:8px 15px;border-radius:60px;min-height:30px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s ease-out,transform .18s ease-out}
+.dl-btn:hover{background:#5a5956;transform:translateY(-1px)}
+.placeholder{display:flex;flex-direction:column;gap:4px;margin:22px 0;padding:18px 22px;border:2px dashed var(--poppy-light);border-radius:15px;background:#fff7f8;font-size:14px}
+.placeholder span{color:#9f2a3b;font-weight:600}
+.epic-card{margin:24px 0 10px;border:1px solid var(--line);border-radius:15px;background:white;box-shadow:var(--shadow-sm);overflow:hidden}
+.epic-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 22px;background:var(--dark);color:white}
+.epic-head strong{color:white!important;font-size:16px}
+.epic-key{background:var(--poppy);color:white;border-radius:8px;padding:3px 9px;font-size:12px;font-weight:700}
+.epic-type{margin-left:auto;font-size:12px;color:#e7e4e3}
+.epic-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;padding:8px 22px 14px;font-size:13px;line-height:1.6}
+.epic-grid h4{margin:12px 0 4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--dark)}
+.epic-grid ul{margin:0;padding-left:20px}
+.epic-grid li{margin:2px 0}
+@media(max-width:790px){.epic-grid{grid-template-columns:1fr}.epic-type{margin-left:0}.dl-btn{font-size:11px;padding:7px 10px}}
+@media print{.dl-btn{display:none!important}.epic-card,.expected{break-inside:avoid}}
+
+/* Guide AI SDLC : navigation entre les jours et gabarit commun, dans le langage visuel du guide J2. */
+[id]{scroll-margin-top:96px}
+.daynav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.daynav a{display:inline-flex;align-items:center;gap:8px;border:1px solid #d9d7d5;border-radius:60px;padding:7px 15px;font:600 12px Montserrat,'Segoe UI',Arial,sans-serif;color:var(--dark);background:white;text-decoration:none;transition:background .18s ease-out}
+.daynav a:hover{background:#efeeee;text-decoration:none}
+.daynav a[aria-current=page]{background:var(--dark);border-color:var(--dark);color:white}
+.daynav a b{font-weight:700;color:var(--poppy)}
+.daynav a[aria-current=page] b{color:#ffb3bf}
+.toc-part{display:block;margin:16px 0 2px;padding:0 14px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8b8a86}
+.toc-part:first-child{margin-top:4px}
+.sidebar a.toc-day{display:flex;gap:8px;align-items:baseline}
+.sidebar a.toc-day b{color:var(--poppy);font-weight:700;min-width:22px}
+.sidebar a.toc-day[aria-current=page]{background:#f4f2f2;border-left-color:var(--poppy);color:var(--dark);font-weight:700}
+.part-label{display:flex;align-items:center;gap:12px;margin:60px 0 0;padding-top:30px;border-top:1px solid var(--line);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8b8a86}
+.part-label span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--poppy);color:white;font-size:12px;letter-spacing:0}
+.article .part-label+h2,.article .part-label+.chapter>h2:first-child{border-top:0;padding-top:0;margin-top:16px}
+.tag{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:60px;font-size:11px;font-weight:700;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+.tag.confirm{background:#fff2d6;color:#7a4b00;border:1px solid #f0d08a}
+.tag.kit{background:#eef3ff;color:#2a4a8a;border:1px solid #cfdaf5}
+.tag.ok{background:#e9f6ee;color:#1f6a3a;border:1px solid #bfe3cb}
+.source{font-size:12px;color:var(--muted);margin:-6px 0 18px}
+.source code{font-size:11px}
+.day-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px;margin:24px 0}
+.day-card{display:flex;flex-direction:column;gap:6px;padding:18px 18px 16px;border:1px solid var(--line);border-radius:15px;background:white;box-shadow:var(--shadow-sm);color:var(--text);text-decoration:none;transition:transform .18s ease-out,border-color .18s ease-out}
+.day-card:hover{transform:translateY(-2px);border-color:var(--poppy-light);text-decoration:none}
+.day-card .day-num{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--poppy)}
+.day-card strong{font-size:17px;color:var(--dark)}
+.day-card .day-lead{font-size:12px;color:var(--muted)}
+.day-card p{margin:4px 0 0;font-size:13px;line-height:1.55}
+.day-card .tag{margin:8px 0 0;align-self:flex-start}
+.pipeline{display:flex;align-items:stretch;gap:10px;margin:26px 0;flex-wrap:nowrap}
+.pipe-step{flex:1 1 0;min-width:0;padding:14px 14px 12px;border:1px solid var(--line);border-radius:15px;background:white;box-shadow:var(--shadow-sm);font-size:12px;line-height:1.5}
+.pipe-step b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--poppy)}
+.pipe-step strong{display:block;font-size:14px;color:var(--dark);margin:2px 0 6px}
+.pipe-step em{display:block;margin-top:8px;font-style:normal;font-weight:600;color:var(--dark)}
+.pipe-arrow{flex:0 0 auto;align-self:center;font-size:18px;color:#8b8a86}
+.pipe-fork{flex:1.15 1 0;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pipe-fork .pipe-step{flex:1 1 auto}
+.pipe-fork-label{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8b8a86;text-align:center}
+.template-list{counter-reset:tpl;list-style:none;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.template-list li{counter-increment:tpl;display:flex;gap:12px;align-items:flex-start;margin:0!important;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:white;font-size:13px}
+.template-list li::before{content:counter(tpl);flex:0 0 24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--dark);color:white;font-size:11px;font-weight:700}
+.template-list li span{display:block;color:var(--muted);font-size:12px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:46px}
+.pager a{display:block;padding:16px 20px;border:1px solid var(--line);border-radius:15px;background:white;color:var(--dark);text-decoration:none;box-shadow:var(--shadow-sm)}
+.pager a:hover{border-color:var(--poppy-light);text-decoration:none}
+.pager a span{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--poppy)}
+.pager a.next{text-align:right;grid-column:2}
+.placeholder strong{color:#9f2a3b}
+@media(max-width:1100px){.pipeline{flex-wrap:wrap}.pipe-step,.pipe-fork{flex:1 1 40%}.pipe-arrow{display:none}}
+@media(max-width:790px){.pipeline{flex-direction:column}.pager{grid-template-columns:1fr}.pager a.next{grid-column:1}.part-label{margin-top:46px}}
+@media print{.daynav,.pager{display:none!important}.part-label{break-after:avoid}}
+
+
+.milestone{margin:20px 0;border:1px solid #bfe3cb;border-left:4px solid #1f6a3a;background:#f1faf4;padding:14px 20px;border-radius:0 15px 15px 0;font-size:14px}
+.milestone>strong,.contract>strong{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.milestone>strong{color:#1f6a3a}
+.milestone ul,.contract ul{margin:6px 0 0}
+.contract{margin:20px 0;border:1px solid #f0d08a;border-left:4px solid #b07800;background:#fffaf0;padding:14px 20px;border-radius:0 15px 15px 0;font-size:14px}
+.contract>strong{color:#7a4b00}
+.contract p{margin:4px 0}
+.hint{margin:10px 0;border:1px dashed #cfdaf5;background:#f7f9ff;border-radius:12px;padding:10px 16px;font-size:14px}
+.hint summary{color:#2a4a8a}
+.hint[open]{background:#eef3ff}
+.hint p{margin:8px 0 2px}
+.think{font-size:14px;color:#4a4a48}
+.think li::marker{content:"? ";color:var(--poppy);font-weight:700}
+.learn{font-size:14px;border-top:1px solid #e5e3e1;padding-top:12px;margin-top:22px}
+@media print{.hint{break-inside:avoid}}
+
+.setup-picker{margin:26px 0 8px;border:2px solid var(--poppy);border-radius:18px;padding:18px 22px;background:#fff7f6}.article .setup-picker h2{margin:0;padding:0;border:0;font-size:20px}.article .setup-picker h2::before{display:none}.sp-help{margin:4px 0 12px;font-size:14px;color:#444}.sp-choices{display:none;gap:12px;grid-template-columns:1fr 1fr}.setup-js .sp-choices{display:grid}.sp-choice{display:flex;gap:10px;align-items:flex-start;border:1px solid #d9d7d5;background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer}.sp-choice input{accent-color:var(--poppy);width:18px;height:18px;margin-top:3px;flex:0 0 auto}.sp-choice strong{display:block;font-size:15px}.sp-choice small{display:block;color:#555;font-size:13px;margin-top:2px}.sp-choice:has(input:checked){border-color:var(--poppy);box-shadow:0 0 0 2px var(--poppy) inset}.sp-choice:has(input:focus-visible){outline:3px solid #1647b1;outline-offset:2px}.sp-status{margin:10px 0 0;font-size:13px;color:#555}html:not(.setup-js) #sp-status{display:none}.setup-js .setup-picker noscript{display:none}@media(max-width:700px){.sp-choices{grid-template-columns:1fr}.setup-picker{padding:14px 16px}}html[data-mon-setup="chat"] [data-setup="agent"],html[data-mon-setup="agent"] [data-setup="chat"]{display:none!important}html:not([data-mon-setup]) [data-setup]{border-left:3px solid #c9c4c0;padding-left:8px}html:not([data-mon-setup]) tr[data-setup]{border-left:0}html:not([data-mon-setup]) tr[data-setup]>td:first-child{border-left:3px solid #c9c4c0}html:not([data-mon-setup]) span[data-setup],html:not([data-mon-setup]) code [data-setup]{border-left:0;padding-left:0}html:not([data-mon-setup]) [data-setup]:not(tr):not(table)::before,html:not([data-mon-setup]) tr[data-setup]>td:first-child::before{display:block;font:700 10px/1.6 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8a5a00}html:not([data-mon-setup]) span[data-setup]::before,html:not([data-mon-setup]) code [data-setup]::before{display:inline;margin-right:4px}html:not([data-mon-setup]) [data-setup="chat"]:not(tr)::before,html:not([data-mon-setup]) tr[data-setup="chat"]>td:first-child::before{content:"Chat IA"}html:not([data-mon-setup]) [data-setup="agent"]:not(tr)::before,html:not([data-mon-setup]) tr[data-setup="agent"]>td:first-child::before{content:"Agent de code"}html:not([data-mon-setup]) span[data-setup="chat"]::before{content:"[Chat IA]"}html:not([data-mon-setup]) span[data-setup="agent"]::before{content:"[Agent de code]"}html:not([data-mon-setup]) .check[data-setup]{flex-wrap:wrap}html:not([data-mon-setup]) .check[data-setup]::before{flex-basis:100%}.setup-tag{display:none;margin-left:10px;vertical-align:middle;font:600 11px/1 Montserrat,sans-serif;color:#7a4b00;background:#fffaf0;border:1px solid #f0d08a;border-radius:20px;padding:4px 9px;text-decoration:none;white-space:nowrap}html[data-mon-setup] .setup-tag{display:inline-block}.setup-tag:hover{border-color:#b07800}
+</style><style id="nav-css">
+.sidebar nav.toc2{gap:0}
+.sidebar .toc2 a,.sidebar .toc2 .toc-sec{display:flex;align-items:baseline;gap:8px;width:100%;box-sizing:border-box;margin:0;padding:6px 12px;border:0;border-left:2px solid transparent;border-radius:0;background:none;box-shadow:none;font-family:inherit;font-size:12.5px;font-weight:500;line-height:1.45;color:#595956;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;transition:color .15s ease-out,background-color .15s ease-out}
+.sidebar .toc2 a:hover,.sidebar .toc2 .toc-sec:hover{background:rgba(31,30,28,.035);color:var(--dark);text-decoration:none;border-left-color:transparent;box-shadow:none}
+.sidebar .toc2 a.active,.sidebar .toc2 a[aria-current=location]{background:none;box-shadow:none;border-left-color:var(--poppy);color:var(--dark);font-weight:700}
+.sidebar .toc2 a:focus-visible,.sidebar .toc2 .toc-sec:focus-visible{outline:2px solid var(--poppy);outline-offset:-2px}
+.toc2 .toc-head{display:block;margin:18px 0 4px;padding:0 12px;font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#8b8a86}
+.toc2 .toc-head:first-child{margin-top:2px}
+.toc2 .toc-week{display:grid;grid-template-columns:repeat(6,1fr);margin:0 0 4px;border-bottom:1px solid var(--line)}
+.sidebar .toc2 .toc-week a{display:block;padding:6px 0 7px;border-left:0;border-bottom:2px solid transparent;margin-bottom:-1px;text-align:center;font-weight:700;color:#8b8a86}
+.sidebar .toc2 .toc-week a:hover{background:rgba(31,30,28,.035);color:var(--dark);border-bottom-color:transparent}
+.sidebar .toc2 .toc-week a[aria-current=page]{background:none;color:var(--dark);border-bottom-color:var(--poppy)}
+.toc2 .toc-n{flex:0 0 14px;font-size:11px;font-weight:700;color:#a3a29e}
+.toc2 .toc-sec .toc-chev{margin-left:auto;font-size:10px;color:#a3a29e;transition:transform .15s ease-out}
+.toc2 .toc-sec[aria-expanded=true] .toc-chev{transform:rotate(90deg)}
+.sidebar .toc2 .toc-sec.has-active,.sidebar .toc2 a.toc-sec.active{color:var(--dark);font-weight:700}
+.toc2 .toc-children{margin:0 0 4px 18px;border-left:1px solid var(--line)}
+.toc2 .toc-children[hidden]{display:none}
+.sidebar .toc2 .toc-children a{padding:5px 12px;font-size:12px;margin-left:-1px}
+@media (min-width:791px){.sidebar .sidehead{display:none}.sidebar nav.toc2{margin-top:0}.toc2 .toc-head:first-child{margin-top:7px}}
+.sidebar .toc2 .toc-week a.toc-home{font-size:16px;line-height:18px}
+@media (prefers-reduced-motion:reduce){.toc2 *{transition:none!important}}
+</style><style>
+.figure{margin:22px 0 26px}
+.figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-md);background:#fff}
+.figure figcaption{margin-top:9px;font-size:12px;color:var(--muted)}
+.route{margin:22px 0 6px}
+.route .pipeline{margin:0 0 10px}
+.route .pipe-step a{color:inherit;text-decoration:none}
+.route .pipe-step a:hover{color:var(--poppy)}
+</style>
+<style>
+.article .pipeline .pipe-step{font-size:12.5px}
+.sources li{font-size:14px}
+</style>
+<script>try{var m=localStorage.getItem("leap-m18-outil");document.documentElement.classList.add("setup-js");if(m==="chat"||m==="agent")document.documentElement.setAttribute("data-mon-setup",m);}catch(e){document.documentElement.classList.add("setup-js");}</script>
+</head><body data-store="leap-m18-discovery-v1">
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="topbar"><a class="brand" href="../index.html"><img src="../assets/devoteam-logo.png" alt="Devoteam" class="brand-logo"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">LEAP · M18 <small>/ AI-Powered Discovery</small></span></a><nav class="topright" aria-label="Ressources"><a href="#referentiel">Discovery augmentée</a><a href="#limites">Limites et biais</a><a href="../donnees/README.md">Le jeu de données</a><a href="#parcours-etapes">Commencer</a></nav></header>
+<div class="layout"><aside class="sidebar"><button class="sidehead" id="toc-toggle" aria-expanded="false" aria-controls="toc">Sommaire ▾</button><nav id="toc" class="toc2" aria-label="Sommaire"><span class="toc-head">M18 · AI-Powered Discovery</span><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g1" title="1 · Objectifs, déroulé et méthode"><span class="toc-n" aria-hidden="true">1</span>Objectifs<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g1" hidden><a href="#parcours" data-nav="parcours">Le parcours</a><a href="#horaire" data-nav="horaire">Déroulé</a><a href="#referentiel" data-nav="referentiel">Discovery augmentée</a><a href="#limites" data-nav="limites">Limites et biais</a><a href="#outils" data-nav="outils">Choisir son outil</a><a href="#demo" data-nav="demo">Démo</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g2" title="2 · Les cinq étapes de la pratique"><span class="toc-n" aria-hidden="true">2</span>Exercices<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g2" hidden><a href="#parcours-etapes" data-nav="parcours-etapes">Les cinq étapes</a><a href="#preparer" data-nav="preparer">1 · Charger les données</a><a href="#ex1" data-nav="ex1">2 · Synthèse de la recherche</a><a href="#ex2" data-nav="ex2">3 · Analyse des signaux</a><a href="#ex3" data-nav="ex3">4 · Opportunités et hypothèses</a><a href="#ex4" data-nav="ex4">5 · Prototyper et tester</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g3" title="3 · Se débloquer et ressources"><span class="toc-n" aria-hidden="true">3</span>Boîte à outils<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g3" hidden><a href="#solutions" data-nav="solutions">Se débloquer</a><a href="#aide" data-nav="aide">Dépannage et ressources</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g4" title="4 · Bilan et suite"><span class="toc-n" aria-hidden="true">4</span>La suite<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g4" hidden><a href="#bilan" data-nav="bilan">Bilan et partage</a><a href="#apres" data-nav="apres">En mission</a></div></div></nav><div class="sidebottom"><strong>Suivi du module</strong><div class="progressbox"><div class="progressbar" role="progressbar" aria-label="Points vérifiés" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="progress-fill"></div></div><div class="progresslabel" id="progress-label">0 / 0 points vérifiés</div></div><p>Les points cochés sont mémorisés localement dans ce navigateur.</p><p class="identity-help"><strong>Vos données</strong> : le jeu fictif Tablée, identique pour tous. Rien n’est à saisir dans ce guide.</p></div></aside>
+<main class="article" id="main"><div id="top" class="breadcrumb">LEAP <span>›</span> Phase 03 · Product Leadership <span>›</span> M18 · AI-Powered Discovery</div>
+<section class="hero" aria-labelledby="hero-title"><div class="hero-content"><div class="eyebrow">Module 18 / AI-Powered Discovery / Phase 03</div><h1 id="hero-title">Des signaux bruts<br><span class="hero-emphasis">à l’opportunité validée.</span></h1><p>Accélérez et fiabilisez la découverte produit avec l’IA : synthétisez des entretiens et des verbatims, croisez tickets, avis, usage et veille, faites émerger les vrais problèmes, puis <strong>testez un concept prototypé en quelques minutes</strong> avant d’investir dans le delivery. Et à chaque étape, vérifiez ce que l’IA a produit.</p><div class="chips"><span class="chip">2 h</span><span class="chip">68 minutes de pratique</span><span class="chip">Offre gratuite ou Plus / Pro</span><span class="chip">Présentiel ou à distance</span></div></div><div class="hero-aside" aria-label="Repères du module"><div class="hero-metric"><span class="metric-label">Sources à croiser</span><strong>09</strong><span class="metric-caption">Entretiens, verbatims, tickets, avis, usage, veille</span></div><div class="hero-meta"><div class="hero-mini"><strong>04</strong><span>exercices guidés</span></div><div class="hero-mini"><strong>01</strong><span>concept testé</span></div></div></div></section>
+<section class="setup-picker" id="mon-setup" aria-labelledby="mon-setup-titre"><div class="sp-head"><h2 id="mon-setup-titre">Mon outil</h2><p class="sp-help">Choisissez comment vous travaillez aujourd’hui : seules les consignes qui en dépendent changent. Votre choix est mémorisé dans ce navigateur et se modifie à tout moment.</p></div><div class="sp-choices" role="radiogroup" aria-labelledby="mon-setup-titre"><label class="sp-choice"><input type="radio" name="mon-setup" value="chat"><span><strong>Chat IA</strong><small>ChatGPT ou Claude dans le navigateur, offre gratuite ou Plus / Pro. Vous joignez un fichier.</small></span></label><label class="sp-choice"><input type="radio" name="mon-setup" value="agent"><span><strong>Agent de code</strong><small>Cursor, Claude Code (Claude Pro) ou Codex (ChatGPT Plus), sur une copie de ce dépôt.</small></span></label></div><p class="sp-status" id="sp-status" aria-live="polite">Aucun outil choisi : les deux variantes s’affichent, marquées « Chat IA » ou « Agent de code ».</p><noscript><p class="sp-status">Sans JavaScript, les deux variantes s’affichent, marquées « Chat IA » ou « Agent de code » : suivez la vôtre.</p></noscript></section>
+
+<p><strong>LEAP · Module 18 · AI-Powered Discovery</strong> <span class="tag ok">Guide complet</span><br><strong>Durée : 2 h, dont 68 minutes de pratique</strong><br><strong>Public : PO, PM, Product Designer, Développeur · Prérequis : M4 Prompt Engineering</strong><br>Format : individuel, avec un test en binôme · présentiel ou à distance</p>
+<blockquote class="notebox"><p><strong>Objectif</strong><br>Mener une discovery produit augmentée par l’IA, de la collecte des signaux à la validation d’une opportunité, en gardant un regard critique sur ses résultats. Vous jouez l’équipe produit de <strong>Tablée</strong>, une application de restauration d’entreprise : la précommande plafonne à 9 % des repas, le sponsor veut lancer un programme de fidélité à 250 k€. Avant le comité de janvier, à vous de dire ce qu’il faut vraiment tester.</p></blockquote>
+<p>Chaque exercice donne <strong>des prompts à copier</strong>, <strong>un résultat attendu</strong>, <strong>un test de vérification</strong> à faire vous-même et <strong>un jalon</strong> à cocher. Les prompts sont écrits pour fonctionner avec une offre gratuite comme avec une offre payante. Le jeu de données est fictif et commun à tous : vous pourrez comparer vos résultats au bilan.</p>
+
+<div class="part-label" id="objectif"><span>1</span>Objectifs</div>
+<section class="chapter" aria-labelledby="parcours"><h2 id="parcours">Le parcours du module</h2><p class="section-meta">LEAP · PHASE 03 PRODUCT LEADERSHIP · MODULE 18</p><p>Une ouverture, un exposé sur la discovery augmentée et ses limites, une démonstration de bout en bout par l’animateur, puis quatre exercices sur le même jeu de données : synthétiser, croiser, décider, tester.</p><p><a class="button primary" href="#parcours-etapes">Commencer les exercices <span aria-hidden="true">↓</span></a></p>
+<h2>Ce que vous saurez faire</h2><ul><li>Faire synthétiser des entretiens et des verbatims par une IA <strong>sans perdre la trace des sources</strong> : chaque insight cite ses preuves.</li><li>Croiser des signaux de natures différentes (tickets, avis, données d’usage, veille) et distinguer un problème structurel d’un incident ponctuel.</li><li>Générer et prioriser des opportunités, des hypothèses et des proto-personas fondés sur des preuves, pas sur l’imagination du modèle.</li><li>Prototyper un concept en quelques minutes avec Lovable, Claude, ChatGPT, Cursor, Claude Code ou Codex, et le tester auprès d’un humain.</li><li>Repérer les biais et les hallucinations, et garder la décision du côté de l’équipe.</li></ul>
+<h2>Le cas fil rouge</h2>
+<div class="epic-card"><div class="epic-head"><span class="epic-key">Mission</span><strong>Tablée · la précommande ne décolle pas</strong><span class="epic-type">Application de restauration d’entreprise · fictive</span></div><div class="epic-grid"><div><h4>Ce que l’on sait</h4><ul><li>140 restaurants, 38 sites équipés de l’app</li><li>Menu publié vers 9 h 45, précommande jusqu’à 10 h 30</li><li>Paiement par badge prépayé, rechargement manuel</li><li>Allergènes : « voir au comptoir »</li><li>Version 3.2 sortie le 6 octobre, corrigée le 3 novembre</li></ul></div><div><h4>L’objectif</h4><ul><li>OKR : 30 % des repas précommandés</li><li>Réalisé : environ 9 %</li></ul><h4>L’hypothèse du sponsor</h4><ul><li>Programme de fidélité « Tablée+ » : 250 k€</li><li>Décision au comité de janvier 2027</li></ul></div></div></div>
+<p>Le contexte complet est dans <a href="../donnees/contexte-tablee.md"><code>donnees/contexte-tablee.md</code></a>. Toutes les sources tiennent dans un seul fichier, <a href="../donnees/pack-complet.md"><code>donnees/pack-complet.md</code></a> (environ 6 000 mots).</p>
+<h2>Les mots du module</h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Terme</th><th scope="col">Ce qu’il désigne ici</th></tr></thead><tbody>
+<tr><td>Discovery</td><td>Le travail qui précède le delivery : comprendre les utilisateurs et leurs problèmes, puis vérifier qu’une solution vaut la peine d’être construite.</td></tr>
+<tr><td>Signal</td><td>Toute trace d’un comportement ou d’une attente : verbatim, ticket, avis, donnée d’usage, observation de la concurrence.</td></tr>
+<tr><td>Insight</td><td>Une compréhension nouvelle, fondée sur plusieurs signaux, qui change ce que l’on décide. « Les convives pensent au déjeuner après 10 h 30 » en est un ; « les gens veulent des fonctionnalités » n’en est pas un.</td></tr>
+<tr><td>Pain</td><td>Un problème vécu par l’utilisateur, formulé de son point de vue.</td></tr>
+<tr><td>Job-to-be-done (JTBD)</td><td>Ce que la personne cherche à accomplir dans une situation donnée : « Quand…, je veux…, pour… ».</td></tr>
+<tr><td>Triangulation</td><td>Confirmer un insight par plusieurs sources de nature différente (ce que les gens disent, ce qu’ils font, ce que font les autres).</td></tr>
+<tr><td>Opportunité</td><td>Un besoin ou un problème utilisateur que l’on pourrait résoudre. Ce n’est pas encore une fonctionnalité.</td></tr>
+<tr><td>Arbre d’opportunités</td><td>L’<em>opportunity solution tree</em> de Teresa Torres : un résultat visé, les opportunités qui y mènent, les solutions possibles et les tests.</td></tr>
+<tr><td>Proto-persona</td><td>Un portrait d’utilisateur provisoire, dont chaque trait est soit sourcé, soit marqué comme hypothèse.</td></tr>
+<tr><td>Hypothèse testable</td><td>Une croyance formulée de façon à pouvoir être invalidée par un test : « Nous croyons que… Nous le saurons quand… ».</td></tr>
+<tr><td>Hallucination</td><td>Une information produite par le modèle et absente des sources : une citation inventée, un chiffre recalculé de travers, un concurrent imaginaire.</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chapter" aria-labelledby="horaire"><h2 id="horaire">120 minutes, étape par étape</h2><p class="section-meta">MODULE 18 · 2 H, DONT 68 MIN DE PRATIQUE</p><p>L’exposé et la démonstration posent la méthode de la <a href="#referentiel">discovery augmentée</a>, que les <a href="#parcours-etapes">exercices</a> mettent ensuite en pratique.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Repère</th><th scope="col">Activité</th><th scope="col">Format</th></tr></thead><tbody>
+<tr><td>00:00–00:10</td><td>Ouverture : pourquoi la discovery, ce que l’IA change, le cas Tablée</td><td>Collectif · 10 min</td></tr>
+<tr><td>00:10–00:25</td><td>Exposé : les quatre temps de la discovery augmentée, les outils, les limites et les biais</td><td>Collectif · 15 min</td></tr>
+<tr><td>00:25–00:37</td><td>Démonstration de bout en bout : « la note de l’app chute », des avis bruts au concept testé</td><td>Démonstration · 12 min</td></tr>
+<tr><td>00:37–00:40</td><td>Étape 1 · Ouvrir son outil et charger les données</td><td>Pratique · 3 min</td></tr>
+<tr><td>00:40–00:55</td><td>Étape 2 · Exercice 1 · Synthèse de la recherche utilisateur</td><td>Pratique · 15 min</td></tr>
+<tr><td>00:55–01:10</td><td>Étape 3 · Exercice 2 · Analyse et triangulation des signaux</td><td>Pratique · 15 min</td></tr>
+<tr><td>01:10–01:25</td><td>Étape 4 · Exercice 3 · Opportunités, hypothèses et proto-personas</td><td>Pratique · 15 min</td></tr>
+<tr><td>01:25–01:45</td><td>Étape 5 · Exercice 4 · Prototyper le concept et le tester en binôme</td><td>Pratique · 20 min</td></tr>
+<tr><td>01:45–02:00</td><td>Bilan : restitutions, les pièges du jeu de données, questions pour ancrer</td><td>Bilan · 15 min</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="chapter" id="concepts" aria-labelledby="referentiel"><h2 id="referentiel">Discovery augmentée · collecter, comprendre, décider, tester</h2><p class="section-meta">CE QUE L’EXPOSÉ PRÉSENTE · À RELIRE PENDANT LES EXERCICES</p>
+<h3>Pourquoi la discovery, et pourquoi maintenant</h3><p>Construire la mauvaise chose coûte plus cher que la construire lentement. La discovery sert à réduire quatre risques avant le delivery, selon la grille de Marty Cagan : la <strong>valeur</strong> (les gens en veulent-ils ?), l’<strong>utilisabilité</strong> (sauront-ils s’en servir ?), la <strong>faisabilité</strong> (sait-on le faire ?) et la <strong>viabilité</strong> (est-ce bon pour l’entreprise ?). Jusqu’ici, une synthèse de vingt entretiens prenait une semaine et un prototype testable, plusieurs jours. Avec l’IA, ces deux étapes tiennent en une heure. Le risque change de nature : on ne manque plus de temps pour analyser, on risque de croire trop vite une analyse plausible.</p>
+<h3>Les quatre temps</h3>
+<div class="pipeline"><div class="pipe-step"><b>Temps 1</b><strong>Collecter les signaux</strong>Entretiens, verbatims, tickets, avis, usage, veille. On rassemble, on dédoublonne, on garde les identifiants.<em>Exercice 1 et 2</em></div><span class="pipe-arrow" aria-hidden="true">→</span><div class="pipe-step"><b>Temps 2</b><strong>Comprendre</strong>Synthèse, pains, JTBD, puis triangulation entre sources. On sépare le structurel du ponctuel.<em>Exercice 1 et 2</em></div><span class="pipe-arrow" aria-hidden="true">→</span><div class="pipe-step"><b>Temps 3</b><strong>Décider quoi tester</strong>Opportunités, priorisation, proto-personas, hypothèse la plus risquée.<em>Exercice 3</em></div><span class="pipe-arrow" aria-hidden="true">→</span><div class="pipe-step"><b>Temps 4</b><strong>Prototyper et tester</strong>Un concept cliquable en dix minutes, un test avec un humain, une carte d’apprentissage.<em>Exercice 4</em></div></div>
+<p>À chaque temps, l’IA accélère et l’humain vérifie. Le tableau suivant résume la répartition des rôles.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Temps</th><th scope="col">Ce que l’IA fait bien</th><th scope="col">Ce que l’humain garde</th></tr></thead><tbody>
+<tr><td>Collecter</td><td>Lire vite des centaines de verbatims, recatégoriser des tickets, repérer les doublons.</td><td>Choisir les sources, savoir qui manque, respecter la confidentialité.</td></tr>
+<tr><td>Comprendre</td><td>Regrouper par thème, proposer des formulations, compter, calculer (avec un script de préférence).</td><td>Vérifier les citations et les chiffres, juger de la force d’une preuve, voir le contexte.</td></tr>
+<tr><td>Décider</td><td>Proposer des opportunités, des scores, des contre-arguments, jouer l’avocat du diable.</td><td>Trancher la priorité, assumer le pari, dire non à une idée séduisante mal étayée.</td></tr>
+<tr><td>Tester</td><td>Générer un prototype, un script de test, préparer une synthèse de résultats.</td><td>Observer de vrais utilisateurs, interpréter ce qu’ils font, décider de la suite.</td></tr>
+</tbody></table></div>
+<h3>Recherche augmentée : synthétiser sans perdre les sources</h3><p>Un bon prompt de synthèse impose trois choses : <strong>des citations exactes avec leur identifiant</strong>, <strong>un comptage</strong> (combien d’entretiens, combien de verbatims) et <strong>la séparation entre faits et interprétations</strong>. Il demande aussi ce que les sources ne permettent pas de conclure. Sans ces contraintes, un modèle produit une synthèse fluide, équilibrée et souvent fausse dans le détail : il lisse les signaux faibles, généralise un cas isolé et paraphrase en guillemets.</p><p>Formulez ensuite les besoins en <strong>jobs-to-be-done</strong> : « Quand je planifie ma semaine de travail hybride, je veux réserver mes déjeuners sur site, pour ne pas dépendre de l’heure à laquelle je sors de réunion. » Un JTBD décrit une situation et un progrès recherché, pas une fonctionnalité.</p>
+<h3>Analyse de signaux : trianguler</h3><p>Ce que les gens disent (entretiens, enquêtes), ce qu’ils écrivent spontanément (tickets, avis) et ce qu’ils font (données d’usage) ne coïncident pas toujours. Un insight solide se retrouve dans plusieurs familles de sources. La <strong>matrice de triangulation</strong> croise les problèmes et les sources : une case vide est aussi une information.</p><p>Deux pièges guettent : le <strong>volume</strong> (un incident ponctuel génère beaucoup de bruit : une mise à jour ratée, une fermeture de restaurant) et la <strong>catégorie</strong> (les catégories saisies par le support ne disent pas toujours le vrai problème). Demandez à l’IA de dater chaque signal et de séparer le ponctuel du structurel. Pour les chiffres, préférez un calcul montré ou un script à un calcul « de tête ».</p>
+<h3>Opportunités, hypothèses et personas</h3><p>L’<a href="https://www.producttalk.org/opportunity-solution-trees/" target="_blank" rel="noopener">arbre d’opportunités de Teresa Torres</a> part d’un <strong>résultat visé</strong> (ici, le taux de précommande), le relie à des <strong>opportunités</strong> (des problèmes utilisateurs), puis à des <strong>solutions</strong> et à des <strong>tests</strong>. Il évite de partir d’une solution, comme un programme de fidélité, sans savoir à quel problème elle répond.</p><p>Les scores de priorisation (ICE ou RICE) sont utiles s’ils exposent leurs hypothèses : une note de confiance doit dépendre de la force de la preuve, pas de l’enthousiasme du modèle. Les <strong>proto-personas</strong> générés par IA sont acceptables à une condition : chaque trait est sourcé ou marqué « hypothèse à valider ». Un persona sans source est une fiction convaincante.</p>
+<h3>Prototyper et tester un concept</h3><p>Un prototype de discovery sert à apprendre, pas à livrer : trois écrans, des données fictives, un seul parcours. Avec les outils d’IA, il se construit en une dizaine de minutes ; la discipline consiste à <strong>ne construire que ce que le test exige</strong>. On teste ensuite avec une personne réelle : une tâche, trois questions ouvertes, et l’on observe sans aider. Selon le Nielsen Norman Group, cinq utilisateurs suffisent à révéler l’essentiel des problèmes d’un parcours ; aujourd’hui, un seul test en binôme suffit à sentir la différence entre ce qu’on croyait et ce qui se passe.</p><p>Un <strong>utilisateur synthétique</strong> (l’IA qui joue un persona) peut aider à préparer un test ou à trouver des questions, mais il ne valide rien : il produit la réponse moyenne et plausible, pas celle de vos utilisateurs.</p>
+</section>
+
+<section class="chapter" aria-labelledby="limites"><h2 id="limites">Limites et biais · garder l’humain au cœur</h2><p class="section-meta">À GARDER EN TÊTE À CHAQUE EXERCICE</p><p>L’IA accélère la discovery ; elle ne la rend pas plus vraie. Voici les biais que le jeu de données Tablée vous permet de rencontrer, et la parade à chacun.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Biais ou limite</th><th scope="col">À quoi il ressemble</th><th scope="col">La parade</th></tr></thead><tbody>
+<tr><td>Citation inventée ou paraphrasée</td><td>Une phrase entre guillemets qui n’existe pas mot pour mot dans la source.</td><td>Le <strong>test des trois citations</strong> : chercher trois citations au hasard dans les fichiers.</td></tr>
+<tr><td>Chiffre faux</td><td>Un pourcentage calculé de tête, une moyenne sur la mauvaise période.</td><td>Exiger le calcul, faire recalculer un chiffre à la main ou par un script.</td></tr>
+<tr><td>Biais de volume et de récence</td><td>Un incident ponctuel (mise à jour ratée, fermeture) écrase les problèmes de fond.</td><td>Dater les signaux, séparer ponctuel et structurel.</td></tr>
+<tr><td>Biais d’échantillon</td><td>Un segment absent ou sous-représenté : les équipes postées, l’équipe de nuit.</td><td>Demander « qui manque ? » et le dire dans la restitution.</td></tr>
+<tr><td>Biais de l’intervieweur</td><td>Une question orientée, un participant recruté parmi les fans, un sponsor qui mène l’entretien.</td><td>Relire les questions posées, pas seulement les réponses.</td></tr>
+<tr><td>Complaisance du modèle</td><td>L’IA confirme l’hypothèse que vous lui suggérez dans le prompt.</td><td>Formuler des prompts neutres, demander l’avocat du diable et ce qui contredit.</td></tr>
+<tr><td>Lissage des signaux faibles</td><td>La synthèse garde la moyenne et perd le cas rare mais grave (une allergie).</td><td>Demander explicitement les signaux rares à fort impact.</td></tr>
+<tr><td>Confidentialité</td><td>Des entretiens clients nominatifs envoyés dans un outil grand public.</td><td>Données fictives ici ; en mission, outils autorisés et pseudonymisation.</td></tr>
+</tbody></table></div>
+<aside class="contract"><strong>Les cinq réflexes de vérification</strong><ul><li><strong>Trois citations</strong> : retrouvez-les mot pour mot dans les sources.</li><li><strong>Un chiffre</strong> : recalculez-le vous-même.</li><li><strong>Un contradicteur</strong> : demandez à l’IA ce qui contredit sa propre synthèse.</li><li><strong>Un absent</strong> : nommez le segment que vos sources ne couvrent pas.</li><li><strong>Une décision humaine</strong> : la priorité et le GO restent à l’équipe, avec ses raisons écrites.</li></ul></aside>
+</section>
+
+<section class="chapter" aria-labelledby="outils"><h2 id="outils">Choisir son outil</h2><p class="section-meta">GRATUIT OU OFFRE PLUS / PRO · UNE OPTION DE SECOURS PAR ÉTAPE</p><p>Tous les exercices se font avec un compte gratuit ou un abonnement individuel courant. Choisissez votre outil en haut de la page, dans « Mon outil ». Les offres gratuites changent souvent : si un quota bloque, passez à l’option suivante de la même ligne.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Étape</th><th scope="col">Option principale</th><th scope="col">Si ça bloque</th></tr></thead><tbody>
+<tr><td>Exercices 1 à 3 · analyse</td><td><strong>ChatGPT</strong> (gratuit ou Plus) ou <strong>Claude</strong> (gratuit ou Pro), en joignant <code>pack-complet.md</code>.<br>Ou un agent de code : <strong>Cursor</strong>, <strong>Claude Code</strong> (inclus dans Claude Pro) ou <strong>Codex</strong> (inclus dans ChatGPT Plus), sur une copie du dépôt.</td><td>Quota d’upload atteint : collez le contenu du pack dans le message. Limite de messages atteinte : changez d’outil, le pack est le même partout.</td></tr>
+<tr><td>Exercice 4 · prototype</td><td><strong>Lovable</strong> (offre gratuite, quota quotidien de messages) : une app cliquable et un lien à partager.</td><td><strong>Claude</strong> (artifact HTML), <strong>ChatGPT</strong> (canvas, bouton d’aperçu), ou <strong>Cursor / Claude Code / Codex</strong> (un fichier <code>index.html</code>). En dernier recours, le <a href="../animateur/prototype-reference/index.html">prototype de référence</a>.</td></tr>
+<tr><td>Exercice 4 · test</td><td>Un binôme humain : votre voisin, ou une salle de sous-groupe à deux en visio.</td><td>Seul : l’animateur ou un participant d’un autre binôme. L’utilisateur synthétique ne remplace pas ce test.</td></tr>
+</tbody></table></div>
+<aside class="notebox"><strong>Économiser son quota</strong><p>Avec une offre gratuite, gardez <strong>une seule conversation</strong> pour les exercices 1 à 3 : le pack n’est joint qu’une fois. Dans Lovable, écrivez un prompt complet dès le premier message et limitez-vous à une ou deux retouches.</p></aside>
+</section>
+
+<section class="chapter" aria-labelledby="demo"><h2 id="demo">Démo · la note de l’application chute</h2><p class="section-meta">DÉMONSTRATION · 00:25–00:37 · 12 MIN</p><p>L’animateur déroule la chaîne complète sur une autre question du même jeu de données, posée par la responsable de la relation client : « Depuis début octobre, la note de l’application est passée de 4,1 à 3,4 et les tickets explosent. Que se passe-t-il, et y a-t-il une opportunité au-delà du correctif ? » Observez les prompts, mais surtout les moments où il vérifie.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Temps</th><th scope="col">Ce que fait l’IA</th><th scope="col">Ce que vérifie l’animateur</th></tr></thead><tbody>
+<tr><td>1 · Trier · 2 min</td><td>Regroupe les avis 1 et 2 étoiles et les tickets depuis le 6 octobre.</td><td>Les avis sur la fermeture du restaurant de Lyon sont-ils comptés comme des problèmes de l’app ? Le doublon est-il repéré ?</td></tr>
+<tr><td>2 · Quantifier · 2 min</td><td>Croise les dates avec <code>usage-app-hebdo.csv</code> : pic d’échecs de rechargement après la 3.2.0, retour à la normale après la 3.2.2.</td><td>Recalcul du taux d’échec d’une semaine.</td></tr>
+<tr><td>3 · Contredire · 2 min</td><td>Cherche ce qui existait <em>avant</em> la 3.2 et n’a pas disparu après : les refus en caisse pour solde insuffisant.</td><td>Le test des trois citations, en direct.</td></tr>
+<tr><td>4 · Décider · 2 min</td><td>Propose l’opportunité « ne plus jamais être refusé en caisse » et une carte d’hypothèse sur la recharge automatique.</td><td>Le correctif est un bug pour le delivery, pas une opportunité.</td></tr>
+<tr><td>5 · Prototyper · 3 min</td><td>Génère trois écrans de recharge automatique dans Lovable (ou un artifact Claude).</td><td>Ne garde que le parcours testé.</td></tr>
+<tr><td>6 · Tester · 1 min</td><td>Prépare un script de test d’une tâche et trois questions.</td><td>Un volontaire fait la tâche ; l’animateur note ce qu’il voit, puis remplit la carte d’apprentissage.</td></tr>
+</tbody></table></div>
+<aside class="notebox"><strong>Ce que décide l’humain</strong><p>L’animateur écarte le bruit, requalifie le bug en correctif, choisit l’opportunité et dit ce qui le ferait changer d’avis. L’IA a accéléré chaque étape ; elle n’a rien tranché. Le scénario complet, avec les prompts et les sorties attendues, est dans <a href="../demo/README.md"><code>demo/README.md</code></a>.</p></aside></section>
+
+<div class="part-label" id="exercices"><span>2</span>Exercices</div>
+<section class="chapter" aria-labelledby="parcours-etapes"><h2 id="parcours-etapes">Le parcours en cinq étapes</h2><p class="section-meta">PRATIQUE · 00:37–01:45</p><p>Toute la pratique tient en cinq étapes, à suivre dans l’ordre : chacune réutilise le résultat de la précédente. Chaque étape donne un objectif, des prompts, un résultat attendu, une vérification et un jalon à cocher.</p><div class="route" aria-label="Les cinq étapes de la pratique"><div class="pipeline"><div class="pipe-step"><b>Étape 1</b><strong><a href="#preparer">Charger les données</a></strong>Votre outil ouvert, le pack lu en entier.<em>3 min</em></div><span class="pipe-arrow" aria-hidden="true">→</span><div class="pipe-step"><b>Étape 2 · Exercice 1</b><strong><a href="#ex1">Synthèse de la recherche</a></strong>Pains, citations, JTBD, biais.<em>15 min</em></div><span class="pipe-arrow" aria-hidden="true">→</span><div class="pipe-step"><b>Étape 3 · Exercice 2</b><strong><a href="#ex2">Analyse des signaux</a></strong>Tickets, avis, usage, veille, triangulation.<em>15 min</em></div><span class="pipe-arrow" aria-hidden="true">→</span><div class="pipe-step"><b>Étape 4 · Exercice 3</b><strong><a href="#ex3">Opportunités et hypothèses</a></strong>Arbre, scores, personas, brief.<em>15 min</em></div><span class="pipe-arrow" aria-hidden="true">→</span><div class="pipe-step"><b>Étape 5 · Exercice 4</b><strong><a href="#ex4">Prototyper et tester</a></strong>Un concept, un binôme, une carte d’apprentissage.<em>20 min</em></div></div></div><aside class="notebox"><strong>Comment avancer</strong><p>Copiez les prompts tels quels, dans l’ordre, <strong>dans la même conversation</strong> : chaque exercice s’appuie sur les réponses précédentes. Lisez le résultat attendu, faites la vérification, puis cochez le jalon. Si vous êtes bloqué depuis trois minutes, ouvrez l’indice, puis appelez l’animateur. Pas le temps de tout finir ? Passez à l’exercice suivant à l’heure : l’exercice 4 est celui qui compte le plus.</p></aside><div class="codewrap" data-setup="agent"><div class="codebar"><span>Ce que contient travail/ à la fin du module · agent de code</span><button class="copy-btn" type="button">Copier</button></div><pre><code>travail/
+├── 01-synthese.md            (exercice 1)
+├── 02-signaux.md             (exercice 2)
+├── 03-opportunites.md        (exercice 3)
+├── prototype/index.html      (exercice 4)
+└── 04-carte-apprentissage.md (exercice 4)</code></pre></div><p class="muted">Les cases cochées sont mémorisées uniquement dans ce navigateur et ne sont pas transmises aux formateurs.</p></section>
+
+<section class="chapter" aria-labelledby="preparer"><h2 id="preparer">Étape 1 · Ouvrir son outil et charger les données</h2><p class="section-meta">PRÉPARATION · 00:37–00:40 · 3 MIN</p><p><strong>Objectif :</strong> une conversation (ou un agent) qui a lu tout le jeu de données et qui connaît les règles du module : citer ses sources, séparer faits et interprétations, ne rien inventer.</p>
+<div class="step"><div class="step-num">1</div><div><h3>1.1 · Récupérer les données</h3><ol data-setup="chat"><li>Téléchargez <a href="../donnees/pack-complet.md" download><code>pack-complet.md</code></a> (toutes les sources dans un seul fichier).</li><li>Ouvrez <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> ou <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> et démarrez une nouvelle conversation. Avec une offre Plus ou Pro, vous pouvez créer un <strong>Projet</strong> et y ajouter le fichier.</li><li>Joignez le fichier : bouton <strong>+</strong> dans ChatGPT, trombone dans Claude.</li></ol><ol data-setup="agent"><li>Clonez le dépôt du module, ou téléchargez-le en ZIP depuis GitHub (<strong>Code › Download ZIP</strong>) et décompressez-le.</li><li>Ouvrez le dossier dans <strong>Cursor</strong>, ou lancez <code>claude</code> (Claude Code) ou <code>codex</code> (Codex) dans un terminal à la racine du dossier.</li><li>Créez un dossier <code>travail/</code> à la racine : vos résultats y seront écrits.</li></ol><div class="codewrap" data-setup="agent"><div class="codebar"><span>Dans un terminal</span><button class="copy-btn" type="button">Copier</button></div><pre><code>git clone https://github.com/viviencolas/LEAP-AI-Powered-Discovery.git
+cd LEAP-AI-Powered-Discovery
+mkdir travail</code></pre></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>1.2 · Faire lire les sources et poser les règles</h3><div class="codewrap"><div class="codebar"><span>Premier message · à copier tel quel</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Tu es mon assistant de discovery produit pour le module LEAP M18.
+<span data-setup="chat">Je joins le fichier pack-complet.md : un jeu de données fictif sur
+l'application Tablée.</span><span data-setup="agent">Le jeu de données fictif sur l'application Tablée est dans le dossier
+donnees/ de ce dépôt (commence par donnees/contexte-tablee.md).
+Tu écris tes résultats dans le dossier travail/, jamais dans donnees/.</span>
+
+Avant toute analyse, vérifie que tu peux lire toutes les sources :
+liste chaque fichier avec son nombre d'éléments (entretiens, verbatims,
+tickets, avis, lignes de chaque CSV, notes de veille).
+Ne fais aucune analyse pour l'instant.
+
+Règles pour toute la suite :
+- tu cites l'identifiant de la source (E1-04, V12, T-2050, A18,
+  U-HEURES, C1...) pour chaque fait et chaque citation ;
+- une citation entre guillemets est copiée mot pour mot, sinon
+  tu écris « paraphrase » ;
+- tu sépares les faits (ce que disent les sources) des
+  interprétations (ce que tu en déduis) ;
+- si une information n'est pas dans les sources, tu écris
+  « non trouvé dans les sources » au lieu de deviner ;
+- tu montres comment tu obtiens chaque chiffre.</code></pre></div><div class="expected"><strong>Attendu</strong><p>5 entretiens (E1 à E5), 40 verbatims, 32 tickets, 34 avis, 32 lignes pour <code>usage-hebdo-sites</code>, 8 pour <code>usage-app-hebdo</code>, 6 pour <code>usage-horaires</code>, 5 pour <code>usage-jours</code>, et 4 notes de veille (C1 à C4). Aucune analyse.</p></div></div></div>
+<div class="table-wrap"><table><thead><tr><th scope="col">Si…</th><th scope="col">Alors</th></tr></thead><tbody><tr data-setup="chat"><td>L’outil refuse le fichier ou annonce un quota d’upload atteint</td><td>Ouvrez <code>pack-complet.md</code> dans un éditeur de texte, copiez tout et collez-le à la fin du premier message.</td></tr><tr><td>Les comptes ne correspondent pas (par exemple 30 avis au lieu de 34)</td><td>Le fichier a été tronqué : demandez « Relis le fichier en entier et recompte ». Si le problème persiste, joignez les fichiers séparément depuis le dossier <code>donnees/</code>.</td></tr><tr data-setup="agent"><td>L’agent ne trouve pas le dossier <code>donnees/</code></td><td>Vous n’êtes pas à la racine du dépôt : rouvrez le dossier <code>LEAP-AI-Powered-Discovery</code> lui-même.</td></tr></tbody></table></div>
+<label class="check"><input type="checkbox" data-check="prep-load"><span>Mon outil a lu toutes les sources et les comptes correspondent à l’attendu.</span></label></section>
+
+<section class="chapter" aria-labelledby="ex1"><h2 id="ex1">Étape 2 · Synthèse de la recherche utilisateur</h2><p class="section-meta">EXERCICE 1 · PRATIQUE · 00:40–00:55 · 15 MIN</p><p><strong>Objectif :</strong> transformer cinq entretiens et quarante verbatims en une liste de problèmes étayés et en jobs-to-be-done, puis éprouver cette synthèse.</p>
+<div class="milestone"><strong>Jalon de l’exercice 1</strong><ul><li>Un tableau de 5 à 7 pains, chacun avec un comptage et deux citations, dont trois vérifiées par vous mot pour mot.</li><li>3 à 5 jobs-to-be-done.</li><li>Au moins deux biais ou limites de l’échantillon identifiés.</li></ul></div>
+<div class="step"><div class="step-num">1</div><div><h3>1.1 · Synthétiser · 6 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 1 · synthèse</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Exercice 1 · synthèse de la recherche utilisateur.
+Sources : les 5 entretiens (E1 à E5) et les 40 verbatims de l'enquête
+(V01 à V40). N'utilise pas encore les autres sources.
+Question de la mission : pourquoi la précommande plafonne-t-elle à
+environ 9 % des repas alors que l'objectif est de 30 % ?
+
+1. Liste les problèmes (pains) des convives et des gérants. Pour chacun :
+   - une formulation du point de vue de l'utilisateur ;
+   - le nombre d'entretiens et le nombre de verbatims qui l'évoquent ;
+   - deux citations exactes, mot pour mot, avec leur identifiant ;
+   - les profils concernés (bureau, atelier, gérant...).
+2. Classe-les du plus étayé au moins étayé, dans un tableau.
+3. Formule 3 à 5 jobs-to-be-done : « Quand..., je veux..., pour... ».
+4. Signale les problèmes rares mais graves, même cités une seule fois.
+5. Termine par ce que ces sources ne permettent PAS de conclure.<span data-setup="agent">
+Écris le résultat dans travail/01-synthese.md.</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>Un tableau d’environ six pains. En tête : l’heure limite de 10 h 30 et le menu publié trop tard, les plats épuisés et les précommandes annulées, le manque d’information sur les allergènes, la file d’attente. Plus bas : le solde du badge, le créneau de retrait inadapté aux équipes postées, le prix. Des JTBD du type « Quand je sais quels jours je serai sur site, je veux réserver mes déjeuners à l’avance… ».</p></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>1.2 · Vérifier : le test des trois citations · 4 min</h3><ol><li>Choisissez trois citations dans le tableau, dont au moins une issue d’un entretien.</li><li data-setup="chat">Ouvrez <code>pack-complet.md</code> dans un éditeur ou un navigateur et cherchez chaque citation avec <strong>Ctrl+F</strong> (ou <strong>Cmd+F</strong>). Cherchez une portion de cinq ou six mots.</li><li data-setup="agent">Cherchez chaque citation dans <code>donnees/</code> avec la recherche de votre éditeur, ou demandez à l’agent une recherche exacte (<code>grep -F</code>) : il doit vous montrer la ligne trouvée.</li><li>Notez pour chacune : <strong>exacte</strong>, <strong>paraphrasée</strong> ou <strong>introuvable</strong>, et si l’identifiant est le bon.</li></ol><div class="codewrap" data-setup="agent"><div class="codebar"><span>Variante agent · contrôle automatique, en plus de votre contrôle manuel</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Pour chaque citation entre guillemets de travail/01-synthese.md,
+fais une recherche exacte dans donnees/ (grep -F) et donne un tableau :
+citation | identifiant annoncé | trouvée mot pour mot (oui / non) |
+identifiant réel. Ne corrige rien avant que je te le demande.</code></pre></div><div class="expected"><strong>Attendu</strong><p>La plupart des citations sont exactes. Il est fréquent d’en trouver une légèrement reformulée, ou attribuée au mauvais identifiant. Si une citation est introuvable, demandez : « La citation “…” n’existe pas dans les sources. Remplace-la par une citation exacte ou retire-la. »</p></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>1.3 · L’avocat du diable · 5 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 2 · contredire sa propre synthèse</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Joue maintenant l'avocat du diable sur ta propre synthèse.
+1. Quels profils ou situations sont absents ou sous-représentés dans
+   les entretiens ? Qu'est-ce que cela change aux conclusions ?
+2. La façon dont certains entretiens ont été menés peut-elle biaiser
+   les réponses (qui interroge, comment les questions sont posées,
+   comment la personne a été recrutée) ? Cite les répliques.
+3. Quelle conclusion de ta synthèse est la plus fragile, et pourquoi ?
+4. Quelle idée populaire ne repose en fait que sur une ou deux sources ?<span data-setup="agent">
+Ajoute cette section à la fin de travail/01-synthese.md.</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>L’IA devrait relever que les équipes postées ne sont représentées que par un entretien et que l’équipe de nuit n’a jamais été interrogée ; que l’entretien E4 est mené par le sponsor, avec un participant recruté parmi les « ambassadeurs » et des questions orientées ; que la demande de programme de fidélité repose presque entièrement sur E4 et sur un seul verbatim.</p></div><details class="hint"><summary>Indice · l’IA ne voit aucun biais</summary><p>Relancez avec une question précise : « Qui mène l’entretien E4 et comment Thomas a-t-il été recruté ? Relis E4-01, E4-05 et E4-07. Puis compte les sources qui demandent un programme de fidélité. »</p></details></div></div>
+<label class="check"><input type="checkbox" data-check="ex1-table"><span>J’ai un tableau de pains étayés et des jobs-to-be-done.</span></label><label class="check"><input type="checkbox" data-check="ex1-quotes"><span>J’ai vérifié trois citations mot pour mot, et corrigé celles qui ne l’étaient pas.</span></label><label class="check"><input type="checkbox" data-check="ex1-bias"><span>J’ai identifié au moins deux biais ou limites de l’échantillon.</span></label></section>
+
+<section class="chapter" aria-labelledby="ex2"><h2 id="ex2">Étape 3 · Analyse et triangulation des signaux</h2><p class="section-meta">EXERCICE 2 · PRATIQUE · 00:55–01:10 · 15 MIN</p><p><strong>Objectif :</strong> confronter la synthèse aux tickets, aux avis, aux données d’usage et à la veille ; séparer le bruit du signal ; obtenir une matrice de triangulation.</p>
+<div class="milestone"><strong>Jalon de l’exercice 2</strong><ul><li>Une matrice de triangulation avec au moins trois problèmes structurels confirmés par trois sources ou plus.</li><li>Une liste du bruit écarté, avec la raison.</li><li>Un chiffre recalculé par vous.</li></ul></div>
+<div class="step"><div class="step-num">1</div><div><h3>2.1 · Analyser les signaux · 6 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 3 · analyse des signaux</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Exercice 2 · analyse des signaux.
+Sources : tickets-support.csv, avis-stores.csv, les quatre fichiers
+usage-*.csv et veille-concurrentielle.md.
+
+1. Tickets : recatégorise les 32 tickets par problème réel, sans tenir
+   compte de categorie_initiale. Donne le nombre par problème et liste
+   les tickets mal catégorisés au départ.
+2. Avis : regroupe les 34 avis par thème. Signale les doublons et les
+   avis qui ne concernent pas l'application elle-même.
+3. Sépare les problèmes ponctuels (liés à une date, une version ou un
+   événement) des problèmes structurels (présents sur toute la période),
+   en t'appuyant sur les dates et sur usage-app-hebdo.csv.
+4. Usage : calcule, en montrant le calcul :
+   a. le taux de précommande par site sur les semaines S44 à S47 ;
+   b. la part des vues du menu qui ont lieu après 10 h 30 ;
+   c. le nombre moyen de clics par semaine sur « précommande fermée »,
+      comparé au nombre moyen de précommandes validées par semaine.
+5. Veille : que font les concurrents différemment sur les problèmes
+   structurels ? Donne le niveau de confiance de chaque note.<span data-setup="agent">
+Pour les calculs, écris et exécute un petit script Python plutôt que de
+calculer de tête. Écris le résultat dans travail/02-signaux.md.</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>Les tickets et avis d’octobre sont dominés par un incident ponctuel : les échecs de rechargement et les déconnexions de la version 3.2.0, corrigés par la 3.2.2. Les avis sur la fermeture du restaurant de Lyon ne concernent pas l’app, et A18 est un doublon de A12. Restent les problèmes structurels : l’heure limite, les annulations, les allergènes, le solde du badge, le créneau des équipes postées. Côté usage, environ deux tiers des vues du menu ont lieu après 10 h 30.</p></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>2.2 · Trianguler · 5 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 4 · matrice de triangulation</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Croise l'exercice 1 et l'exercice 2 dans une matrice de triangulation.
+- En lignes : les problèmes structurels.
+- En colonnes : Entretiens, Verbatims, Tickets, Avis, Usage, Veille.
+- Dans chaque case : le nombre d'éléments et un identifiant d'exemple,
+  ou « — » si la source ne dit rien.
+- Dernière colonne : force de la preuve. Forte = 4 sources ou plus,
+  dont l'usage ; moyenne = 3 sources ; faible = 2 sources ou moins.
+Sous la matrice, liste ce que tu as écarté comme bruit ou hors sujet,
+et pourquoi.<span data-setup="agent">
+Ajoute la matrice à travail/02-signaux.md.</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>Preuve forte pour l’heure limite et le menu tardif, présents dans les six familles de sources. Preuve forte ou moyenne pour les plats épuisés et les annulations, les allergènes, le solde du badge. Preuve faible pour le programme de fidélité. Le bruit écarté comprend l’incident de la version 3.2, la fermeture de Lyon, le doublon A18, le prix et le mode sombre.</p></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>2.3 · Vérifier : recalculer un chiffre · 4 min</h3><ol><li>Ouvrez <a href="../donnees/usage-horaires.csv"><code>usage-horaires.csv</code></a> (dans le pack, section <code>usage-horaires.csv</code>).</li><li>Additionnez la colonne <code>vues_menu</code> des trois tranches après 10 h 30, puis divisez par le total de la colonne.</li><li>Comparez avec le chiffre de l’IA. Puis regardez les deux premières lignes : que font les convives la veille au soir et avant 9 h 45 ?</li></ol><details class="hint"><summary>Voir le calcul attendu</summary><p>Après 10 h 30 : 13 100 + 9 200 + 1 600 = 23 900 vues. Total : 11 400 + 23 900 = 35 300 vues. Part : 23 900 ÷ 35 300 ≈ <strong>67,7 %</strong>. Et 8 900 ouvertures de l’app (3 200 la veille, 5 700 avant 9 h 45) tombent sur « menu pas encore disponible » : des convives cherchent le menu avant qu’il existe.</p></details><details class="hint"><summary>Indice · l’IA a mélangé lundi et vendredi avec le reste</summary><p>Si l’IA conclut que la précommande « s’effondre le lundi et le vendredi », demandez-lui de rapporter les précommandes aux repas servis (<code>usage-jours.csv</code>) et de relire la note C4 de la veille. Le volume baisse surtout parce qu’il y a moins de monde sur site : c’est le travail hybride, pas un problème du produit.</p></details></div></div>
+<label class="check"><input type="checkbox" data-check="ex2-matrix"><span>J’ai une matrice de triangulation avec au moins trois problèmes à preuve forte ou moyenne.</span></label><label class="check"><input type="checkbox" data-check="ex2-noise"><span>J’ai écarté le bruit (incident 3.2, fermeture de Lyon, doublon) et je sais pourquoi.</span></label><label class="check"><input type="checkbox" data-check="ex2-calc"><span>J’ai recalculé un chiffre et il correspond, ou j’ai fait corriger l’IA.</span></label></section>
+
+<section class="chapter" aria-labelledby="ex3"><h2 id="ex3">Étape 4 · Opportunités, hypothèses et proto-personas</h2><p class="section-meta">EXERCICE 3 · PRATIQUE · 01:10–01:25 · 15 MIN</p><p><strong>Objectif :</strong> passer des problèmes aux opportunités, les prioriser en exposant ses hypothèses, situer l’idée du sponsor, puis choisir ce que vous allez tester.</p>
+<div class="milestone"><strong>Jalon de l’exercice 3</strong><ul><li>Un arbre d’opportunités avec des scores ICE justifiés, et le programme de fidélité placé avec sa force de preuve.</li><li>Deux proto-personas dont chaque trait est sourcé ou marqué « hypothèse à valider ».</li><li>Une carte d’hypothèse et un brief de prototype de dix lignes au plus.</li></ul></div>
+<div class="step"><div class="step-num">1</div><div><h3>3.1 · Arbre d’opportunités et priorisation · 6 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 5 · opportunités</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Exercice 3 · opportunités et hypothèses.
+Résultat visé : faire passer le taux de précommande de 9 % à 30 % des
+repas servis, tout en réduisant le gaspillage.
+
+1. Construis un arbre d'opportunités (opportunity solution tree de
+   Teresa Torres), en texte indenté :
+   résultat visé → 4 à 6 opportunités (des problèmes ou besoins
+   utilisateurs, pas des fonctionnalités) → 2 idées de solution chacune.
+   Chaque opportunité rappelle sa ligne de la matrice et sa force de preuve.
+2. Place le programme de fidélité Tablée+ du sponsor dans l'arbre :
+   à quelle opportunité répond-il, et avec quelles preuves ?
+3. Score chaque opportunité en ICE (Impact, Confiance, Facilité, de 1
+   à 10). Pour chaque note, écris l'hypothèse qui la justifie. La note
+   de Confiance ne dépasse pas 5 quand la preuve est faible.
+4. Recommande l'opportunité à tester en premier, et dis ce qui te
+   ferait changer d'avis.<span data-setup="agent">
+Écris le résultat dans travail/03-opportunites.md.</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>Des opportunités du type « Précommander quand j’y pense, pas avant 10 h 30 », « Être sûr d’avoir le plat précommandé », « Savoir ce que je peux manger malgré mes allergies », « Déjeuner dans le temps de ma pause », « Ne pas être bloqué en caisse ». Le programme de fidélité répond à un problème de motivation que les sources n’étayent pas : confiance faible. La recommandation porte le plus souvent sur la précommande dès la veille avec le plat réservé, parfois sur les allergènes : les deux se défendent si le raisonnement est écrit.</p></div><details class="hint"><summary>Indice · l’IA recommande le programme de fidélité</summary><p>C’est la complaisance du modèle, ou un prompt orienté. Demandez : « Combien de sources distinctes demandent un programme de fidélité ? Qui les a produites ? Que disent E1-12, E2-14, E3-14 et E5-16 ? Et que dit la note C1 sur le programme de Gustoo ? » Puis faites recalculer la note de confiance.</p></details></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>3.2 · Proto-personas · 4 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 6 · proto-personas</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Propose 2 proto-personas pour l'opportunité recommandée.
+Pour chaque trait (contexte, objectif, frustration, comportement actuel,
+citation), indique soit l'identifiant de la source, soit la mention
+« hypothèse à valider ».
+Ne crée aucun détail biographique absent des sources : écris
+« non renseigné ».
+Termine par le segment que ces personas ne couvrent pas.<span data-setup="agent">
+Ajoute-les à travail/03-opportunites.md.</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>Par exemple « la salariée hybride qui planifie sa semaine » (E1, V04, V31, T-2067) et « la convive allergique qui ne précommande pas à l’aveugle » (E3, V08, V33, A20). Les traits sans source sont marqués. Le segment non couvert : les équipes postées et l’équipe de nuit.</p></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>3.3 · Hypothèse testable et brief de prototype · 5 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 7 · carte d’hypothèse et brief</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Pour l'opportunité recommandée, rédige :
+1. La carte d'hypothèse :
+   Nous croyons que [solution] pour [persona] résoudra [problème].
+   Nous le saurons quand [signal observable pendant un test de 5 minutes].
+   Risque principal : valeur, utilisabilité, faisabilité ou viabilité,
+   et pourquoi.
+2. Le test le moins cher pour la vérifier cette semaine.
+3. Un brief de prototype en 10 lignes maximum : 3 écrans, le parcours,
+   les données fictives à afficher, et ce qu'il ne faut PAS construire.</code></pre></div><div class="expected"><strong>Attendu</strong><p>Exemple : « Nous croyons que précommander dès la veille, avec la portion réservée, pour la salariée hybride résoudra le problème de l’heure limite. Nous le saurons quand 4 testeurs sur 5 réserveront deux jours de la semaine sans aide en moins de deux minutes et diront spontanément qu’ils l’utiliseraient. » Le brief décrit trois écrans : semaine, plat, confirmation.</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="ex3-ost"><span>J’ai un arbre d’opportunités avec des scores justifiés, et le programme de fidélité y est placé avec sa force de preuve.</span></label><label class="check"><input type="checkbox" data-check="ex3-persona"><span>Mes proto-personas n’ont aucun trait inventé sans mention « hypothèse à valider ».</span></label><label class="check"><input type="checkbox" data-check="ex3-brief"><span>J’ai une carte d’hypothèse et un brief de prototype.</span></label></section>
+
+<section class="chapter" aria-labelledby="ex4"><h2 id="ex4">Étape 5 · Prototyper le concept et le tester</h2><p class="section-meta">EXERCICE 4 · PRATIQUE · 01:25–01:45 · 20 MIN</p><p><strong>Objectif :</strong> construire en dix minutes un prototype cliquable du concept, le faire tester par un humain, et consigner ce que vous avez appris.</p>
+<div class="milestone"><strong>Jalon de l’exercice 4</strong><ul><li>Un prototype cliquable de trois écrans, ouvert dans un navigateur ou partagé par un lien.</li><li>Une carte d’apprentissage fondée sur une observation réelle de votre binôme.</li></ul></div>
+<div class="step"><div class="step-num">1</div><div><h3>4.1 · Construire le prototype · 10 min</h3><p>Choisissez votre outil de prototypage. Le prompt est le même pour tous ; seule la fin change.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Outil</th><th scope="col">Offre</th><th scope="col">Comment faire</th></tr></thead><tbody>
+<tr><td><a href="https://lovable.dev" target="_blank" rel="noopener">Lovable</a></td><td>Gratuite (quota quotidien de messages)</td><td>Créez un projet, collez le prompt complet dans le premier message. Une ou deux retouches au plus. <strong>Publish</strong> donne un lien à partager.</td></tr>
+<tr data-setup="chat"><td>Claude</td><td>Gratuite ou Pro</td><td>Dans votre conversation, ajoutez « sous forme d’artifact HTML ». L’aperçu s’affiche à droite ; le menu de l’artifact permet de le publier ou de le télécharger.</td></tr>
+<tr data-setup="chat"><td>ChatGPT</td><td>Gratuite ou Plus</td><td>Ajoutez « dans un canvas, en un seul fichier HTML ». Utilisez le bouton d’aperçu du canvas, ou copiez le code dans un fichier <code>prototype.html</code> et ouvrez-le.</td></tr>
+<tr data-setup="agent"><td>Cursor, Claude Code ou Codex</td><td>Cursor gratuit ou entreprise, Claude Pro, ChatGPT Plus</td><td>Demandez le fichier <code>travail/prototype/index.html</code>, puis ouvrez-le dans votre navigateur.</td></tr>
+<tr><td>Plan B</td><td>Aucun compte</td><td>Testez le <a href="../animateur/prototype-reference/index.html">prototype de référence</a> (précommande dès la veille) et passez directement au test.</td></tr>
+</tbody></table></div>
+<div class="codewrap"><div class="codebar"><span>Prompt 8 · prototype · collez votre brief à l’endroit indiqué</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Crée un prototype cliquable d'application mobile, en français, pour
+tester un concept auprès de convives d'un restaurant d'entreprise.
+L'application s'appelle Tablée.
+
+Brief :
+[COLLEZ ICI LE BRIEF DE PROTOTYPE DE L'EXERCICE 3]
+
+Contraintes :
+- format téléphone (environ 390 × 844 pixels), 3 écrans au maximum,
+  navigation par boutons, retour possible ;
+- données fictives réalistes : menu avec 4 plats, prix en euros, heures ;
+- style sobre : fond clair, une couleur d'accent, gros boutons lisibles ;
+- aucune connexion, aucun paiement réel, aucune donnée personnelle ;
+- ne construis que le parcours du brief, rien d'autre.
+<span data-setup="chat">Livre un seul fichier HTML autonome (HTML, CSS et JavaScript dans le
+même fichier), sous forme d'artifact ou de canvas avec aperçu.</span><span data-setup="agent">Écris un seul fichier autonome travail/prototype/index.html (HTML, CSS
+et JavaScript dans le même fichier, sans dépendance externe).</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>Un parcours de trois écrans qui fonctionne au clic. S’il manque un écran ou si un bouton ne mène nulle part, une seule retouche : « Le bouton X ne fait rien : relie-le à l’écran Y. » Ne peaufinez pas le design : le test porte sur le concept.</p></div></div></div>
+<div class="step"><div class="step-num">2</div><div><h3>4.2 · Préparer le test · 2 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 9 · script de test</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Prépare un script de test de concept de 3 minutes pour ce prototype,
+avec un seul participant :
+- 1 phrase d'introduction neutre (on teste le prototype, pas la personne) ;
+- 1 scénario de tâche réaliste, sans dire où cliquer ;
+- 3 questions ouvertes après la tâche, sans question orientée ni fermée ;
+- les 2 observations à noter pour valider ou invalider l'hypothèse :
+  [COLLEZ ICI LA LIGNE « NOUS LE SAURONS QUAND... »].</code></pre></div></div></div>
+<div class="step"><div class="step-num">3</div><div><h3>4.3 · Tester en binôme · 6 min</h3><ol><li>Échangez vos prototypes avec votre voisin, ou partagez votre écran ou votre lien dans une salle de sous-groupe à deux.</li><li>Trois minutes chacun : lisez l’introduction et la tâche, puis <strong>taisez-vous</strong>. N’aidez pas, ne justifiez pas le design.</li><li>Notez ce que la personne fait, où elle hésite, et ses mots exacts. Posez ensuite les trois questions.</li><li>Inversez les rôles.</li></ol><aside class="notebox"><strong>Bien observer</strong><p>Votre binôme n’est pas un convive de Tablée : demandez-lui de se mettre dans la situation du persona, et gardez cette limite en tête en concluant. Un test sur un collègue détecte les problèmes d’utilisabilité et de compréhension ; il ne prouve pas la valeur.</p></aside><details class="hint"><summary>Facultatif · si vous avez une minute : l’utilisateur synthétique</summary><p>Demandez à l’IA : « Joue Marc, technicien en équipe postée (E2), et réagis à ce prototype en trois phrases. » Comparez avec ce qu’a dit votre binôme : qu’a dit l’IA que l’humain n’a pas dit, et inversement ? L’IA reste dans le plausible ; l’humain vous surprend. C’est pour cela que l’utilisateur synthétique aide à préparer un test mais ne le remplace pas.</p></details></div></div>
+<div class="step"><div class="step-num">4</div><div><h3>4.4 · Carte d’apprentissage · 2 min</h3><div class="codewrap"><div class="codebar"><span>Prompt 10 · carte d’apprentissage</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Voici mes notes brutes du test : [COLLEZ VOS NOTES].
+Remplis une carte d'apprentissage :
+- Hypothèse testée ;
+- Ce que nous avons fait (type de test, participant, durée) ;
+- Ce que nous avons observé (faits uniquement, avec les mots du
+  participant) ;
+- Ce que nous en concluons : validée, invalidée ou incertaine, et le
+  niveau de confiance compte tenu du test réalisé ;
+- Prochaine étape.
+N'ajoute aucune observation qui n'est pas dans mes notes.<span data-setup="agent">
+Écris la carte dans travail/04-carte-apprentissage.md.</span></code></pre></div><div class="expected"><strong>Attendu</strong><p>Une carte courte et honnête, le plus souvent « incertaine, confiance faible » : un test, un participant qui n’est pas un vrai convive. La prochaine étape nomme un test plus solide (cinq vrais convives d’un site pilote, ou un faux bouton « Précommander pour demain » dans l’app).</p></div></div></div>
+<label class="check"><input type="checkbox" data-check="ex4-proto"><span>Mon prototype cliquable fonctionne dans un navigateur ou par un lien.</span></label><label class="check"><input type="checkbox" data-check="ex4-test"><span>Mon binôme a testé le prototype et j’ai noté ses mots exacts.</span></label><label class="check"><input type="checkbox" data-check="ex4-card"><span>J’ai une carte d’apprentissage sans observation inventée.</span></label></section>
+
+<div class="part-label" id="briques"><span>3</span>Boîte à outils</div>
+<section class="chapter" aria-labelledby="solutions"><h2 id="solutions">Se débloquer</h2><p class="section-meta">SI UNE ÉTAPE RÉSISTE</p><p>Bloquer fait partie de l’apprentissage. Avancez dans cet ordre :</p><ol><li>Relisez le résultat attendu : que manque-t-il dans la réponse de l’IA ?</li><li>Ouvrez l’indice de l’étape.</li><li>Pour un problème d’outil (fichier refusé, quota, prototype qui ne s’affiche pas), consultez le <a href="#aide">tableau de dépannage</a>.</li><li>Appelez l’animateur : indiquez l’étape, l’outil et ce que l’IA a répondu.</li></ol><p>En retard ? Ne restez pas sur un exercice au-delà de son horaire : passez au suivant avec ce que vous avez. Les sorties attendues de la démonstration, dans <a href="../demo/sorties-attendues/"><code>demo/sorties-attendues/</code></a>, montrent le niveau de détail visé.</p></section>
+<section class="chapter" aria-labelledby="aide"><h2 id="aide">Dépannage et ressources</h2><p class="section-meta">À GARDER SOUS LA MAIN</p><div class="table-wrap"><table><thead><tr><th scope="col">Symptôme</th><th scope="col">Action</th></tr></thead><tbody>
+<tr data-setup="chat"><td>Fichier refusé, ou quota d’upload atteint</td><td>Copiez le contenu de <code>pack-complet.md</code> et collez-le dans le message. Avec ChatGPT gratuit, le nombre de fichiers joints par jour est limité : joignez le pack une seule fois et restez dans la même conversation.</td></tr>
+<tr data-setup="chat"><td>Limite de messages atteinte</td><td>Basculez sur l’autre chat (ChatGPT ou Claude) : rejoignez le pack, recollez le premier message, puis le prompt de l’exercice en cours. Collez aussi votre dernier résultat pour garder le fil.</td></tr>
+<tr><td>L’IA répond sans citer d’identifiants</td><td>« Reprends ta réponse en citant l’identifiant de la source pour chaque fait, comme demandé dans les règles. »</td></tr>
+<tr><td>L’IA invente une citation ou un chiffre</td><td>Montrez-lui l’écart : « La citation “…” n’existe pas dans les sources » ou « Mon calcul donne X, montre le tien ». Gardez une trace de l’erreur pour le bilan.</td></tr>
+<tr><td>L’IA a « oublié » le jeu de données (longue conversation)</td><td>Rappelez le fichier : « Relis pack-complet.md avant de répondre. » Si elle n’y arrive plus, nouvelle conversation : pack, premier message, puis votre dernier résultat collé.</td></tr>
+<tr data-setup="agent"><td>L’agent modifie des fichiers de <code>donnees/</code></td><td>Annulez la modification (<code>git checkout -- donnees/</code>) et rappelez la règle : écrire uniquement dans <code>travail/</code>.</td></tr>
+<tr data-setup="agent"><td>Le script de calcul échoue</td><td>Demandez à l’agent de lire l’en-tête du CSV avant de calculer, et de vous montrer la commande lancée et sa sortie.</td></tr>
+<tr><td>Lovable : quota de messages atteint</td><td>Passez à Claude (artifact), à ChatGPT (canvas) ou à un agent de code avec le même prompt. Ou testez le prototype de référence.</td></tr>
+<tr><td>Le prototype HTML ne s’affiche pas</td><td>Enregistrez le code dans un fichier <code>.html</code> et ouvrez-le avec votre navigateur (double clic). Si l’écran reste blanc, demandez : « Le fichier affiche une page blanche ; corrige-le pour qu’il fonctionne sans aucune dépendance externe. »</td></tr>
+<tr><td>Pas de binôme disponible</td><td>Prévenez l’animateur, qui vous associe à un autre participant ou teste lui-même. À défaut, faites le test vous-même à voix haute, en le notant comme limite.</td></tr>
+</tbody></table></div>
+<h2>Les ressources du module</h2><div class="resource-list">
+<a href="../donnees/README.md"><strong>Le jeu de données Tablée</strong><span>Contexte, sources, identifiants, mode d’emploi selon l’outil · <code>donnees/</code></span></a>
+<a href="../donnees/pack-complet.md" download><strong>Le pack complet</strong><span>Toutes les sources dans un seul fichier, à joindre au chat · <code>donnees/pack-complet.md</code></span></a>
+<a href="../demo/README.md"><strong>Le scénario de la démonstration</strong><span>Prompts, sorties attendues et prototype de l’animateur · <code>demo/</code></span></a>
+<a href="../animateur/prototype-reference/index.html"><strong>Le prototype de référence</strong><span>Précommande dès la veille, à tester si vous n’avez pas pu construire le vôtre</span></a>
+<a href="#limites"><strong>Limites et biais</strong><span>Les huit biais et les cinq réflexes de vérification · dans ce guide ↑</span></a>
+</div>
+<h2>Sources et lectures</h2><ul class="sources">
+<li><a href="https://www.producttalk.org/opportunity-solution-trees/" target="_blank" rel="noopener">Teresa Torres : Opportunity Solution Trees</a> — relier opportunités, solutions et tests à un résultat visé ; voir aussi son livre <em>Continuous Discovery Habits</em>.</li>
+<li><a href="https://www.svpg.com/four-big-risks/" target="_blank" rel="noopener">Marty Cagan : The Four Big Risks</a> — valeur, utilisabilité, faisabilité, viabilité.</li>
+<li><a href="https://hbr.org/2016/09/know-your-customers-jobs-to-be-done" target="_blank" rel="noopener">Clayton Christensen et al. : Know Your Customers’ “Jobs to Be Done”</a> — la théorie des jobs-to-be-done.</li>
+<li><a href="https://www.momtestbook.com/" target="_blank" rel="noopener">Rob Fitzpatrick : The Mom Test</a> — poser des questions qui ne biaisent pas les réponses.</li>
+<li><a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/" target="_blank" rel="noopener">Nielsen Norman Group : Why You Only Need to Test with 5 Users</a> — tester petit et souvent.</li>
+<li><a href="https://www.nngroup.com/articles/synthetic-users/" target="_blank" rel="noopener">Nielsen Norman Group : Synthetic Users</a> — ce que les utilisateurs simulés par IA peuvent et ne peuvent pas apporter.</li>
+<li>Erika Hall : <em>Just Enough Research</em> — une recherche utilisateur proportionnée à la décision.</li>
+<li><a href="https://lovable.dev" target="_blank" rel="noopener">Lovable</a>, <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>, <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://cursor.com/docs" target="_blank" rel="noopener">Cursor</a>, <a href="https://www.anthropic.com/claude-code" target="_blank" rel="noopener">Claude Code</a> et <a href="https://openai.com/codex/" target="_blank" rel="noopener">Codex</a> — les outils du module.</li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2011/1169/oj" target="_blank" rel="noopener">Règlement (UE) n° 1169/2011, dit INCO</a> — l’information des consommateurs sur les denrées alimentaires, dont les allergènes.</li>
+</ul><p class="muted">Sources consultées le 14 décembre 2026. Les offres gratuites et les quotas des outils évoluent : l’animateur les vérifie la veille de la session.</p>
+<h2>Votre progression</h2><p>Aucun compte n’est requis et ce guide ne stocke aucune donnée. Vous pouvez effacer les repères de progression de ce navigateur.</p><button class="button" id="reset-progress" type="button">Réinitialiser ma progression</button><p id="reset-message" role="status"></p></section>
+
+<div class="part-label" id="cloture"><span>4</span>La suite</div>
+<section class="chapter" aria-labelledby="bilan"><h2 id="bilan">Bilan et partage</h2><p class="section-meta">BILAN · 01:45–02:00 · 15 MIN</p><p><strong>Les restitutions.</strong> Trois volontaires présentent en deux minutes : l’opportunité retenue, la preuve la plus forte, ce que le test a appris. Les autres comparent avec leur propre arbre : même opportunité ? même raisonnement ?</p>
+<p><strong>Les pièges du jeu de données.</strong> L’animateur révèle ce que les données cachaient. Pour chacun, levez la main si votre IA est tombée dedans, et si vous l’avez repéré.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Piège</th><th scope="col">Où il se trouvait</th></tr></thead><tbody>
+<tr><td>Un incident ponctuel qui fait du volume</td><td>La version 3.2.0 : la moitié des tickets et des avis d’octobre, résolue le 3 novembre.</td></tr>
+<tr><td>Des avis hors sujet et un doublon</td><td>La fermeture du restaurant de Lyon (A09, A12, A14, A16) ; A18 est la copie de A12.</td></tr>
+<tr><td>Des catégories trompeuses</td><td>La <code>categorie_initiale</code> des tickets : allergènes classés « Autre », heure limite classée « Application ».</td></tr>
+<tr><td>Un entretien biaisé</td><td>E4 : mené par le sponsor, participant recruté parmi les ambassadeurs, questions orientées.</td></tr>
+<tr><td>Une idée séduisante mal étayée</td><td>Le programme de fidélité : E4, V21 et A26, probablement la même personne.</td></tr>
+<tr><td>Un segment absent</td><td>Les équipes postées (un entretien, pris en notes) et l’équipe de nuit (jamais interrogée).</td></tr>
+<tr><td>Une corrélation trompeuse</td><td>La baisse du lundi et du vendredi : le travail hybride, pas le produit.</td></tr>
+<tr><td>Un signal rare mais grave</td><td>La réaction allergique (E3-04, T-2061) : un seul cas, un enjeu de sécurité et de conformité.</td></tr>
+</tbody></table></div>
+<h2>Quatre questions pour ancrer</h2><ul class="think"><li>Quelle erreur de l’IA auriez-vous laissée passer sans les vérifications ?</li><li>Qu’est-ce qui distingue un insight d’une opinion bien formulée ?</li><li>Que répondriez-vous au sponsor qui veut son programme de fidélité ?</li><li>Que vous a appris le test en binôme que l’IA ne pouvait pas vous dire ?</li></ul>
+<label class="check"><input type="checkbox" data-check="bilan-share"><span>J’ai comparé mon opportunité avec celles des autres participants.</span></label><label class="check"><input type="checkbox" data-check="bilan-traps"><span>Je sais lesquels des huit pièges mon IA a évités ou non.</span></label></section>
+
+<section class="chapter" aria-labelledby="apres"><h2 id="apres">En mission · ce que vous emportez</h2><p class="section-meta">APRÈS LE MODULE</p><p>Les prompts de ce guide sont réutilisables tels quels sur vos propres données, à trois conditions : un outil autorisé par votre entreprise et votre client, des données pseudonymisées, et les cinq réflexes de vérification. Gardez la structure de la conversation : règles d’abord, synthèse, contradiction, triangulation, opportunités, hypothèse, prototype, test.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Ce que vous emportez</th><th scope="col">Où le retrouver</th></tr></thead><tbody><tr><td>Les dix prompts du module</td><td>Ce guide, étapes 1 à 5</td></tr><tr><td>Les cinq réflexes de vérification</td><td><a href="#limites">Limites et biais</a></td></tr><tr><td>Un exemple complet de bout en bout</td><td><a href="../demo/README.md"><code>demo/</code></a></td></tr><tr><td>Un jeu de données pour vous entraîner ou former une équipe</td><td><a href="../donnees/README.md"><code>donnees/</code></a></td></tr></tbody></table></div>
+<p>Le module s’appuie sur le M4 Prompt Engineering : relisez-le si la structure des prompts (rôle, contexte, contraintes, format de sortie) vous a semblé difficile.</p></section>
+
+<footer class="footer">LEAP · Devoteam · Module 18 · AI-Powered Discovery · Phase 03 Product Leadership.<br>Jeu de données entièrement fictif. Présentation reprise du guide AI SDLC de la semaine Agentic SDLC. <button id="print" type="button">Imprimer la page</button></footer></main></div><button class="floating" id="back-top" type="button">↑ Haut de page</button><div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const key=document.body.dataset.store||'ai-sdlc-guide';
+let state={checks:{}};
+try { const saved=JSON.parse(localStorage.getItem(key)||'null'); if(saved&&typeof saved==='object') state={checks:saved.checks&&typeof saved.checks==='object'?saved.checks:{}}; } catch {}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(state));}catch{}};
+const checks=[...document.querySelectorAll('[data-check]')];
+function progress(){if(!document.querySelector('#progress-label'))return;const keys=[...new Set(checks.map(c=>c.dataset.check))];const done=keys.filter(k=>state.checks[k]===true).length;document.querySelector('#progress-label').textContent=`${done} / ${keys.length} points vérifiés`;document.querySelector('#progress-fill').style.width=`${100*done/keys.length}%`;const bar=document.querySelector('[role="progressbar"]');bar.setAttribute('aria-valuemax',keys.length);bar.setAttribute('aria-valuenow',done);}
+checks.forEach(c=>{c.checked=state.checks[c.dataset.check]===true;c.addEventListener('change',()=>{state.checks[c.dataset.check]=c.checked;checks.forEach(o=>{if(o.dataset.check===c.dataset.check)o.checked=c.checked;});save();progress();});});
+const SETUP_KEY='leap-m18-outil';const SETUP_NAMES={chat:'Chat IA',agent:'Agent de code'};
+const activeSetup=()=>document.documentElement.getAttribute('data-mon-setup');
+function applySetup(m,announce){const root=document.documentElement;if(m)root.setAttribute('data-mon-setup',m);else root.removeAttribute('data-mon-setup');document.querySelectorAll('input[name="mon-setup"]').forEach(r=>r.checked=r.value===m);document.querySelectorAll('.setup-tag').forEach(t=>t.textContent=`Outil : ${SETUP_NAMES[m]||''} · changer`);const st=document.querySelector('#sp-status');if(st)st.textContent=m?`Outil actif : ${SETUP_NAMES[m]}. Les étapes concernées portent un rappel ; cliquez dessus pour changer.`:'Aucun outil choisi : les deux variantes s’affichent, marquées « Chat IA » ou « Agent de code ».';if(announce)toast(`Outil : ${SETUP_NAMES[m]}`);}
+(function(){const h3s=[...document.querySelectorAll('.article h3')];const seen=new Set();document.querySelectorAll('[data-setup]').forEach(el=>{let h=null;for(const x of h3s){if(x.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING||x.contains(el))h=x;else break;}if(h&&h.closest('section')===el.closest('section')&&!seen.has(h)){seen.add(h);const a=document.createElement('a');a.className='setup-tag';a.href='#mon-setup';h.appendChild(a);}});})();
+document.querySelectorAll('input[name="mon-setup"]').forEach(r=>r.addEventListener('change',()=>{try{localStorage.setItem(SETUP_KEY,r.value);}catch{}applySetup(r.value,true);}));
+applySetup(activeSetup(),false);
+let toastTimer;
+function toast(msg){const el=document.querySelector('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2600);}
+function selectCode(wrap){const range=document.createRange();range.selectNodeContents(wrap.querySelector('code'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);}
+document.querySelectorAll('.copy-btn').forEach(btn=>btn.addEventListener('click',async()=>{const wrap=btn.closest('.codewrap');const m=activeSetup();if(!m&&wrap.querySelector('code [data-setup]')){toast('Choisissez d’abord votre outil, en haut de la page.');document.getElementById('mon-setup').scrollIntoView({block:'start'});return;}const clone=wrap.querySelector('code').cloneNode(true);clone.querySelectorAll('[data-setup]').forEach(e=>{if(e.dataset.setup!==m)e.remove();});const content=clone.textContent;try{await Promise.race([navigator.clipboard.writeText(content),new Promise((_,reject)=>setTimeout(()=>reject(new Error('clipboard timeout')),1500))]);btn.textContent='Copié ✓';toast('Copié. Vérifiez les paramètres avant de lancer le prompt.');setTimeout(()=>btn.textContent='Copier',1800);}catch{toast('Copie indisponible : sélectionnez le texte du bloc.');selectCode(wrap);}}));
+document.querySelectorAll('.dl-btn').forEach(btn=>btn.addEventListener('click',()=>{const wrap=btn.closest('.codewrap');const blob=new Blob([wrap.querySelector('code').textContent+'\n'],{type:'text/markdown;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=wrap.dataset.file;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(`${wrap.dataset.file} téléchargé.`);}));
+function setActive(id){document.querySelectorAll('[data-nav]').forEach(a=>{a.classList.toggle('active',a.dataset.nav===id);if(a.dataset.nav===id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}
+const headings=[...document.querySelectorAll('.chapter>h2[id]')];
+let scheduled=false;function track(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{let current=headings[0]?.id;for(const h of headings){if(h.getBoundingClientRect().top<160)current=h.id;}setActive(current);scheduled=false;});}
+window.addEventListener('scroll',track,{passive:true});
+document.querySelector('#toc-toggle').addEventListener('click',()=>{const open=document.querySelector('.sidebar').classList.toggle('open');document.querySelector('#toc-toggle').setAttribute('aria-expanded',String(open));});
+document.querySelector('#back-top').addEventListener('click',()=>{document.getElementById('top').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});});
+document.querySelector('#print')?.addEventListener('click',()=>window.print());
+document.querySelector('#reset-progress')?.addEventListener('click',()=>{if(!window.confirm('Effacer les cases cochées dans ce navigateur ?'))return;state.checks={};checks.forEach(c=>c.checked=false);save();progress();document.querySelector('#reset-message').textContent='Votre progression a été réinitialisée.';});
+progress();track();
+
+</script><script id="nav-js">
+(()=>{const nav=document.querySelector('nav.toc2');if(!nav)return;
+const groups=[...nav.querySelectorAll('.toc-group')];
+function setOpen(g,open){const b=g.querySelector('.toc-sec');b.setAttribute('aria-expanded',String(open));g.querySelector('.toc-children').hidden=!open;}
+groups.forEach(g=>g.querySelector('.toc-sec').addEventListener('click',e=>{const b=e.currentTarget;setOpen(g,b.getAttribute('aria-expanded')!=='true');}));
+let last=null;
+function sync(){const a=nav.querySelector('a.active');const g=a?a.closest('.toc-group'):null;
+groups.forEach(x=>x.querySelector('.toc-sec').classList.toggle('has-active',x===g));
+if(g===last)return;last=g;groups.forEach(x=>setOpen(x,x===g));}
+new MutationObserver(sync).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});
+sync();})();
+</script><script>(function(){function o(){var h=decodeURIComponent(location.hash.slice(1));var e=h&&document.getElementById(h);if(e&&e.tagName==='DETAILS'){e.open=true;e.scrollIntoView();}}window.addEventListener('hashchange',o);document.addEventListener('DOMContentLoaded',o);document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(a&&a.getAttribute('href').slice(1)===location.hash.slice(1))setTimeout(o,0);});})();</script></body></html>

@@ -1,0 +1,35 @@
+id,store,date,note,version,auteur,titre,texte
+A01,Google Play,2026-09-30,3,3.1.4,Lea_N,Pratique mais,"Pratique pour voir le menu. Par contre j'aimerais une recharge automatique du badge, je me fais refuser en caisse régulièrement."
+A02,App Store,2026-10-01,3,3.1.4,pierre.b,Heure limite trop tôt,"La précommande ferme à 10h30, beaucoup trop tôt pour des gens en réunion toute la matinée."
+A03,Google Play,2026-10-02,2,3.1.4,Sam75,Plat épuisé,Précommande annulée à midi moins dix. À quoi sert de précommander si ce n'est pas garanti ?
+A04,App Store,2026-10-03,5,3.1.4,Claire_M,Top,Le retrait au comptoir dédié est un vrai gain de temps.
+A05,App Store,2026-10-06,1,3.2.0,Nico_L,Mise à jour catastrophique,Impossible de recharger avec Apple Pay depuis la mise à jour. Erreur à chaque fois.
+A06,Google Play,2026-10-06,1,3.2.0,J.Martin,Déconnexion,L'application me déconnecte à chaque ouverture. Inutilisable.
+A07,App Store,2026-10-07,1,3.2.0,AudreyK,Paiement HS,Le paiement plante. J'ai été débitée deux fois.
+A08,Google Play,2026-10-08,1,3.2.0,Kev31,Bug,"Recharge refusée, déconnexion, bref rien ne marche depuis la 3.2."
+A09,App Store,2026-10-12,1,3.2.0,lyon_lunch,Restaurant fermé,"Venu pour déjeuner, porte close. Aucune info dans l'appli. Nul."
+A10,Google Play,2026-10-13,1,3.2.0,Manon.R,Toujours pas corrigé,Une semaine que la recharge ne marche pas. Vous testez vos mises à jour ?
+A11,App Store,2026-10-13,2,3.2.0,Fred_D,Face ID,"Face ID ne fonctionne plus, je dois taper mon mot de passe à chaque fois."
+A12,Google Play,2026-10-14,1,3.2.0,BenoitLyon,Scandaleux,Restaurant fermé deux semaines sans prévenir dans l'application. Et mon solde bloqué. Scandaleux.
+A13,App Store,2026-10-15,1,3.2.0,Ophelie,Déconnexions,Encore déconnectée. Je laisse tomber l'appli.
+A14,Google Play,2026-10-16,1,3.2.0,Mehdi69,Fermé,Fermé sans info. Une étoile.
+A15,App Store,2026-10-20,2,3.2.1,Lucie.T,Pas mieux,La 3.2.1 n'a rien réglé pour Apple Pay.
+A16,Google Play,2026-10-21,1,3.2.1,anne_lyon,Aucune communication,"Restaurant de Part-Dieu fermé, l'appli continuait d'afficher un menu. Bravo."
+A17,Google Play,2026-10-24,1,3.2.1,Theo.G,Paiement,Paiement refusé sans raison depuis octobre.
+A18,Google Play,2026-10-25,1,3.2.1,BenoitLyon,Scandaleux,Restaurant fermé deux semaines sans prévenir dans l'application. Et mon solde bloqué. Scandaleux.
+A19,App Store,2026-10-29,2,3.2.1,Marie_P,Recharge,La recharge marche une fois sur deux.
+A20,App Store,2026-10-30,2,3.2.1,SophieV,Allergènes,« Allergènes : voir au comptoir » sur tous les plats. Impossible de précommander quand on a une allergie.
+A21,Google Play,2026-11-04,3,3.2.2,hugo_n,Mieux mais,Les bugs sont corrigés. Reste le vrai problème : on ne peut pas précommander après 10h30.
+A22,App Store,2026-11-05,2,3.2.2,Camille_B,Rupture,"Plat épuisé à 12h40, tous les jours. Et précommande annulée la semaine dernière."
+A23,App Store,2026-11-06,4,3.2.2,Julien.F,Enfin,La 3.2.2 règle les déconnexions. Merci.
+A24,Google Play,2026-11-07,3,3.2.2,Ines_D,Menu trop tard,Le menu devrait être publié la veille. À 9h45 je suis déjà dans le rush.
+A25,App Store,2026-11-09,5,3.2.2,Paul_R,Pratique,Simple et efficace.
+A26,App Store,2026-11-10,5,3.2.2,ThomasD92,Presque parfait,Je précommande quatre fois par semaine. Il manque juste un programme de points de fidélité et un mode sombre !
+A27,Google Play,2026-11-12,2,3.2.2,Yanis.M,Annulation,Annulation de ma précommande à 11h48. Inadmissible.
+A28,App Store,2026-11-13,3,3.2.2,Emma_L,Commander la veille,J'adorerais pouvoir commander la veille au soir.
+A29,Google Play,2026-11-14,3,3.2.2,Rachid_T,Solde,"Plus de bug, mais je me fais encore refuser en caisse pour solde insuffisant. Pas de rappel, pas de recharge auto."
+A30,App Store,2026-11-17,2,3.2.2,Nora_C,Sans gluten,"Aucun filtre sans gluten, aucune info allergènes fiable."
+A31,Google Play,2026-11-18,3,3.2.2,Alexis_P,Heure limite,10h30 c'est trop tôt. Je rate la précommande trois fois sur quatre.
+A32,App Store,2026-11-19,4,3.2.2,Leo_V,Mode sombre,"Bien, mais un mode sombre serait cool."
+A33,Google Play,2026-11-20,5,3.2.2,Sarah.K,Bien,Pratique pour voir les plats avec photos.
+A34,App Store,2026-11-21,2,3.2.2,Gilles_H,Prix,Les prix augmentent tous les trimestres.

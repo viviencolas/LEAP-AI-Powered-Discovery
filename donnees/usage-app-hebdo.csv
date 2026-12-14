@@ -1,0 +1,9 @@
+semaine,version_majoritaire,rechargements_tentes,rechargements_en_echec,taux_echec_rechargement_pct,deconnexions_forcees,nouveaux_avis_stores,note_moyenne_avis_semaine,note_globale_store_fin_semaine
+S40,3.1.4,5700,120,2.1,300,14,4.1,4.1
+S41,3.2.0,6100,1458,23.9,4100,61,2.6,3.8
+S42,3.2.0,5450,1232,22.6,3900,58,2.4,3.6
+S43,3.2.1,5600,1014,18.1,2100,47,2.9,3.5
+S44,3.2.1,6050,968,16.0,1800,35,3.1,3.4
+S45,3.2.2,6200,211,3.4,380,19,3.8,3.4
+S46,3.2.2,5900,148,2.5,310,15,4.0,3.4
+S47,3.2.2,5950,137,2.3,290,13,4.0,3.5

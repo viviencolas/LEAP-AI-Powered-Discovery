@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablée · recharge automatique · prototype de démonstration</title>
+<style>
+:root{--accent:#1f7a5a;--accent-soft:#e6f3ee;--text:#1f2a2e;--muted:#5f6b70;--line:#e3e7e8;--warn:#b5462f;--warn-soft:#fdecea;--bg:#f4f6f6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#d9dfdf;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text)}
+.note{font-size:12px;color:#4a5558;max-width:390px;text-align:center}
+.phone{width:390px;height:844px;max-width:100vw;max-height:100vh;background:var(--bg);border-radius:38px;box-shadow:0 30px 60px rgba(0,0,0,.18),0 0 0 10px #1f2a2e;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.status{height:44px;flex:0 0 44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;font-size:13px;font-weight:600}
+.screen{display:none;flex:1;flex-direction:column;padding:8px 20px 24px;overflow:auto}
+.screen.on{display:flex}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 16px}
+.top h1{font-size:20px;margin:0}
+.back{border:0;background:white;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.logo{font-weight:800;font-size:22px;color:var(--accent);letter-spacing:-.5px}
+.card{background:white;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.balance{font-size:44px;font-weight:800;margin:4px 0 2px;letter-spacing:-1px}
+.alert{display:flex;gap:10px;align-items:flex-start;background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;margin-top:10px}
+.ok-badge{display:none;align-items:center;gap:8px;background:var(--accent-soft);color:var(--accent);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin-top:10px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn.primary{background:var(--accent);color:white}
+.btn.ghost{background:white;color:var(--text);border:1px solid var(--line)}
+.menu-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.menu-item:last-child{border-bottom:0}
+.choices{display:flex;gap:8px;margin-top:10px}
+.choice{flex:1;border:2px solid var(--line);background:white;border-radius:12px;padding:12px 0;font-size:16px;font-weight:700;cursor:pointer;color:var(--text)}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:6px 0}
+.rule{font-size:16px;line-height:1.5;background:var(--accent-soft);border-radius:14px;padding:14px;color:#174d3a;margin-top:6px}
+.sim{font-size:14px;line-height:1.7;margin-top:8px}
+.sim div{opacity:0;transform:translateY(6px);transition:all .35s}
+.sim div.show{opacity:1;transform:none}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.spacer{flex:1}
+</style>
+</head>
+<body>
+<p class="note">Prototype de démonstration du module LEAP M18 · données fictives · aucun paiement réel.</p>
+<main class="phone" aria-label="Prototype Tablée">
+  <div class="status"><span>11:02</span><span>●●● 5G</span></div>
+
+  <section class="screen on" id="s1" aria-label="Accueil">
+    <div class="top"><span class="logo">Tablée</span></div>
+    <div class="card">
+      <span class="label">Solde du badge</span>
+      <div class="balance" id="balance">3,20 €</div>
+      <span class="small">Restaurant · Toulouse Usine Aéro</span>
+      <div class="alert" id="low"><span aria-hidden="true">⚠</span><span>Solde bas : vous risquez d’être refusé en caisse ce midi (plateau moyen 8,90 €).</span></div>
+      <div class="ok-badge" id="okbadge"><span aria-hidden="true">✓</span><span id="okbadge-text">Recharge auto activée</span></div>
+      <button class="btn primary" id="cta" data-go="s2">Activer la recharge automatique</button>
+    </div>
+    <div class="card">
+      <span class="label">Menu du jour</span>
+      <div class="menu-item"><span>Curry de poisson, riz basmati</span><span>6,40 €</span></div>
+      <div class="menu-item"><span>Lasagnes végétariennes</span><span>5,90 €</span></div>
+      <div class="menu-item"><span>Poulet rôti, haricots verts</span><span>6,20 €</span></div>
+      <div class="menu-item"><span>Salade composée</span><span>4,80 €</span></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s2" aria-label="Réglage de la recharge automatique">
+    <div class="top"><button class="back" data-go="s1" aria-label="Retour">←</button><h1>Recharge automatique</h1></div>
+    <div class="card">
+      <span class="label">Quand mon solde passe sous</span>
+      <div class="choices" data-group="seuil"><button class="choice sel" data-v="5">5 €</button><button class="choice" data-v="10">10 €</button></div>
+    </div>
+    <div class="card">
+      <span class="label">Je recharge</span>
+      <div class="choices" data-group="montant"><button class="choice sel" data-v="20">20 €</button><button class="choice" data-v="30">30 €</button><button class="choice" data-v="50">50 €</button></div>
+    </div>
+    <div class="card">
+      <div class="row"><span>Carte</span><strong>Visa •••• 4242</strong></div>
+      <div class="row"><span>Plafond mensuel</span><strong>100 €</strong></div>
+      <p class="small" id="explain">Quand votre solde passe sous 5 €, nous rechargeons 20 € sur votre carte. Jamais plus de 100 € par mois.</p>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn primary" data-go="s3">Activer</button>
+  </section>
+
+  <section class="screen" id="s3" aria-label="Confirmation">
+    <div class="top"><button class="back" data-go="s2" aria-label="Modifier">←</button><h1>C’est activé</h1></div>
+    <div class="card">
+      <span class="label">Votre règle</span>
+      <div class="rule" id="rule">Quand votre solde passe sous 5 €, nous rechargeons 20 €.</div>
+    </div>
+    <div class="card">
+      <span class="label">Et ce midi ?</span>
+      <div class="sim" id="sim">
+        <div>🧾 Plateau : 8,90 € · solde : 3,20 €</div>
+        <div id="sim2">⚡ Recharge automatique : +20,00 €</div>
+        <div>✅ Paiement accepté</div>
+        <div id="sim4">💳 Nouveau solde : 14,30 €</div>
+      </div>
+      <button class="btn ghost" id="simulate">Simuler un passage en caisse</button>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn primary" id="done" data-go="s1">Terminer</button>
+  </section>
+</main>
+<script>
+const state={seuil:5,montant:20,active:false};
+const fmt=n=>n.toFixed(2).replace('.',',')+' €';
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));if(id==='s3')resetSim();}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{if(b.id==='done')activate();show(b.dataset.go);}));
+document.querySelectorAll('[data-group]').forEach(g=>g.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{g.querySelectorAll('.choice').forEach(x=>x.classList.toggle('sel',x===c));state[g.dataset.group]=+c.dataset.v;update();})));
+function update(){
+  const txt=`Quand votre solde passe sous ${state.seuil} €, nous rechargeons ${state.montant} €`;
+  document.getElementById('explain').textContent=`${txt} sur votre carte. Jamais plus de 100 € par mois.`;
+  document.getElementById('rule').textContent=`${txt}.`;
+  document.getElementById('sim2').textContent=`⚡ Recharge automatique : +${fmt(state.montant)}`;
+  document.getElementById('sim4').textContent=`💳 Nouveau solde : ${fmt(3.2+state.montant-8.9)}`;
+}
+function resetSim(){document.querySelectorAll('#sim div').forEach(d=>d.classList.remove('show'));}
+document.getElementById('simulate').addEventListener('click',()=>{resetSim();document.querySelectorAll('#sim div').forEach((d,i)=>setTimeout(()=>d.classList.add('show'),300+i*500));});
+function activate(){
+  state.active=true;
+  document.getElementById('low').style.display='none';
+  document.getElementById('okbadge').style.display='flex';
+  document.getElementById('okbadge-text').textContent=`Recharge auto activée · sous ${state.seuil} €, +${state.montant} €`;
+  document.getElementById('cta').textContent='Modifier la recharge automatique';
+}
+update();
+</script>
+</body>
+</html>
