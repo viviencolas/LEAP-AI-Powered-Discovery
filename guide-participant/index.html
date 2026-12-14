@@ -326,10 +326,82 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 .article .pipeline .pipe-step{font-size:12.5px}
 .sources li{font-size:14px}
 </style>
+<style id="leap-theme">
+/* Identité LEAP (leap-devoteam.lovable.app) : couche de style finale, la structure du guide est inchangée. */
+:root{--bg:#fefdfb;--text:#3c3c43;--muted:#62626a;--blue:#fa596b;--blue2:#ef4a5d;--line:#e1ddd8;--panel:#fff;--code:#3c3c43;--pink:#f8d8db;--poppy:#fa596b;--poppy-light:#ff9399;--poppy-lighter:#f8d8db;--dark:#3c3c43;--ink:#3c3c43;--warm:#e8e0d4;--yellow:#f1bf4e;--mint:#5bd295;--sky:#78bff9;--shadow-sm:0 8px 40px -12px rgba(78,78,87,.15);--shadow-md:0 18px 50px -16px rgba(78,78,87,.22);--shadow-lg:0 28px 70px -20px rgba(78,78,87,.25)}
+body{background:var(--bg);color:var(--ink);font-family:'Montserrat','Inter',system-ui,sans-serif;font-weight:400}
+a{color:var(--poppy)}a:hover{color:#d63a4e}
+.article strong,.article>p strong,strong{font-weight:600;color:var(--ink)}
+/* En-tête translucide, logo Devoteam | LEAP */
+.topbar{height:72px;background:rgba(254,253,251,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(225,221,216,.7);box-shadow:none}
+.brand{gap:14px}.brand-logo{height:30px}.brand-divider{width:1px;height:22px;background:var(--line)}
+.brand-program{font-size:13px;font-weight:600;letter-spacing:-.01em}.brand-program small{font-weight:300;color:var(--muted)}
+.topright a{border:0;background:transparent;color:var(--ink);font-size:14px;font-weight:500;padding:8px 10px;min-height:0}
+.topright a:hover{background:transparent;color:var(--poppy);transform:none}
+.topright a:last-child{background:var(--poppy);color:white;border-radius:999px;padding:10px 20px;font-weight:600;box-shadow:0 10px 26px -8px rgba(250,89,107,.6)}
+.topright a:last-child:hover{background:#ef4a5d;color:white}
+/* Mise en page aérée */
+.layout{background:transparent;border:0;grid-template-columns:minmax(230px,260px) minmax(0,940px);gap:8px}
+.sidebar{top:72px;height:calc(100vh - 72px);background:transparent;border-right:0}
+.sidebar .toc2 a.active,.sidebar .toc2 a[aria-current=location]{border-left-color:var(--poppy)}
+.toc2 .toc-head{color:var(--poppy);letter-spacing:.18em;font-weight:600}
+.sidebottom{background:rgba(255,255,255,.75);border:1px solid rgba(225,221,216,.7);border-radius:24px;box-shadow:var(--shadow-sm)}
+.progressbar{background:#f3eee8}.progressbar>div{background:var(--poppy)}
+.article{padding-top:34px}
+.breadcrumb{color:var(--muted)}.breadcrumb span{color:var(--poppy)}
+/* Hero clair, halos poppy et chauds */
+.hero{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.85);border-radius:28px;box-shadow:var(--shadow-sm)}
+.hero::before{inset:0;height:auto;filter:none;background:radial-gradient(55% 70% at 12% 18%,rgba(250,89,107,.18),transparent 70%),radial-gradient(45% 60% at 88% 22%,rgba(248,216,219,.85),transparent 70%),radial-gradient(50% 60% at 70% 105%,rgba(232,224,212,.8),transparent 70%)}
+.hero::after{display:none}
+.eyebrow{color:var(--poppy);letter-spacing:.18em;font-weight:600;font-size:11px}
+.hero h1{color:var(--ink);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.hero h1 .hero-emphasis{color:var(--poppy);font-weight:700}
+.hero p{color:rgba(60,60,67,.78);font-weight:300;font-size:15px}.hero p strong{color:var(--ink)}
+.chip{background:white;border:1px solid rgba(60,60,67,.15);color:var(--ink);border-radius:999px;font-weight:600}
+.hero-metric{background:white;border:1px solid rgba(225,221,216,.7);border-radius:24px;box-shadow:var(--shadow-sm);backdrop-filter:none}
+.hero-metric .metric-label{color:var(--muted);letter-spacing:.14em;font-weight:600}
+.hero-metric strong{color:var(--yellow);font-weight:700}
+.hero-mini{background:white;border:1px solid rgba(225,221,216,.7);border-radius:20px;color:var(--ink);box-shadow:var(--shadow-sm)}
+.hero-mini strong{color:var(--poppy)!important;font-size:24px}.hero-mini:nth-child(2) strong{color:var(--mint)!important}
+.hero-mini span{color:var(--muted)}
+/* Titres */
+.article h2{font-weight:700;letter-spacing:-.025em;border-top-color:rgba(225,221,216,.7)}
+.article h3{font-weight:600;letter-spacing:-.02em}
+.section-meta{color:var(--poppy);letter-spacing:.14em;font-size:11px}
+.part-label{color:var(--muted);letter-spacing:.18em;font-weight:600;border-top-color:rgba(225,221,216,.7)}
+.part-label span{background:var(--yellow);color:var(--ink)}
+.article li::marker{color:var(--yellow)}
+/* Cartes, tableaux, encadrés */
+.article table{border-radius:20px;border-color:rgba(225,221,216,.8);box-shadow:var(--shadow-sm)}
+.article th{background:#f3f1ee;font-weight:600}.article tr:hover td{background:#fff6f7}
+.notebox{background:#fff6f7;border:1px solid var(--pink);border-left:4px solid var(--poppy);border-radius:20px;box-shadow:none}
+.milestone{background:#effaf4;border:1px solid #c5ecd6;border-left:4px solid var(--mint);border-radius:20px}.milestone>strong{color:#1f6a3a}
+.contract{background:#fdf6e4;border:1px solid #f4dea4;border-left:4px solid var(--yellow);border-radius:20px}.contract>strong{color:#7a5200}
+.expected{background:#f6f2ec;border:1px solid #e8e0d4;border-left:4px solid var(--ink);border-radius:20px}
+.hint{border-radius:16px}.article details{border-radius:18px;background:#f8f6f3}
+.exercise{background:#f8f6f3;border-left-color:var(--poppy);border-radius:0 18px 18px 0}
+.codewrap{background:var(--ink);border:0;border-radius:22px;box-shadow:var(--shadow-md)}
+.codebar{background:#4a4a52;border-bottom:1px solid #56565e;font-weight:600}
+.copy-btn{border-radius:999px;background:var(--poppy);border-color:var(--poppy);box-shadow:0 6px 16px -6px rgba(250,89,107,.7)}
+.article p>code,.article li>code,.article td>code{background:var(--pink);color:#b3283b}
+.setup-picker{background:rgba(255,255,255,.8);border:1px solid rgba(250,89,107,.4);border-radius:28px;box-shadow:var(--shadow-sm)}
+.sp-choice{border-radius:20px;border-color:rgba(60,60,67,.15)}
+.setup-tag{border-radius:999px}
+.epic-card{border-radius:24px;border-color:rgba(225,221,216,.7);box-shadow:var(--shadow-sm)}
+.epic-head{background:var(--ink)}.epic-key{background:var(--yellow);color:var(--ink)}
+.pipe-step{border-radius:20px;border-color:rgba(225,221,216,.7);box-shadow:var(--shadow-sm)}
+.pipe-step b{color:var(--poppy);letter-spacing:.12em}
+.tag.ok{border-radius:999px}
+.button{border-radius:999px;border-color:rgba(60,60,67,.15)}.button.primary{background:var(--poppy);border-color:var(--poppy);box-shadow:0 10px 26px -8px rgba(250,89,107,.6)}
+.floating{background:var(--poppy);border-color:var(--poppy);border-radius:999px;box-shadow:0 10px 26px -8px rgba(250,89,107,.6)}
+#toast{background:var(--ink);border:0;border-radius:14px}
+.footer{color:var(--muted);border-top-color:rgba(225,221,216,.7)}
+@media(max-width:790px){.layout{display:block}.sidebar{background:white}}
+</style>
 <script>try{var m=localStorage.getItem("leap-m18-outil");document.documentElement.classList.add("setup-js");if(m==="chat"||m==="agent")document.documentElement.setAttribute("data-mon-setup",m);}catch(e){document.documentElement.classList.add("setup-js");}</script>
 </head><body data-store="leap-m18-discovery-v1">
 <a class="skip" href="#main">Aller au contenu</a>
-<header class="topbar"><a class="brand" href="../index.html"><img src="../assets/devoteam-logo.png" alt="Devoteam" class="brand-logo"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">LEAP · M18 <small>/ AI-Powered Discovery</small></span></a><nav class="topright" aria-label="Ressources"><a href="#referentiel">Discovery augmentée</a><a href="#limites">Limites et biais</a><a href="../donnees/README.md">Le jeu de données</a><a href="#parcours-etapes">Commencer</a></nav></header>
+<header class="topbar"><a class="brand" href="../index.html"><img src="../assets/devoteam-leap-lockup.png" alt="Devoteam LEAP" class="brand-logo"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">M18 · AI-Powered Discovery <small>/ Guide participant</small></span></a><nav class="topright" aria-label="Ressources"><a href="#referentiel">Discovery augmentée</a><a href="#limites">Limites et biais</a><a href="../explorateur/index.html">Le jeu de données</a><a href="#parcours-etapes">Commencer</a></nav></header>
 <div class="layout"><aside class="sidebar"><button class="sidehead" id="toc-toggle" aria-expanded="false" aria-controls="toc">Sommaire ▾</button><nav id="toc" class="toc2" aria-label="Sommaire"><span class="toc-head">M18 · AI-Powered Discovery</span><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g1" title="1 · Objectifs, déroulé et méthode"><span class="toc-n" aria-hidden="true">1</span>Objectifs<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g1" hidden><a href="#parcours" data-nav="parcours">Le parcours</a><a href="#horaire" data-nav="horaire">Déroulé</a><a href="#referentiel" data-nav="referentiel">Discovery augmentée</a><a href="#limites" data-nav="limites">Limites et biais</a><a href="#outils" data-nav="outils">Choisir son outil</a><a href="#demo" data-nav="demo">Démo</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g2" title="2 · Les cinq étapes de la pratique"><span class="toc-n" aria-hidden="true">2</span>Exercices<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g2" hidden><a href="#parcours-etapes" data-nav="parcours-etapes">Les cinq étapes</a><a href="#preparer" data-nav="preparer">1 · Charger les données</a><a href="#ex1" data-nav="ex1">2 · Synthèse de la recherche</a><a href="#ex2" data-nav="ex2">3 · Analyse des signaux</a><a href="#ex3" data-nav="ex3">4 · Opportunités et hypothèses</a><a href="#ex4" data-nav="ex4">5 · Prototyper et tester</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g3" title="3 · Se débloquer et ressources"><span class="toc-n" aria-hidden="true">3</span>Boîte à outils<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g3" hidden><a href="#solutions" data-nav="solutions">Se débloquer</a><a href="#aide" data-nav="aide">Dépannage et ressources</a></div></div><div class="toc-group"><button type="button" class="toc-sec" aria-expanded="false" aria-controls="toc-g4" title="4 · Bilan et suite"><span class="toc-n" aria-hidden="true">4</span>La suite<span class="toc-chev" aria-hidden="true">›</span></button><div class="toc-children" id="toc-g4" hidden><a href="#bilan" data-nav="bilan">Bilan et partage</a><a href="#apres" data-nav="apres">En mission</a></div></div></nav><div class="sidebottom"><strong>Suivi du module</strong><div class="progressbox"><div class="progressbar" role="progressbar" aria-label="Points vérifiés" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0"><div id="progress-fill"></div></div><div class="progresslabel" id="progress-label">0 / 0 points vérifiés</div></div><p>Les points cochés sont mémorisés localement dans ce navigateur.</p><p class="identity-help"><strong>Vos données</strong> : le jeu fictif Tablée, identique pour tous. Rien n’est à saisir dans ce guide.</p></div></aside>
 <main class="article" id="main"><div id="top" class="breadcrumb">LEAP <span>›</span> Phase 03 · Product Leadership <span>›</span> M18 · AI-Powered Discovery</div>
 <section class="hero" aria-labelledby="hero-title"><div class="hero-content"><div class="eyebrow">Module 18 / AI-Powered Discovery / Phase 03</div><h1 id="hero-title">Des signaux bruts<br><span class="hero-emphasis">à l’opportunité validée.</span></h1><p>Accélérez et fiabilisez la découverte produit avec l’IA : synthétisez des entretiens et des verbatims, croisez tickets, avis, usage et veille, faites émerger les vrais problèmes, puis <strong>testez un concept prototypé en quelques minutes</strong> avant d’investir dans le delivery. Et à chaque étape, vérifiez ce que l’IA a produit.</p><div class="chips"><span class="chip">2 h</span><span class="chip">68 minutes de pratique</span><span class="chip">Offre gratuite ou Plus / Pro</span><span class="chip">Présentiel ou à distance</span></div></div><div class="hero-aside" aria-label="Repères du module"><div class="hero-metric"><span class="metric-label">Sources à croiser</span><strong>09</strong><span class="metric-caption">Entretiens, verbatims, tickets, avis, usage, veille</span></div><div class="hero-meta"><div class="hero-mini"><strong>04</strong><span>exercices guidés</span></div><div class="hero-mini"><strong>01</strong><span>concept testé</span></div></div></div></section>
@@ -435,7 +507,7 @@ a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid 
 └── 04-carte-apprentissage.md (exercice 4)</code></pre></div><p class="muted">Les cases cochées sont mémorisées uniquement dans ce navigateur et ne sont pas transmises aux formateurs.</p></section>
 
 <section class="chapter" aria-labelledby="preparer"><h2 id="preparer">Étape 1 · Ouvrir son outil et charger les données</h2><p class="section-meta">PRÉPARATION · 00:37–00:40 · 3 MIN</p><p><strong>Objectif :</strong> une conversation (ou un agent) qui a lu tout le jeu de données et qui connaît les règles du module : citer ses sources, séparer faits et interprétations, ne rien inventer.</p>
-<div class="step"><div class="step-num">1</div><div><h3>1.1 · Récupérer les données</h3><ol data-setup="chat"><li>Téléchargez <a href="../donnees/pack-complet.md" download><code>pack-complet.md</code></a> (toutes les sources dans un seul fichier).</li><li>Ouvrez <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> ou <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> et démarrez une nouvelle conversation. Avec une offre Plus ou Pro, vous pouvez créer un <strong>Projet</strong> et y ajouter le fichier.</li><li>Joignez le fichier : bouton <strong>+</strong> dans ChatGPT, trombone dans Claude.</li></ol><ol data-setup="agent"><li>Clonez le dépôt du module, ou téléchargez-le en ZIP depuis GitHub (<strong>Code › Download ZIP</strong>) et décompressez-le.</li><li>Ouvrez le dossier dans <strong>Cursor</strong>, ou lancez <code>claude</code> (Claude Code) ou <code>codex</code> (Codex) dans un terminal à la racine du dossier.</li><li>Créez un dossier <code>travail/</code> à la racine : vos résultats y seront écrits.</li></ol><div class="codewrap" data-setup="agent"><div class="codebar"><span>Dans un terminal</span><button class="copy-btn" type="button">Copier</button></div><pre><code>git clone https://github.com/viviencolas/LEAP-AI-Powered-Discovery.git
+<div class="step"><div class="step-num">1</div><div><h3>1.1 · Récupérer les données</h3><ol data-setup="chat"><li>Téléchargez <a href="../donnees/pack-complet.md" download><code>pack-complet.md</code></a> (toutes les sources dans un seul fichier). Pour les lire vous-même, source par source, ouvrez l’<a href="../explorateur/index.html">explorateur du jeu de données</a> dans un autre onglet : il sert aussi aux vérifications.</li><li>Ouvrez <a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a> ou <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> et démarrez une nouvelle conversation. Avec une offre Plus ou Pro, vous pouvez créer un <strong>Projet</strong> et y ajouter le fichier.</li><li>Joignez le fichier : bouton <strong>+</strong> dans ChatGPT, trombone dans Claude.</li></ol><ol data-setup="agent"><li>Clonez le dépôt du module, ou téléchargez-le en ZIP depuis GitHub (<strong>Code › Download ZIP</strong>) et décompressez-le.</li><li>Ouvrez le dossier dans <strong>Cursor</strong>, ou lancez <code>claude</code> (Claude Code) ou <code>codex</code> (Codex) dans un terminal à la racine du dossier.</li><li>Créez un dossier <code>travail/</code> à la racine : vos résultats y seront écrits.</li><li>Ouvrez l’<a href="../explorateur/index.html">explorateur du jeu de données</a> dans votre navigateur (<code>explorateur/index.html</code>) pour lire les sources et vérifier ce que l’agent en tire.</li></ol><div class="codewrap" data-setup="agent"><div class="codebar"><span>Dans un terminal</span><button class="copy-btn" type="button">Copier</button></div><pre><code>git clone https://github.com/viviencolas/LEAP-AI-Powered-Discovery.git
 cd LEAP-AI-Powered-Discovery
 mkdir travail</code></pre></div></div></div>
 <div class="step"><div class="step-num">2</div><div><h3>1.2 · Faire lire les sources et poser les règles</h3><div class="codewrap"><div class="codebar"><span>Premier message · à copier tel quel</span><button class="copy-btn" type="button">Copier</button></div><pre><code>Tu es mon assistant de discovery produit pour le module LEAP M18.
@@ -632,6 +704,7 @@ N'ajoute aucune observation qui n'est pas dans mes notes.<span data-setup="agent
 <tr><td>Pas de binôme disponible</td><td>Prévenez l’animateur, qui vous associe à un autre participant ou teste lui-même. À défaut, faites le test vous-même à voix haute, en le notant comme limite.</td></tr>
 </tbody></table></div>
 <h2>Les ressources du module</h2><div class="resource-list">
+<a href="../explorateur/index.html"><strong>L’explorateur du jeu de données</strong><span>Une vue par source, avec recherche, filtres et exports CSV : idéal pour le test des trois citations et le recalcul d’un chiffre · <code>explorateur/</code></span></a>
 <a href="../donnees/README.md"><strong>Le jeu de données Tablée</strong><span>Contexte, sources, identifiants, mode d’emploi selon l’outil · <code>donnees/</code></span></a>
 <a href="../donnees/pack-complet.md" download><strong>Le pack complet</strong><span>Toutes les sources dans un seul fichier, à joindre au chat · <code>donnees/pack-complet.md</code></span></a>
 <a href="../demo/README.md"><strong>Le scénario de la démonstration</strong><span>Prompts, sorties attendues et prototype de l’animateur · <code>demo/</code></span></a>

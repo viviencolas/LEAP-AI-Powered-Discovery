@@ -27,6 +27,7 @@ Module de formation interne Devoteam, programme **LEAP**, phase 03 *Product Lead
 .
 ├── index.html                          Page d'accueil (liens vers le guide, les slides, la démo)
 ├── guide-participant/index.html        Guide participant (HTML autonome)
+├── explorateur/                        Explorateur du jeu de données (mini site statique, une vue par source)
 ├── supports/support-animateur.html     Slides de l'animateur, avec notes, téléprompteur et vue présentateur
 ├── demo/                               Démo de bout en bout jouée par l'animateur
 │   ├── README.md                       Scénario minute par minute et les six prompts
@@ -46,8 +47,8 @@ Module de formation interne Devoteam, programme **LEAP**, phase 03 *Product Lead
 │   ├── guide-animateur.md              Liste de contrôle, déroulé détaillé, plans B
 │   ├── corrige.md                      Attendus par exercice et les huit pièges du jeu de données
 │   └── prototype-reference/index.html  Prototype de référence (plan B de l'exercice 4)
-├── outils/                             Scripts qui régénèrent les CSV et le pack
-└── assets/devoteam-logo.png
+├── outils/                             Scripts qui régénèrent les CSV, le pack et les données de l'explorateur
+└── assets/                             Logos Devoteam et Devoteam | LEAP
 ```
 
 ## Déroulé de la session
@@ -97,6 +98,8 @@ Ajoutez `?check` à l'URL des slides pour lister les slides dont le contenu déb
 
 ## Le jeu de données
 
+Pour le parcourir, ouvrez l'**[explorateur](explorateur/index.html)** : un mini site statique, sans étape de build, avec un onglet par source (entretiens, verbatims, tickets façon CRM, avis façon fiche de store, tableau de bord d'usage avec exports CSV, veille). Il lit `explorateur/donnees.js`, généré à partir de `donnees/` par `outils/construire_explorateur.py` : les données affichées sont exactement celles des fichiers.
+
 Tout le module repose sur **Tablée**, une application fictive de restauration d'entreprise : la précommande plafonne à 9 % des repas au lieu de 30 %, et le sponsor veut lancer un programme de fidélité à 250 k€. Le jeu contient volontairement du bruit et des biais (incident de version, avis hors sujet, doublon, entretien orienté, segment absent, corrélation trompeuse, signal rare mais grave). Voir [`donnees/README.md`](donnees/README.md).
 
 Pour modifier les données, éditez les sources puis régénérez :
@@ -104,8 +107,9 @@ Pour modifier les données, éditez les sources puis régénérez :
 ```bash
 python3 outils/generer_donnees.py   # CSV
 python3 outils/construire_pack.py   # pack-complet.md
+python3 outils/construire_explorateur.py   # explorateur/donnees.js
 ```
 
 ## Conventions
 
-Le style visuel, la structure du guide (sélecteur d'outil, jalons, attendus, vérifications, indices, suivi de progression) et le moteur des slides (notes, téléprompteur, vue présentateur, minuteurs) reprennent ceux du guide et des supports de la semaine *Agentic SDLC* (dépôt `ai-shift-sdlc-workshop`). Tout le contenu est en français ; les données sont entièrement fictives.
+L'identité visuelle (couleurs, typographie, cartes, pastilles, en-tête avec le logo Devoteam | LEAP) reprend celle du site du programme [LEAP](https://leap-devoteam.lovable.app/programme#module-18). La structure du guide (sélecteur d'outil, jalons, attendus, vérifications, indices, suivi de progression) et le moteur des slides (notes, téléprompteur, vue présentateur, minuteurs) reprennent ceux du guide et des supports de la semaine *Agentic SDLC* (dépôt `ai-shift-sdlc-workshop`). Tout le contenu est en français ; les données sont entièrement fictives.
