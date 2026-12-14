@@ -17,6 +17,7 @@ Tous les livrables du module. Les pages HTML s'ouvrent sur GitHub Pages ; les fi
 | Page d'accueil | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/) | [`index.html`](index.html) |
 | Guide participant | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/guide-participant/index.html) | [`guide-participant/index.html`](guide-participant/index.html) |
 | Explorateur du jeu de données | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html) | [`explorateur/index.html`](explorateur/index.html) |
+| Explorateur · Contexte (page entreprise et produit Tablée) | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#contexte) | [`explorateur/index.html#contexte`](explorateur/index.html#contexte) |
 | Explorateur · Entretiens | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#entretiens) | [`explorateur/index.html#entretiens`](explorateur/index.html#entretiens) |
 | Explorateur · Verbatims | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#verbatims) | [`explorateur/index.html#verbatims`](explorateur/index.html#verbatims) |
 | Explorateur · Tickets support | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#tickets) | [`explorateur/index.html#tickets`](explorateur/index.html#tickets) |
@@ -50,7 +51,7 @@ Tous les livrables du module. Les pages HTML s'ouvrent sur GitHub Pages ; les fi
 | Dossier des données | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/tree/main/donnees) | [`donnees/`](donnees/) |
 | Mode d'emploi des données | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/README.md) | [`donnees/README.md`](donnees/README.md) |
 | Pack complet (toutes les sources, un fichier) | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/pack-complet.md) | [`donnees/pack-complet.md`](donnees/pack-complet.md) |
-| Contexte de la mission | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/contexte-tablee.md) | [`donnees/contexte-tablee.md`](donnees/contexte-tablee.md) |
+| Contexte de la mission (source Markdown, à joindre à l'IA ; lisible dans l'onglet Contexte de l'explorateur) | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/contexte-tablee.md) | [`donnees/contexte-tablee.md`](donnees/contexte-tablee.md) |
 | Entretiens | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/tree/main/donnees/entretiens) | [`donnees/entretiens/`](donnees/entretiens/) |
 | Verbatims d'enquête | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/verbatims-enquete.csv) | [`donnees/verbatims-enquete.csv`](donnees/verbatims-enquete.csv) |
 | Tickets support | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/tickets-support.csv) | [`donnees/tickets-support.csv`](donnees/tickets-support.csv) |
@@ -82,7 +83,7 @@ Tous les livrables du module. Les pages HTML s'ouvrent sur GitHub Pages ; les fi
 
 ```
 .
-├── index.html                          Page d'accueil (liens vers le guide, les slides, la démo)
+├── index.html                          Page d'accueil des participants (préparer, par où commencer, déroulé)
 ├── guide-participant/index.html        Guide participant (HTML autonome)
 ├── explorateur/                        Explorateur du jeu de données (mini site statique, une vue par source)
 ├── supports/support-animateur.html     Slides de l'animateur, avec notes, téléprompteur et vue présentateur
