@@ -4,6 +4,63 @@ Module de formation interne Devoteam, programme **LEAP**, phase 03 *Product Lead
 
 > **Accélérer et fiabiliser la découverte produit grâce à l'IA** : comprendre plus vite les utilisateurs, faire émerger les vrais problèmes et valider les opportunités avant d'investir dans le delivery.
 
+## Liens
+
+Tous les livrables du module. Les pages HTML s'ouvrent sur GitHub Pages ; les fichiers Markdown et CSV sur GitHub.
+
+> Les liens GitHub Pages fonctionnent une fois Pages activé sur `main` (*Settings › Pages › Branch : `main` / `/ (root)`*). Les liens GitHub pointent vers `main` : ils s'ouvrent une fois cette branche fusionnée. Le chemin relatif fonctionne dans un clone local.
+
+**Accueil et participants**
+
+| Livrable | Lien | Chemin |
+|----------|------|--------|
+| Page d'accueil | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/) | [`index.html`](index.html) |
+| Guide participant | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/guide-participant/index.html) | [`guide-participant/index.html`](guide-participant/index.html) |
+| Explorateur du jeu de données | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html) | [`explorateur/index.html`](explorateur/index.html) |
+| Explorateur · Entretiens | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#entretiens) | [`explorateur/index.html#entretiens`](explorateur/index.html#entretiens) |
+| Explorateur · Verbatims | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#verbatims) | [`explorateur/index.html#verbatims`](explorateur/index.html#verbatims) |
+| Explorateur · Tickets support | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#tickets) | [`explorateur/index.html#tickets`](explorateur/index.html#tickets) |
+| Explorateur · Avis stores | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#avis) | [`explorateur/index.html#avis`](explorateur/index.html#avis) |
+| Explorateur · Données d'usage | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#usage) | [`explorateur/index.html#usage`](explorateur/index.html#usage) |
+| Explorateur · Veille concurrentielle | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/explorateur/index.html#veille) | [`explorateur/index.html#veille`](explorateur/index.html#veille) |
+
+**Animateur**
+
+| Livrable | Lien | Chemin |
+|----------|------|--------|
+| Support animateur (slides) | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/supports/support-animateur.html) | [`supports/support-animateur.html`](supports/support-animateur.html) |
+| Slides avec les notes ouvertes (ou touche N) | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/supports/support-animateur.html?notes) | [`supports/support-animateur.html?notes`](supports/support-animateur.html?notes) |
+| Vue présentateur (ou touche P depuis les slides, pour la synchroniser) | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/supports/support-animateur.html?presenter=1) | [`supports/support-animateur.html?presenter=1`](supports/support-animateur.html?presenter=1) |
+| Guide animateur | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/animateur/guide-animateur.md) | [`animateur/guide-animateur.md`](animateur/guide-animateur.md) |
+| Corrigé et pièges du jeu de données | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/animateur/corrige.md) | [`animateur/corrige.md`](animateur/corrige.md) |
+| Prototype de référence (plan B de l'exercice 4) | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/animateur/prototype-reference/index.html) | [`animateur/prototype-reference/index.html`](animateur/prototype-reference/index.html) |
+
+**Démo**
+
+| Livrable | Lien | Chemin |
+|----------|------|--------|
+| Scénario de la démo | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/demo/README.md) | [`demo/README.md`](demo/README.md) |
+| Sorties attendues | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/tree/main/demo/sorties-attendues) | [`demo/sorties-attendues/`](demo/sorties-attendues/) |
+| Prototype de la démo (recharge automatique) | [GitHub Pages](https://viviencolas.github.io/LEAP-AI-Powered-Discovery/demo/prototype/index.html) | [`demo/prototype/index.html`](demo/prototype/index.html) |
+
+**Jeu de données**
+
+| Livrable | Lien | Chemin |
+|----------|------|--------|
+| Dossier des données | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/tree/main/donnees) | [`donnees/`](donnees/) |
+| Mode d'emploi des données | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/README.md) | [`donnees/README.md`](donnees/README.md) |
+| Pack complet (toutes les sources, un fichier) | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/pack-complet.md) | [`donnees/pack-complet.md`](donnees/pack-complet.md) |
+| Contexte de la mission | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/contexte-tablee.md) | [`donnees/contexte-tablee.md`](donnees/contexte-tablee.md) |
+| Entretiens | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/tree/main/donnees/entretiens) | [`donnees/entretiens/`](donnees/entretiens/) |
+| Verbatims d'enquête | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/verbatims-enquete.csv) | [`donnees/verbatims-enquete.csv`](donnees/verbatims-enquete.csv) |
+| Tickets support | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/tickets-support.csv) | [`donnees/tickets-support.csv`](donnees/tickets-support.csv) |
+| Avis stores | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/avis-stores.csv) | [`donnees/avis-stores.csv`](donnees/avis-stores.csv) |
+| Usage hebdomadaire par site | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/usage-hebdo-sites.csv) | [`donnees/usage-hebdo-sites.csv`](donnees/usage-hebdo-sites.csv) |
+| Santé de l'application par semaine | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/usage-app-hebdo.csv) | [`donnees/usage-app-hebdo.csv`](donnees/usage-app-hebdo.csv) |
+| Usage par tranche horaire | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/usage-horaires.csv) | [`donnees/usage-horaires.csv`](donnees/usage-horaires.csv) |
+| Usage par jour de la semaine | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/usage-jours.csv) | [`donnees/usage-jours.csv`](donnees/usage-jours.csv) |
+| Veille concurrentielle | [GitHub](https://github.com/viviencolas/LEAP-AI-Powered-Discovery/blob/main/donnees/veille-concurrentielle.md) | [`donnees/veille-concurrentielle.md`](donnees/veille-concurrentielle.md) |
+
 | | |
 |---|---|
 | **Durée** | 2 h, dont 68 minutes de pratique individuelle |
