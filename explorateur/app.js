@@ -35,7 +35,7 @@ function toCSV(rows, cols) {
 }
 function download(name, text) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv;charset=utf-8' }));
+  a.href = URL.createObjectURL(new Blob([text], { type: (name.endsWith('.md') ? 'text/markdown' : 'text/csv') + ';charset=utf-8' }));
   a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(`${name} téléchargé.`);
 }
@@ -57,6 +57,72 @@ $('#band-stats').innerHTML = [
   ['5', 'entretiens'], [D.verbatims.length, 'verbatims'], [D.tickets.length, 'tickets'],
   [D.avis.length, 'avis stores'], ['4', 'extraits d’usage'], ['3', 'concurrents'],
 ].map(([n, l]) => `<div><strong>${n}</strong><span>${l}</span></div>`).join('');
+
+
+/* ---------- 0 · Contexte (page entreprise et produit, depuis contexte-tablee.md) ---------- */
+function mdSections(t) {
+  const out = {}; t.split(/^## /m).slice(1).forEach(b => { const [h, ...rest] = b.split('\n'); out[h.trim()] = rest.join('\n').trim(); });
+  return out;
+}
+function mdTable(block) {
+  const lines = block.split('\n').filter(l => l.startsWith('|') && !/^\|\s*-/.test(l));
+  const cells = l => l.slice(1, -1).split('|').map(c => c.trim());
+  const head = cells(lines[0]);
+  return lines.slice(1).map(l => Object.fromEntries(cells(l).map((c, i) => [head[i], c])));
+}
+const mdParas = block => block.split('\n\n').map(p => p.trim()).filter(p => p && !p.startsWith('|') && !p.startsWith('- ') && !p.startsWith('>'));
+const mdBullets = block => block.split('\n').filter(l => l.startsWith('- ')).map(l => l.slice(2));
+function renderContexte() {
+  const t = SRC['contexte-tablee.md'] || '';
+  const S = mdSections(t);
+  const notice = (t.match(/^> (.+)$/m) || [, ''])[1];
+  const prod = S['Le produit'] || '', sites = S['Les quatre sites pilotes'] || '', chrono = S['Chronologie récente'] || '';
+  const obj = S['L\'objectif et la question posée'] || '', srcs = S['Les sources disponibles'] || '', glo = S['Glossaire'] || '';
+  const find = re => (t.match(re) || [, '—'])[1];
+  const kpis = [
+    [find(/(\d+) restaurants d'entreprise/), 'restaurants d’entreprise', 'Restaura'],
+    [find(/environ ([\d  ]+) convives potentiels/), 'convives potentiels', 'tous sites'],
+    [find(/déployée sur (\d+) sites/), 'sites équipés de Tablée', 'dont 4 sites pilotes'],
+    [find(/OKR 2026[^:]*: (\d+) %/) + ' %', 'objectif de précommande', 'OKR 2026'],
+    [find(/Réalisé fin novembre : environ (\d+) %/) + ' %', 'réalisé fin novembre', 'environ'],
+    [find(/gaspillage alimentaire moyen des sites pilotes est de (\d+) %/) + ' %', 'gaspillage moyen', 'des quantités produites'],
+  ];
+  const team = [
+    ['Laurent Mercier', 'Directeur digital de Restaura, sponsor de Tablée+', 'contexte · E4'],
+    ['Claire Fontaine', 'Responsable de la relation client', 'contexte'],
+    ['Julie', 'Product manager Restaura, mène E1 et E3', 'E1 · E3'],
+    ['Hugo', 'Product designer Restaura, mène E2 et E5', 'E2 · E5'],
+    ['Karim', 'Chef gérant du restaurant de Lyon Part-Dieu', 'E5'],
+  ];
+  const TAB = { 'entretiens/': 'entretiens', 'verbatims': 'verbatims', 'tickets': 'tickets', 'avis': 'avis', 'usage-': 'usage', 'veille': 'veille' };
+  const tabOf = f => Object.entries(TAB).find(([k]) => f.includes(k))?.[1];
+  const prodParas = mdParas(prod).filter(x => !x.trim().endsWith(':')), objB = mdBullets(obj), objP = mdParas(obj);
+  const p = $('#panel-contexte');
+  p.innerHTML = `<div class="head"><div><h2>Restaura · l’application Tablée</h2><p>La page de présentation de l’entreprise et du produit, construite à partir de <code>contexte-tablee.md</code>. Le fichier Markdown reste la source : c’est lui que vous joignez ou collez dans l’IA.</p></div><span class="src">Source : <code>donnees/contexte-tablee.md</code> <button class="btn" data-raw="contexte-tablee.md">⭳ Contexte (.md)</button></span></div>
+  <p class="note">${md(notice)}</p>
+  <section class="card co-hero"><div class="co-id"><span class="co-logo" aria-hidden="true">T</span><div><span class="eyebrow">Restaura · restauration d’entreprise</span><h3>Tablée</h3><p class="src">Application mobile de restauration d’entreprise, lancée en 2024</p></div></div>
+  ${prodParas.map(x => `<p>${md(x)}</p>`).join('')}</section>
+  <div class="co-kpis">${kpis.map(([v, l, c]) => `<div class="kpi"><b>${l}</b><strong>${esc(v)}</strong><small>${c}</small></div>`).join('')}</div>
+  <div class="co-grid">
+    <section class="card co-sec"><span class="co-label">Le produit aujourd’hui</span><h3>Ce que fait Tablée (v3.2.2)</h3>
+      <dl class="co-feat">${mdTable(prod).map(r => `<div><dt>${md(r['Fonction'])}</dt><dd>${md(r['Fonctionnement actuel'])}</dd></div>`).join('')}</dl></section>
+    <section class="card co-sec"><span class="co-label">Équipe et parties prenantes</span><h3>Qui est qui</h3>
+      <ul class="co-team">${team.map(([n, r, src]) => `<li><span class="co-av">${esc(n[0])}</span><div><b>${esc(n)}</b><span>${esc(r)}</span></div><span class="pill grey">${src}</span></li>`).join('')}</ul>
+      <p class="src">Rôles tirés du contexte et des fiches d’entretien (champ intervieweur).</p></section>
+  </div>
+  <section class="co-block"><span class="co-label">Les quatre sites pilotes</span><div class="co-sites">${mdTable(sites).map(r => `<article class="card"><span class="pill grey">${esc(r['Code'])}</span><h4>${md(r['Site'])}</h4><span class="num">${esc(r["Convives"])} <small>convives</small></span><p>${md(r['Particularités'])}</p></article>`).join('')}</div></section>
+  <div class="co-grid">
+    <section class="card co-sec"><span class="co-label">Situation actuelle</span><h3>Chronologie récente</h3>
+      <ol class="co-chrono">${mdTable(chrono).map(r => `<li><b>${md(r['Date'])}</b><span>${md(r['Événement'])}</span></li>`).join('')}</ol></section>
+    <section class="card co-sec"><span class="co-label">L’objectif et l’enjeu</span><h3>Où en est la précommande</h3>
+      <div class="co-gauge" aria-label="Objectif 30 %, réalisé environ 9 %"><div class="co-track"><i style="width:${(+kpis[4][0].replace(/\D/g, '') / 30) * 100}%"></i></div><div class="co-gauge-l"><span>Réalisé : environ ${esc(kpis[4][0])}</span><span>Objectif : ${esc(kpis[3][0])}</span></div></div>
+      <ul class="co-list">${objB.map(b => `<li>${md(b)}</li>`).join('')}</ul></section>
+  </div>
+  <section class="card co-question"><span class="co-label">La question de la mission</span><p class="co-q">${md((objB.find(b => b.startsWith('**La mission**')) || '').replace(/^\*\*La mission\*\* : /, '').replace(/^./, c => c.toUpperCase()))}</p>
+  ${objP.map(x => `<p class="co-demo"><span class="pill grey">Démonstration</span> ${md(x)}</p>`).join('')}</section>
+  <section class="co-block"><span class="co-label">Les sources de la mission</span><div class="co-srcs">${mdTable(srcs).map(r => { const f = r['Fichier'].replace(/`/g, ''); const tab = tabOf(f); return `<${tab ? `a href="#${tab}"` : 'div'} class="card co-src"><b>${md(r['Contenu'])}</b><span>${md(r['Fichier'])}</span><small>Identifiants : ${md(r['Identifiants'])}</small>${tab ? '<em>Ouvrir l’onglet →</em>' : ''}</${tab ? 'a' : 'div'}>`; }).join('')}</div></section>
+  <section class="card co-sec"><span class="co-label">Glossaire</span><dl class="co-glo">${mdTable(glo).map(r => `<div><dt>${md(r['Terme'])}</dt><dd>${md(r['Sens dans ce jeu de données'])}</dd></div>`).join('')}</dl></section>`;
+}
 
 /* ---------- 1 · Entretiens ---------- */
 const ITV = ['E1-ines', 'E2-marc', 'E3-sophie', 'E4-thomas', 'E5-karim'].map(k => {
@@ -347,10 +413,10 @@ function renderVeille() {
 }
 
 /* ---------- Onglets et exports ---------- */
-const RENDER = { entretiens: renderEntretiens, verbatims: renderVerbatims, tickets: renderTickets, avis: renderAvis, usage: renderUsage, veille: renderVeille };
+const RENDER = { contexte: renderContexte, entretiens: renderEntretiens, verbatims: renderVerbatims, tickets: renderTickets, avis: renderAvis, usage: renderUsage, veille: renderVeille };
 const done = new Set();
 function show(tab) {
-  if (!RENDER[tab]) tab = 'entretiens';
+  if (!RENDER[tab]) tab = 'contexte';
   if (!done.has(tab)) { RENDER[tab](); done.add(tab); }
   $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'panel-' + tab));
   $$('.tabs a').forEach(a => a.setAttribute('aria-selected', String(a.dataset.tab === tab)));
