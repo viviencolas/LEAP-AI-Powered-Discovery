@@ -651,7 +651,7 @@ résoudra [problème].
 observable pendant le test].
 <span class="kw">Risque principal</span> : valeur,
 utilisabilité, faisabilité ou viabilité.</pre></div>
-<div class="card hl"><span class="tag">Scores ICE ou RICE</span><p style="font-size:14px">Utiles s’ils exposent leurs hypothèses. <b>La confiance dépend de la preuve</b>, pas de l’enthousiasme du modèle.</p></div>
+<div class="card hl"><span class="tag">Scores ICE ou RICE</span><p style="font-size:14px">Utiles s’ils exposent leurs hypothèses. <b>La confiance dépend de la preuve.</b> Sans preuve : <span class="ic">null</span> et une question. Une seule source : preuve faible. L’IA classe, <b>vous choisissez</b>.</p></div>
 </div>
 </div>
 </div>
@@ -659,7 +659,7 @@ utilisabilité, faisabilité ou viabilité.</pre></div>
 <aside class="notes"><ul>
 <li>2 minutes. L’arbre : un résultat visé, des opportunités (des problèmes), puis des solutions et des tests. L’exemple est celui de la démo.</li>
 <li>Le bug de la 3.2 n’est pas une opportunité : c’est un correctif. Savoir sortir un sujet de l’arbre fait partie du travail.</li>
-<li>La carte d’hypothèse rend une croyance falsifiable. Les scores ICE : la note de confiance plafonne quand la preuve est faible.</li>
+<li>La carte d’hypothèse rend une croyance falsifiable. Les scores ICE : la note de confiance plafonne quand la preuve est faible ; sans preuve, l’IA écrit <code>null</code> et la question à poser au lieu d’inventer ; une opportunité mono-source (une seule famille de sources ou une seule personne) est une preuve faible.</li><li>Point de décision humain : on demande à l’IA de présenter les options classées et d’attendre. Le choix est au PO ou à l’équipe.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true"><ul>
 <li>Un résultat visé, des opportunités, des solutions, des tests.</li>
@@ -844,7 +844,7 @@ utilisabilité, faisabilité ou viabilité.</pre></div>
 <div><b>1</b><span><strong>Trier</strong> les avis et tickets depuis le 6 octobre · 2 min</span></div>
 <div><b>2</b><span><strong>Quantifier</strong> avec <span class="ic">usage-app-hebdo.csv</span> · 2 min</span></div>
 <div><b>3</b><span><strong>Contredire</strong> : qu’est-ce qui existait avant la 3.2 ? · 2 min</span></div>
-<div><b>4</b><span><strong>Décider</strong> : opportunité et carte d’hypothèse · 2 min</span></div>
+<div><b>4</b><span><strong>Décider</strong> : l’IA propose deux idées, j’en choisis une · 2 min</span></div>
 <div><b>5</b><span><strong>Prototyper</strong> la recharge automatique · 3 min</span></div>
 <div><b>6</b><span><strong>Tester</strong> avec un volontaire de la salle · 1 min</span></div>
 </div>
@@ -854,7 +854,7 @@ utilisabilité, faisabilité ou viabilité.</pre></div>
 <aside class="notes"><ul>
 <li><strong>Basculer sur l’outil</strong> (ChatGPT ou Claude avec <code>pack-complet.md</code> déjà joint et le premier message déjà envoyé). Lancer le minuteur (T).</li>
 <li>Suivre <code>demo/README.md</code> : six prompts, sorties attendues dans <code>demo/sorties-attendues/</code>. Si l’outil est lent, afficher la sortie attendue et commenter.</li>
-<li>Moments à <strong>verbaliser</strong> : « je vérifie cette citation » (étape 3), « ce bug n’est pas une opportunité » (étape 4), « je ne garde que trois écrans » (étape 5).</li>
+<li>Moments à <strong>verbaliser</strong> : « je vérifie cette citation » (étape 3), « ce bug n’est pas une opportunité » et « c’est moi qui choisis l’idée à tester » (étape 4), « je ne garde que trois écrans » (étape 5).</li>
 <li>Étape 5 : Lovable en direct si le réseau suit, sinon <code>demo/prototype/index.html</code>.</li>
 <li>Étape 6 : un volontaire, une tâche : « Faites en sorte de ne plus jamais être refusé en caisse. » Ne pas l’aider.</li>
 </ul></aside>
@@ -1012,13 +1012,14 @@ les convives <span class="kw">avant</span> que le menu existe ?</pre></div>
 <div class="ex-head"><div><div class="eyebrow">Étape 4 · Exercice 3 · 15 minutes</div><h2>Opportunités, hypothèses, <span class="em">proto-personas</span></h2></div><div class="tpill" data-timer="900" role="timer" title="Cliquer ou appuyer sur T"><span class="tl">Temps<br>restant</span><span class="tv">15:00</span></div></div>
 <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:18px;align-items:start;margin-top:10px">
 <div class="steps">
-<div class="stepl"><span class="n">1</span><span>Prompt 5 · Arbre d’opportunités et ICE<small>Résultat visé, 4 à 6 opportunités, le programme de fidélité placé, une recommandation.</small></span><span class="t">6 min</span></div>
-<div class="stepl"><span class="n">2</span><span>Prompt 6 · Proto-personas<small>Chaque trait sourcé ou « hypothèse à valider ». Qui n’est pas couvert ?</small></span><span class="t">4 min</span></div>
+<div class="stepl"><span class="n">1</span><span>Prompt 5 · Arbre d’opportunités et ICE<small>4 à 6 opportunités, ICE avec <span class="ic">null</span> si pas de preuve, un top 5. L’IA s’arrête.</small></span><span class="t">6 min</span></div>
+<div class="stepl"><span class="n">★</span><span>Votre décision<small>« Je retiens… parce que… » : c’est vous qui choisissez, pas l’IA.</small></span><span class="t">1 min</span></div>
+<div class="stepl"><span class="n">2</span><span>Prompt 6 · Proto-personas<small>Chaque trait sourcé ou « hypothèse à valider ». Qui n’est pas couvert ?</small></span><span class="t">3 min</span></div>
 <div class="stepl"><span class="n">3</span><span>Prompt 7 · Hypothèse et brief<small>Nous croyons que… Nous le saurons quand… Brief de 3 écrans.</small></span><span class="t">5 min</span></div>
 </div>
 <div class="grid" style="gap:12px">
-<div class="expected"><strong>Jalon</strong>Un arbre scoré, deux proto-personas sourcés, une carte d’hypothèse et un brief de prototype.</div>
-<div class="notebox"><strong>L’IA recommande la fidélité ?</strong><p style="margin-top:4px">Demandez combien de sources distinctes la soutiennent, et qui les a produites.</p></div>
+<div class="expected"><strong>Jalon</strong>Un arbre scoré, votre choix écrit, deux proto-personas sourcés, une carte d’hypothèse et un brief.</div>
+<div class="notebox"><strong>L’IA choisit à votre place ?</strong><p style="margin-top:4px">« Ne choisis pas : présente le top 5 et attends ma décision. » La fidélité en tête ? Comptez les sources distinctes.</p></div>
 </div>
 </div>
 <div class="grid" style="grid-template-columns:1.3fr 1fr;gap:18px;align-items:start;margin-top:16px">
@@ -1028,17 +1029,17 @@ résoudra [problème].
 pendant un test de 5 minutes].
 <span class="kw">Risque principal</span> : valeur, utilisabilité,
 faisabilité ou viabilité.</pre></div>
-<div class="card soft"><span class="tag">Trois questions pour challenger l’IA</span><ul class="clean" style="font-size:13.5px"><li>Combien de sources distinctes ?</li><li>La confiance est-elle plafonnée si la preuve est faible ?</li><li>Ce trait de persona a-t-il une source ?</li></ul></div>
+<div class="card soft"><span class="tag">Trois questions pour challenger l’IA</span><ul class="clean" style="font-size:13.5px"><li>Combien de sources distinctes ? Une seule = preuve faible.</li><li>Pas de preuve : <span class="ic">null</span> et une question, pas un chiffre inventé ?</li><li>Ce trait de persona a-t-il une source ?</li></ul></div>
 </div></div>
 <footer class="s-foot"><span>Guide participant · étape 4</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
 <li>Lancer le minuteur (T).</li>
-<li>Recommandations défendables : précommande dès la veille avec portion réservée ; allergènes fiables et filtres ; créneau équipes postées. L’essentiel est le raisonnement écrit.</li>
+<li>Le prompt 5 demande un top 5 <strong>sans choix</strong> : si une IA tranche seule, faire rappeler la consigne. Puis chacun écrit sa décision (« Je retiens… parce que… »).</li><li>Choix défendables : précommande dès la veille avec portion réservée ; allergènes fiables et filtres ; créneau équipes postées. L’essentiel est le raisonnement écrit.</li><li>Notes ICE à <code>null</code> : c’est attendu quand la preuve manque (faisabilité de la portion réservée, par exemple). La fidélité doit sortir « preuve faible ».</li>
 <li>Vigilance : des personas avec âge, loisirs et citations inventés. Faire appliquer la règle « sourcé ou hypothèse ».</li>
 <li>À 01:22, rappeler que le brief de prototype sert directement à l’exercice 4.</li>
 </ul></aside>
 <aside class="teleprompter" hidden aria-hidden="true"><ul>
-<li>Exercice 3, quinze minutes. Arbre, personas, hypothèse.</li>
+<li>Exercice 3, quinze minutes. Arbre, votre décision, personas, hypothèse.</li><li>L’IA présente un top 5 et s’arrête. C’est vous qui choisissez.</li>
 <li>Où placez-vous le programme de fidélité du sponsor ? Avec quelles preuves ?</li>
 <li>Terminez par un brief de trois écrans : c’est l’entrée de l’exercice 4.</li>
 </ul></aside>
@@ -1101,7 +1102,7 @@ faisabilité ou viabilité.</pre></div>
 </div>
 <footer class="s-foot"><span>Corrigé complet : animateur/corrige.md</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>D’abord <strong>trois restitutions de deux minutes</strong> (01:45–01:51) : opportunité retenue, preuve la plus forte, ce que le test a appris. Puis cette slide.</li>
+<li>D’abord <strong>trois restitutions de deux minutes</strong> (01:45–01:51) : opportunité retenue, preuve la plus forte, ce que le test a appris. Puis cette slide (2 min), la slide « Passer au delivery » (1 min) et la clôture.</li>
 <li>Pour chaque ligne : « Levez la main si votre IA est tombée dedans. Et si vous l’avez repéré. » Compter à voix haute.</li>
 <li>Le plus marquant d’habitude : le programme de fidélité recommandé par une IA, et la citation introuvable.</li>
 </ul></aside>
@@ -1112,8 +1113,41 @@ faisabilité ou viabilité.</pre></div>
 </ul></aside>
 </section>
 
-<!-- 23 · Clôture -->
-<section class="slide dark" data-section="Bilan" data-time="01:55">
+<!-- 23 · Passer au delivery -->
+<section class="slide" data-section="Bilan" data-time="01:53">
+<header class="s-top"><img class="brand-logo" src="../assets/devoteam-leap-lockup.png" alt="Devoteam LEAP"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">M18 <small>/ AI-Powered Discovery</small></span><span class="s-section">Bilan · <b>01:45–02:00</b></span></header>
+<div class="s-body">
+<div class="eyebrow">Et après · passer au delivery</div>
+<h2>De l’opportunité validée <span class="em">à une epic lisible sans vous</span></h2>
+<p class="lead">Une opportunité entre au delivery quand un test l’a étayée. Elle devient une epic courte, que l’équipe et ses agents lisent sans la conversation.</p>
+<div class="grid" style="grid-template-columns:1fr 1fr;gap:16px;align-items:start">
+<div class="epic-card"><div class="epic-head"><span class="epic-key">Epic · exemple</span><strong>Précommander dès la veille, portion réservée</strong></div><div class="epic-grid">
+<h4>Problème et preuves</h4><ul><li>Deux tiers des vues du menu après 10 h 30 (U-HEURES) ; E1-06, V07, A31</li></ul>
+<h4>Dans le périmètre</h4><ul><li>Menu publié la veille pour les plats confirmés</li><li>Précommande dès la veille, portion réservée</li></ul>
+<h4>Hors périmètre</h4><ul><li>Programme de fidélité, allergènes (epic séparée), créneau équipes postées</li></ul>
+</div></div>
+<div class="grid" style="gap:12px">
+<div class="card hl"><span class="tag">Critères de réussite mesurables</span><ul class="clean" style="font-size:14px"><li>Taux de précommande du site pilote : de 12 % à une cible à préciser avec le sponsor</li><li>Précommandes annulées par le restaurant : de 3 % à une cible à préciser</li><li>Gaspillage du site pilote : suivi chaque semaine</li></ul></div>
+<div class="card soft"><span class="tag">À joindre</span><p style="font-size:14px">La carte d’apprentissage, les hypothèses encore ouvertes, et les identifiants des sources. L’IA rédige le brouillon ; vous validez chaque ligne.</p></div>
+</div>
+</div>
+</div>
+<footer class="s-foot"><span>LEAP · M18 · AI-Powered Discovery</span><span class="s-num"></span></footer>
+<aside class="notes"><ul>
+<li>1 minute, après les pièges. Le lien avec la suite : la discovery ne s’arrête pas à une idée, elle produit une entrée exploitable pour le delivery.</li>
+<li>Insister sur le hors périmètre : écrire ce qu’on a écarté (la fidélité) évite qu’il revienne par la petite porte.</li>
+<li>Les cibles restent « à préciser » tant que le sponsor ne les a pas fixées : on n’invente pas un chiffre, même dans une epic. Les valeurs de départ viennent des données (S1 : 12 % de précommandes, environ 3 % d’annulations).</li>
+</ul></aside>
+<aside class="teleprompter" hidden aria-hidden="true"><ul>
+<li>Une opportunité validée devient une epic courte.</li>
+<li>Le problème et ses preuves, ce qui est dedans, ce qui est dehors.</li>
+<li>Des critères mesurables : indicateur, point de départ, cible à préciser.</li>
+<li>L’IA rédige le brouillon, vous validez chaque ligne.</li>
+</ul></aside>
+</section>
+
+<!-- 24 · Clôture -->
+<section class="slide dark" data-section="Bilan" data-time="01:56">
 <header class="s-top"><img class="brand-logo" src="../assets/devoteam-leap-lockup.png" alt="Devoteam LEAP"><span class="brand-divider" aria-hidden="true"></span><span class="brand-program">M18 <small>/ AI-Powered Discovery</small></span><span class="s-section">Clôture · <b>01:55–02:00</b></span></header>
 <div class="s-body">
 <div class="hero" style="grid-template-columns:1.1fr 1fr">
@@ -1132,7 +1166,7 @@ faisabilité ou viabilité.</pre></div>
 </div>
 <footer class="s-foot"><span>LEAP · M18 · AI-Powered Discovery · merci</span><span class="s-num"></span></footer>
 <aside class="notes"><ul>
-<li>3 minutes. Une ou deux réponses par question, à l’oral ou dans le chat.</li>
+<li>2 à 3 minutes. Une ou deux réponses par question, à l’oral ou dans le chat.</li><li>Dernier conseil : figer ses meilleurs prompts dans un Projet Claude, un projet ChatGPT ou un GPT personnalisé (voir « En mission » dans le guide).</li>
 <li>La réponse attendue au sponsor : « Avant 250 k€ de fidélité, testons pour une fraction du coût la précommande dès la veille avec portion réservée ; les preuves pointent vers l’heure limite, pas vers la motivation. »</li>
 <li>Rappeler le prérequis M4 et partager le lien du dépôt.</li>
 </ul></aside>
@@ -1147,7 +1181,7 @@ faisabilité ou viabilité.</pre></div>
 <div id="progress" aria-hidden="true"></div>
 <aside id="notes-panel" aria-label="Notes de l’animateur" aria-live="polite"></aside>
 <nav id="bar" aria-label="Navigation de la présentation">
-<button id="prev" type="button" aria-label="Slide précédente">←</button><span class="count" id="count">1 / 23</span><button id="next" type="button" aria-label="Slide suivante">→</button>
+<button id="prev" type="button" aria-label="Slide précédente">←</button><span class="count" id="count">1 / 24</span><button id="next" type="button" aria-label="Slide suivante">→</button>
 <button id="btn-notes" type="button" aria-pressed="false">Notes (N)</button><button id="btn-pres" type="button">Présentateur (P)</button><button id="btn-fs" type="button">Plein écran (F)</button><button id="btn-help" type="button">Aide (?)</button>
 <span class="hint"><kbd>←</kbd><kbd>→</kbd> naviguer · <kbd>N</kbd> notes · <kbd>P</kbd> présentateur · <kbd>F</kbd> plein écran · <kbd>T</kbd> minuteur</span>
 </nav>

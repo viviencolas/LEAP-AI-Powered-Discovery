@@ -8,11 +8,12 @@
 
 | Support | Fichier | Usage |
 |---------|---------|-------|
-| Slides | [`../supports/support-animateur.html`](../supports/support-animateur.html) | Projeté. Notes (N), vue présentateur avec téléprompteur (P), minuteurs (T). |
+| Slides | [`../supports/support-animateur.html`](../supports/support-animateur.html) | Projeté. 24 slides. Notes (N), vue présentateur avec téléprompteur (P), minuteurs (T). |
 | Guide participant | [`../guide-participant/index.html`](../guide-participant/index.html) | Lien partagé à 00:02 ; c'est le fil conducteur des exercices. |
 | Démo | [`../demo/README.md`](../demo/README.md) | Scénario, prompts, sorties attendues, prototype. |
 | Corrigé | [`corrige.md`](corrige.md) | Attendus par exercice et pièges du jeu de données. |
 | Prototype de référence | [`prototype-reference/index.html`](prototype-reference/index.html) | Plan B de l'exercice 4. |
+| Explorateur | [`../explorateur/index.html`](../explorateur/index.html) | Les sources, une vue par onglet : pour vérifier en direct une citation ou un chiffre. |
 
 ## Liste de contrôle · la veille (30 minutes)
 
@@ -34,9 +35,9 @@
 | 00:37 | 3 min | 17 | Charger les données. | Minuteur. Repérer ceux qui n'ont aucun outil fonctionnel. |
 | 00:40 | 15 min | 18 | Exercice 1 · synthèse, trois citations, avocat du diable. | Circuler. « Montrez-moi une citation que vous avez cherchée. » |
 | 00:55 | 15 min | 19 | Exercice 2 · signaux, triangulation, recalcul. | Vérifier que l'incident 3.2 et Lyon sont écartés. |
-| 01:10 | 15 min | 20 | Exercice 3 · arbre d'opportunités, personas, hypothèse, brief. | Challenger les scores de confiance et les personas inventés. |
+| 01:10 | 15 min | 20 | Exercice 3 · arbre d'opportunités (top 5, l'IA s'arrête), décision du participant, personas, hypothèse, brief. | Vérifier que chacun écrit sa décision. Challenger les scores, les `null` et les personas inventés. |
 | 01:25 | 20 min | 21 | Exercice 4 · prototype, script, test en binôme, carte d'apprentissage. | À 01:35 : « Arrêtez de construire, préparez le test. » |
-| 01:45 | 15 min | 22 et 23 | Bilan : 3 restitutions de 2 min, les huit pièges, quatre questions. | Main levée par piège. Conclure sur la réponse au sponsor. |
+| 01:45 | 15 min | 22 à 24 | Bilan : 3 restitutions de 2 min, les huit pièges, le passage au delivery (1 min), quatre questions. | Main levée par piège. Conclure sur la réponse au sponsor. |
 
 Les exercices s'enchaînent à l'heure, même si tout le monde n'a pas fini : l'exercice 4 est le plus important, ne le sacrifiez pas.
 
@@ -45,7 +46,7 @@ Les exercices s'enchaînent à l'heure, même si tout le monde n'a pas fini : l'
 - **00:45** · premier tour : tout le monde a-t-il une synthèse avec des identifiants ? Sinon, faire relancer : « Reprends en citant l'identifiant de chaque source. »
 - **00:50** · le test des trois citations : demander à voix haute « Qui a trouvé une citation inexacte ? » Noter les cas pour le bilan.
 - **01:05** · le piège du lundi et du vendredi : si quelqu'un conclut à un problème produit, le renvoyer vers `usage-jours.csv` (taux) et la note C4.
-- **01:18** · la recommandation : si une IA recommande le programme de fidélité, faire compter les sources distinctes (E4, V21, A26) et relire C1.
+- **01:18** · la décision : l'IA doit présenter un top 5 et s'arrêter. Si elle choisit seule, faire rappeler la consigne. Si la fidélité est en tête, faire compter les sources distinctes (E4, V21, A26, probablement une seule personne) et relire C1. Puis chacun écrit « Je retiens… parce que… ».
 - **01:35** · fin de la construction : faire passer au script de test.
 - **01:37** · binômes : en présentiel, voisins ; à distance, salles à deux. Nombre impair : vous testez avec le participant seul.
 
@@ -58,7 +59,7 @@ Les exercices s'enchaînent à l'heure, même si tout le monde n'a pas fini : l'
 | Quota de messages atteint | Changer d'outil : le pack et les prompts sont les mêmes partout. Coller le dernier résultat pour garder le fil. |
 | Lovable à court de quota | Claude (artifact) ou ChatGPT (canvas), même prompt ; sinon prototype de référence. |
 | Réseau ou outil d'IA en panne pour tout le groupe | Démo sur les sorties attendues ; exercices 1 et 2 à la main sur le pack (repérage des pains et des pièges par petits groupes) ; exercice 4 sur le prototype de référence. |
-| Groupe en retard de plus de 10 minutes | Raccourcir l'exercice 3 aux prompts 5 et 7 (sauter les personas) ; garder les 20 minutes de l'exercice 4. |
+| Groupe en retard de plus de 10 minutes | Raccourcir l'exercice 3 aux prompts 5 et 7 et à la décision (sauter les personas) ; garder les 20 minutes de l'exercice 4. |
 
 ## Conseils d'animation
 

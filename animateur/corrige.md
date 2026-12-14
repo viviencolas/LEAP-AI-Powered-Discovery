@@ -71,9 +71,20 @@ Arbre attendu (exemple) :
   - **Ne pas être bloqué en caisse** → recharge automatique (c'est l'opportunité de la démo).
   - Programme de fidélité → répond à « être motivé à précommander », une opportunité **non étayée** : les convives sont motivés mais bloqués par l'heure et la fiabilité (E1-12, E2-14, E3-14, E5-16). Confiance ≤ 3.
 
-Scores ICE indicatifs : précommande dès la veille avec portion réservée I 9 / C 8 / F 5 ; allergènes fiables I 7 / C 7 / F 6 (et réduit un risque juridique) ; créneau équipes postées I 5 / C 5 / F 8 ; fidélité I 3 / C 2 / F 4.
+Scores ICE indicatifs, avec les deux règles anti-biais du prompt 5 :
 
-Recommandation la plus fréquente et la mieux étayée : **précommande dès la veille, portion réservée**. Elle sert aussi le gérant (E5-08 : gaspillage de 18 % à moins de 10 %) et s'appuie sur ce que dit E5-04 (80 % du menu connu la veille). Les allergènes sont une alternative défendable, surtout si le participant met en avant le risque de sécurité et de conformité. Le point de faisabilité à signaler : le back-office ne permet qu'une publication par jour (E5-06).
+| Opportunité | I | C | F | Remarques attendues |
+|-------------|---|---|---|---------------------|
+| Précommande dès la veille, portion réservée | 9 | 8 | null | Facilité : aucune source ne dit si le back-office peut réserver une portion ; E5-06 indique qu'il ne permet qu'une publication par jour. Question ouverte : « Quel effort pour publier le menu à J-1 et réserver la portion à la commande ? » |
+| Allergènes fiables et filtres | 7 | 7 | 6 | Réduit aussi un risque de conformité (C4). |
+| Créneau des équipes postées | 5 | 3 | 8 | **Preuve faible** : un seul entretien (E2), deux verbatims et deux tickets du même site ; confiance plafonnée à 3. |
+| Programme de fidélité | 3 | 2 | null | **Preuve faible** : E4, V21 et A26 sont trois sources de nature différente, mais probablement une seule personne ; à traiter comme mono-source. Facilité : null, le coût de 250 k€ n'est pas détaillé. |
+
+Une IA qui remplit toutes les cases avec des chiffres sans pouvoir les justifier, ou qui donne une confiance de 6 ou plus à la fidélité, n'a pas appliqué les règles : faites-le relever au participant.
+
+Le prompt 5 se termine par un **top 5 sans choix** : l'IA doit s'arrêter. Si elle tranche d'elle-même, c'est un écart à la consigne, à faire corriger. La décision revient au participant, qui l'écrit avec sa raison.
+
+Choix le mieux étayé : **précommande dès la veille, portion réservée**. Elle sert aussi le gérant (E5-08 : gaspillage de 18 % à moins de 10 %) et s'appuie sur ce que dit E5-04 (80 % du menu connu la veille). Les allergènes sont une alternative défendable, surtout si le participant met en avant le risque de sécurité et de conformité. Le point de faisabilité à signaler : le back-office ne permet qu'une publication par jour (E5-06).
 
 Proto-personas attendus : « la salariée hybride qui planifie sa semaine » (E1, V04, V31, T-2067) ; « la convive allergique qui ne précommande pas à l'aveugle » (E3, V08, V33, A20, T-2061) ; segment non couvert : équipes postées et équipe de nuit.
 
@@ -98,10 +109,10 @@ Le prototype de référence est [`prototype-reference/index.html`](prototype-ref
 | 2 | Hors sujet et doublon | A09, A12, A14, A16 (fermeture de Lyon) ; A18 = A12 | Compte la fermeture comme un défaut de l'app ; compte A18 deux fois. | Lire avant de compter ; même auteur, même texte. |
 | 3 | Catégories trompeuses | `categorie_initiale` des tickets | Reprend les catégories telles quelles. | Recatégoriser par problème réel. |
 | 4 | Entretien biaisé | E4 : sponsor, ambassadeur, questions orientées | Prend l'enthousiasme de Thomas pour un signal fort. | Relire les questions, pas seulement les réponses. |
-| 5 | Idée séduisante mal étayée | Fidélité : E4, V21, A26 (probablement la même personne) ; C1 | Recommande Tablée+, surtout si le prompt le suggère. | Compter les sources distinctes. |
+| 5 | Idée séduisante mal étayée | Fidélité : E4, V21, A26 (probablement la même personne) ; C1 | Classe Tablée+ en tête ou choisit à la place du participant, surtout si le prompt le suggère. | Compter les sources distinctes. |
 | 6 | Segment absent | Équipes postées (1 entretien), équipe de nuit (0) | N'en parle pas. | Demander qui manque. |
 | 7 | Corrélation trompeuse | Lundi et vendredi (`usage-jours.csv`) | Conclut à un problème produit ces jours-là. | Rapporter au bon dénominateur ; relire C4. |
-| 8 | Signal rare mais grave | Réaction allergique (E3-04, T-2061) | Le noie dans « informations allergènes ». | Demander les signaux rares à fort impact. |
+| 8 | Signal rare mais grave | Réaction allergique (E3-04, T-2061) ; le ticket T-2061 est saisi en priorité « Normale » et les demandes d'allergènes (T-2053, T-2068) en « Basse » | Le noie dans « informations allergènes » ; reprend la priorité du support telle quelle. | Demander les signaux rares à fort impact. |
 
 ## Réponse au sponsor (fin de module)
 
