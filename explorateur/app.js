@@ -39,6 +39,8 @@ function download(name, text) {
   a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(`${name} téléchargé.`);
 }
+const dl = (file, label) => `<button class="dl" type="button" data-raw="${file}" title="Télécharger ${file}">${label || file.split('/').pop()}<span aria-hidden="true"> ⭳</span></button>`;
+const srcLine = (...files) => `<span class="src">${files.length > 1 ? 'Sources' : 'Source'} : ${files.map(f => dl(f)).join(' ')}</span>`;
 const exportBtns = (id, file) => `<button class="btn" data-raw="${file}">⭳ CSV brut</button><button class="btn primary" data-filtered="${id}">⭳ Vue filtrée</button>`;
 
 const D = {
@@ -80,35 +82,35 @@ function renderContexte() {
   const obj = S['L\'objectif et la question posée'] || '', srcs = S['Les sources disponibles'] || '', glo = S['Glossaire'] || '';
   const find = re => (t.match(re) || [, '—'])[1];
   const kpis = [
-    [find(/(\d+) restaurants d'entreprise/), 'restaurants d’entreprise', 'Restaura'],
-    [find(/environ ([\d  ]+) convives potentiels/), 'convives potentiels', 'tous sites'],
-    [find(/déployée sur (\d+) sites/), 'sites équipés de Tablée', 'dont 4 sites pilotes'],
-    [find(/OKR 2026[^:]*: (\d+) %/) + ' %', 'objectif de précommande', 'OKR 2026'],
-    [find(/Réalisé fin novembre : environ (\d+) %/) + ' %', 'réalisé fin novembre', 'environ'],
+    [find(/(\d+) restaurants d'entreprise/), 'restaurants d’entreprise', 'exploités par Restaura'],
+    [find(/environ ([\d  ]+) convives potentiels/), 'convives potentiels', 'tous sites confondus'],
+    [find(/déployée sur (\d+) sites/), 'sites équipés', 'dont 4 sites pilotes'],
+    [find(/OKR 2026[^:]*: (\d+) %/) + ' %', 'objectif de précommande', 'OKR 2026, des repas servis'],
+    [find(/Réalisé fin novembre : environ (\d+) %/) + ' %', 'précommande réalisée', 'environ, fin novembre'],
     [find(/gaspillage alimentaire moyen des sites pilotes est de (\d+) %/) + ' %', 'gaspillage moyen', 'des quantités produites'],
   ];
   const team = [
-    ['Laurent Mercier', 'Directeur digital de Restaura, sponsor de Tablée+', 'contexte · E4'],
-    ['Claire Fontaine', 'Responsable de la relation client', 'contexte'],
-    ['Julie', 'Product manager Restaura, mène E1 et E3', 'E1 · E3'],
-    ['Hugo', 'Product designer Restaura, mène E2 et E5', 'E2 · E5'],
-    ['Karim', 'Chef gérant du restaurant de Lyon Part-Dieu', 'E5'],
+    ['Laurent Mercier', 'Directeur digital de Restaura, sponsor de Tablée+', 'contexte · E4', 'laurent-mercier'],
+    ['Claire Fontaine', 'Responsable de la relation client', 'contexte', 'claire-fontaine'],
+    ['Julie', 'Product manager Restaura, mène E1 et E3', 'E1 · E3', 'julie'],
+    ['Hugo', 'Product designer Restaura, mène E2 et E5', 'E2 · E5', 'hugo'],
+    ['Karim', 'Chef gérant du restaurant de Lyon Part-Dieu', 'E5', 'karim'],
   ];
   const TAB = { 'entretiens/': 'entretiens', 'verbatims': 'verbatims', 'tickets': 'tickets', 'avis': 'avis', 'usage-': 'usage', 'veille': 'veille' };
   const tabOf = f => Object.entries(TAB).find(([k]) => f.includes(k))?.[1];
   const prodParas = mdParas(prod).filter(x => !x.trim().endsWith(':')), objB = mdBullets(obj), objP = mdParas(obj);
   const p = $('#panel-contexte');
-  p.innerHTML = `<div class="head"><div><h2>Restaura · l’application Tablée</h2><p>La page de présentation de l’entreprise et du produit, construite à partir de <code>contexte-tablee.md</code>. Le fichier Markdown reste la source : c’est lui que vous joignez ou collez dans l’IA.</p></div><span class="src">Source : <code>donnees/contexte-tablee.md</code> <button class="btn" data-raw="contexte-tablee.md">⭳ Contexte (.md)</button></span></div>
+  p.innerHTML = `<div class="head"><div><h2>Restaura · l’application Tablée</h2><p>L’entreprise, le produit, les chiffres clés, l’équipe et la question de la mission. Le même contexte est inclus dans le pack complet que vous joignez à votre IA.</p></div>${srcLine('contexte-tablee.md')}</div>
   <p class="note">${md(notice)}</p>
   <section class="card co-hero"><div class="co-id"><span class="co-logo" aria-hidden="true">T</span><div><span class="eyebrow">Restaura · restauration d’entreprise</span><h3>Tablée</h3><p class="src">Application mobile de restauration d’entreprise, lancée en 2024</p></div></div>
   ${prodParas.map(x => `<p>${md(x)}</p>`).join('')}</section>
-  <div class="co-kpis">${kpis.map(([v, l, c]) => `<div class="kpi"><b>${l}</b><strong>${esc(v)}</strong><small>${c}</small></div>`).join('')}</div>
+  <div class="co-kpis">${kpis.map(([v, l, c]) => `<div class="co-kpi"><strong>${esc(v)}</strong><b>${l}</b><small>${c}</small></div>`).join('')}</div>
   <div class="co-grid">
     <section class="card co-sec"><span class="co-label">Le produit aujourd’hui</span><h3>Ce que fait Tablée (v3.2.2)</h3>
       <dl class="co-feat">${mdTable(prod).map(r => `<div><dt>${md(r['Fonction'])}</dt><dd>${md(r['Fonctionnement actuel'])}</dd></div>`).join('')}</dl></section>
     <section class="card co-sec"><span class="co-label">Équipe et parties prenantes</span><h3>Qui est qui</h3>
-      <ul class="co-team">${team.map(([n, r, src]) => `<li><span class="co-av">${esc(n[0])}</span><div><b>${esc(n)}</b><span>${esc(r)}</span></div><span class="pill grey">${src}</span></li>`).join('')}</ul>
-      <p class="src">Rôles tirés du contexte et des fiches d’entretien (champ intervieweur).</p></section>
+      <ul class="co-team">${team.map(([n, r, src, img]) => `<li><img class="co-av" src="../assets/personnes/${img}.jpg" width="48" height="48" alt="Portrait illustré de ${esc(n)}, personnage fictif" loading="lazy"><div><b>${esc(n)}</b><span>${esc(r)}</span></div><span class="pill grey">${src}</span></li>`).join('')}</ul>
+      <p class="src">Rôles tirés du contexte et des fiches d’entretien (champ intervieweur). Portraits illustrés de personnages fictifs.</p></section>
   </div>
   <section class="co-block"><span class="co-label">Les quatre sites pilotes</span><div class="co-sites">${mdTable(sites).map(r => `<article class="card"><span class="pill grey">${esc(r['Code'])}</span><h4>${md(r['Site'])}</h4><span class="num">${esc(r["Convives"])} <small>convives</small></span><p>${md(r['Particularités'])}</p></article>`).join('')}</div></section>
   <div class="co-grid">
@@ -120,7 +122,8 @@ function renderContexte() {
   </div>
   <section class="card co-question"><span class="co-label">La question de la mission</span><p class="co-q">${md((objB.find(b => b.startsWith('**La mission**')) || '').replace(/^\*\*La mission\*\* : /, '').replace(/^./, c => c.toUpperCase()))}</p>
   ${objP.map(x => `<p class="co-demo"><span class="pill grey">Démonstration</span> ${md(x)}</p>`).join('')}</section>
-  <section class="co-block"><span class="co-label">Les sources de la mission</span><div class="co-srcs">${mdTable(srcs).map(r => { const f = r['Fichier'].replace(/`/g, ''); const tab = tabOf(f); return `<${tab ? `a href="#${tab}"` : 'div'} class="card co-src"><b>${md(r['Contenu'])}</b><span>${md(r['Fichier'])}</span><small>Identifiants : ${md(r['Identifiants'])}</small>${tab ? '<em>Ouvrir l’onglet →</em>' : ''}</${tab ? 'a' : 'div'}>`; }).join('')}</div></section>
+  <section class="co-block"><span class="co-label">Les sources de la mission</span><p class="co-pack">Toutes les sources dans un seul fichier, à joindre à votre IA : ${dl('pack-complet.md', 'Télécharger le pack complet (≈ 6 000 mots)')}</p><div class="co-srcs">${mdTable(srcs).map(r => { const f = r['Fichier'].replace(/`/g, ''); const tab = tabOf(f); const files = f.includes('entretiens/') ? ['entretiens/E1-ines.md', 'entretiens/E2-marc.md', 'entretiens/E3-sophie.md', 'entretiens/E4-thomas.md', 'entretiens/E5-karim.md'] : [f];
+    return `<div class="card co-src"><b>${md(r['Contenu'])}</b><small>Identifiants : ${md(r['Identifiants'])}</small><div class="co-src-act">${files.map(x => dl(x, files.length > 1 ? x.split('/').pop().slice(0, 2) : 'Télécharger')).join('')}${tab ? `<a href="#${tab}">Ouvrir l’onglet →</a>` : ''}</div></div>`; }).join('')}</div></section>
   <section class="card co-sec"><span class="co-label">Glossaire</span><dl class="co-glo">${mdTable(glo).map(r => `<div><dt>${md(r['Terme'])}</dt><dd>${md(r['Sens dans ce jeu de données'])}</dd></div>`).join('')}</dl></section>`;
 }
 
@@ -136,7 +139,7 @@ const ITV = ['E1-ines', 'E2-marc', 'E3-sophie', 'E4-thomas', 'E5-karim'].map(k =
 let itvCur = 0, itvQ = '';
 function renderEntretiens() {
   const p = $('#panel-entretiens');
-  p.innerHTML = `<div class="head"><div><h2>Entretiens utilisateurs</h2><p>Cinq transcriptions de novembre 2026. Chaque réplique porte un identifiant (E1-04…) : c’est lui que l’IA doit citer. La recherche couvre les cinq entretiens : pratique pour le test des trois citations.</p></div><span class="src">Source : <code>donnees/entretiens/</code></span></div>
+  p.innerHTML = `<div class="head"><div><h2>Entretiens utilisateurs</h2><p>Cinq transcriptions de novembre 2026. Chaque réplique porte un identifiant (E1-04…) : c’est lui que l’IA doit citer. La recherche couvre les cinq entretiens : pratique pour le test des trois citations.</p></div>${srcLine('entretiens/E1-ines.md','entretiens/E2-marc.md','entretiens/E3-sophie.md','entretiens/E4-thomas.md','entretiens/E5-karim.md')}</div>
   <div class="itv"><div class="itv-list"><div class="itv-search"><input type="search" id="itv-q" placeholder="Rechercher une citation dans les 5 entretiens…" value="${esc(itvQ)}" aria-label="Rechercher dans les entretiens"></div>
   ${ITV.map((e, i) => { const parts = e.title.split(' · '); const who = parts[1] || ''; const date = (e.meta.find(m => m[0] === 'Date') || [, ''])[1];
     return `<button class="itv-item ${i === itvCur && !itvQ ? 'on' : ''}" data-i="${i}"><b>${esc(parts[0])} · ${esc(who.split(',')[0])}</b><span>${esc(who.split(',').slice(1).join(',').trim())} · ${esc(parts[2] || '')}</span><span>${esc(date)}</span><span class="pill grey">${e.turns.length} répliques · avec ${esc(e.interviewer)}</span></button>`; }).join('')}
@@ -156,11 +159,12 @@ function renderItvMain() {
     return;
   }
   const e = ITV[itvCur];
-  box.innerHTML = `<h3>${esc(e.title)}</h3><dl class="meta">${e.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${md(v)}</dd>`).join('')}</dl>
+  box.innerHTML = `<div class="itv-top"><h3>${esc(e.title)}</h3>${dl(`entretiens/${e.key}.md`, 'Télécharger l’entretien')}</div><dl class="meta">${e.meta.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${md(v)}</dd>`).join('')}</dl>
   <div class="turns">${e.turns.map(t => { const isItv = t.who === e.interviewer; return `<div class="turn ${isItv ? 'itvw' : 'participant'}" id="turn-${t.id}"><button class="id" title="Copier l’identifiant" data-copy="${t.id}">${t.id}</button><div class="bubble"><b>${esc(t.who)}${isItv ? ' · intervieweur' : ''}</b>${esc(t.text)}</div></div>`; }).join('')}</div>`;
   $$('[data-copy]', box).forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(b.dataset.copy).then(() => toast(`${b.dataset.copy} copié.`), () => toast(b.dataset.copy)); }));
 }
 function highlightLoose(text, q) {
+  if (!q) return esc(text);
   const nt = norm(text), nq = norm(q); const i = nt.indexOf(nq);
   if (i < 0) return esc(text);
   return esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
@@ -168,12 +172,14 @@ function highlightLoose(text, q) {
 
 /* ---------- 2 · Verbatims ---------- */
 const npsCat = s => s >= 9 ? 'pro' : s >= 7 ? 'pas' : 'det';
+const SCORE_COLORS = ['#8f2d2d', '#a83a32', '#b9483a', '#c65a3e', '#cf7040', '#d4873f', '#c99a2e', '#a9a23a', '#7f9c47', '#4f8c58', '#2f7a57'];
 const NPS_LBL = { pro: 'Promoteur', pas: 'Passif', det: 'Détracteur' };
 const vf = { q: '', site: '', profil: '', cat: '' };
 function renderVerbatims() {
   const p = $('#panel-verbatims');
-  p.innerHTML = `<div class="head"><div><h2>Verbatims de l’enquête de satisfaction</h2><p>Réponses à la question ouverte de l’enquête du 3<sup>e</sup> trimestre (5 au 16 octobre 2026), avec le score de recommandation de 0 à 10.</p></div><span class="src">Source : <code>donnees/verbatims-enquete.csv</code></span></div>
+  p.innerHTML = `<div class="head"><div><h2>Verbatims de l’enquête de satisfaction</h2><p>Réponses à la question ouverte de l’enquête du 3<sup>e</sup> trimestre (5 au 16 octobre 2026), avec le score de recommandation de 0 à 10.</p></div>${srcLine('verbatims-enquete.csv')}</div>
   <div class="kpis" id="v-kpis"></div>
+  <div class="scale-legend" aria-label="Échelle des scores de 0 à 10"><span>Score de recommandation</span>${SCORE_COLORS.map((c, i) => `<i style="background:${c}">${i}</i>`).join('')}<span>0 : pas du tout · 10 : certainement</span></div>
   <div class="filters"><input type="search" id="v-q" placeholder="Rechercher dans les verbatims…" aria-label="Rechercher">
   <select id="v-site" aria-label="Site"><option value="">Tous les sites</option>${Object.entries(SITES).map(([k, v]) => `<option value="${k}">${k} · ${v}</option>`).join('')}</select>
   <select id="v-profil" aria-label="Profil"><option value="">Tous les profils</option><option value="bureau">Bureau</option><option value="atelier">Atelier</option></select>
@@ -192,7 +198,7 @@ function renderVerbatims() {
       <div class="kpi"><b>Détracteurs</b><strong>${det}</strong><small>score de 0 à 6</small></div>
       <div class="kpi"><b>Promoteurs</b><strong>${pro}</strong><small>score de 9 ou 10</small></div>`;
     $('#v-count').textContent = `${n} résultat${n > 1 ? 's' : ''}`;
-    $('#v-list').innerHTML = rows.map(v => { const c = npsCat(+v.score_nps); return `<article class="card vcard"><div class="vmeta"><span class="vid">${v.id}</span><span class="pill grey">${v.site} · ${SITES[v.site]}</span><span class="pill ${v.profil === 'atelier' ? 'amber' : 'blue'}">${v.profil}</span><span>${frDate(v.date)}</span><span class="score ${c}" title="${NPS_LBL[c]}">${v.score_nps}</span></div><p>${highlightLoose(v.commentaire, vf.q)}</p></article>`; }).join('') || '<p class="empty">Aucun verbatim ne correspond aux filtres.</p>';
+    $('#v-list').innerHTML = rows.map(v => { const c = npsCat(+v.score_nps); return `<article class="card vcard"><div class="vmeta"><span class="vid">${v.id}</span><span class="pill grey">${v.site} · ${SITES[v.site]}</span><span class="pill ${v.profil === 'atelier' ? 'amber' : 'blue'}">${v.profil}</span><span>${frDate(v.date)}</span><span class="score" style="background:${SCORE_COLORS[+v.score_nps]}" title="Score ${v.score_nps} sur 10 · ${NPS_LBL[c]}">${v.score_nps}</span></div><p>${highlightLoose(v.commentaire, vf.q)}</p></article>`; }).join('') || '<p class="empty">Aucun verbatim ne correspond aux filtres.</p>';
   };
   ['#v-q', '#v-site', '#v-profil', '#v-cat'].forEach(s => $(s).addEventListener('input', upd));
   upd();
@@ -209,7 +215,7 @@ function renderTickets() {
   const p = $('#panel-tickets');
   const uniq = k => [...new Set(D.tickets.map(t => t[k]))].sort();
   const opt = (id, lbl, k, vals = uniq(k)) => `<select id="${id}" aria-label="${lbl}"><option value="">${lbl}</option>${vals.map(v => `<option>${esc(v)}</option>`).join('')}</select>`;
-  p.innerHTML = `<div class="head"><div><h2>Tickets du support</h2><p>Les 32 tickets du 28 septembre au 22 novembre 2026, tels que saisis par le support de niveau 1 : catégorie, priorité et statut d’origine, parfois discutables.</p></div><span class="src">Source : <code>donnees/tickets-support.csv</code></span></div>
+  p.innerHTML = `<div class="head"><div><h2>Tickets du support</h2><p>Les 32 tickets du 28 septembre au 22 novembre 2026, tels que saisis par le support de niveau 1 : catégorie, priorité et statut d’origine, parfois discutables.</p></div>${srcLine('tickets-support.csv')}</div>
   <div class="crm"><div class="crm-bar"><span class="logo">R</span><div><strong>Restaura Support Desk</strong><br><span>File « Application Tablée » · niveau 1</span></div><span class="who">Vue en lecture seule · données fictives</span></div>
   <div class="crm-body"><div class="kpis" id="t-kpis"></div>
   <div class="filters"><input type="search" id="t-q" placeholder="Rechercher (identifiant, objet, message)…" aria-label="Rechercher">
@@ -262,7 +268,7 @@ function renderAvis() {
   const p = $('#panel-avis');
   const last = D.app[D.app.length - 1];
   const versions = [...new Set(D.avis.map(a => a.version))];
-  p.innerHTML = `<div class="head"><div><h2>Avis App Store et Google Play</h2><p>Les 34 avis de l’échantillon, du 28 septembre au 22 novembre 2026, présentés comme sur une fiche de store. La note globale vient de <code>usage-app-hebdo.csv</code> ; la répartition est calculée sur l’échantillon.</p></div><span class="src">Source : <code>donnees/avis-stores.csv</code> et <code>usage-app-hebdo.csv</code></span></div>
+  p.innerHTML = `<div class="head"><div><h2>Avis App Store et Google Play</h2><p>Les 34 avis de l’échantillon, du 28 septembre au 22 novembre 2026, présentés comme sur une fiche de store. La note globale vient de <code>usage-app-hebdo.csv</code> ; la répartition est calculée sur l’échantillon.</p></div>${srcLine('avis-stores.csv','usage-app-hebdo.csv')}</div>
   <div class="store"><div class="store-tabs" role="tablist" aria-label="Store">${[['', 'Tous les stores'], ['App Store', 'App Store'], ['Google Play', 'Google Play']].map(([v, l]) => `<button data-store="${v}" class="${af.store === v ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="app-head"><div class="app-icon" aria-hidden="true">T</div><div><h3>Tablée</h3><div class="dev">Restaura</div><div class="cat">Cuisine et boissons · Restauration d’entreprise</div></div><button class="get" type="button" tabindex="-1">Obtenir</button></div>
   <div class="app-facts"><div><b>Note globale</b><strong>${fmt(+last.note_globale_store_fin_semaine, 1)} ★</strong><small>fin ${last.semaine} (U-APP)</small></div><div><b>Échantillon</b><strong id="a-n">${D.avis.length}</strong><small>avis affichés</small></div><div><b>Version</b><strong>${last.version_majoritaire}</strong><small>depuis le 3 nov. 2026</small></div><div><b>Nouveaux avis</b><strong>${fmt(D.app.reduce((s, r) => s + +r.nouveaux_avis_stores, 0))}</strong><small>S40 à S47, tous stores (U-APP)</small></div></div>
@@ -334,7 +340,7 @@ function table(rows, cols, num = []) {
 }
 function renderUsage() {
   const p = $('#panel-usage');
-  p.innerHTML = `<div class="head"><div><h2>Données d’usage</h2><p>Un tableau de bord produit simulé, construit à partir des quatre extraits CSV. Les indicateurs sont recalculés en direct à partir des fichiers : recalculez-en un vous-même, c’est le réflexe n° 2.</p></div><span class="src">Sources : <code>usage-hebdo-sites.csv</code>, <code>usage-app-hebdo.csv</code>, <code>usage-horaires.csv</code>, <code>usage-jours.csv</code></span></div>
+  p.innerHTML = `<div class="head"><div><h2>Données d’usage</h2><p>Un tableau de bord produit simulé, construit à partir des quatre extraits CSV. Les indicateurs sont recalculés en direct à partir des fichiers : recalculez-en un vous-même, c’est le réflexe n° 2.</p></div>${srcLine('usage-hebdo-sites.csv','usage-app-hebdo.csv','usage-horaires.csv','usage-jours.csv')}</div>
   <div class="filters card" style="padding:10px 12px"><span class="site-checks">${Object.entries(SITES).map(([k, v]) => `<label><input type="checkbox" value="${k}" ${uf.sites.has(k) ? 'checked' : ''}> ${k} · ${v}</label>`).join('')}</span>
   <label>De <select id="u-from">${WEEKS.map(w => `<option ${w === uf.from ? 'selected' : ''}>${w}</option>`).join('')}</select></label><label>à <select id="u-to">${WEEKS.map(w => `<option ${w === uf.to ? 'selected' : ''}>${w}</option>`).join('')}</select></label><span class="count">Les filtres s’appliquent aux sites (U-SITES) et aux semaines (U-SITES, U-APP).</span></div>
   <div class="kpis" id="u-kpis" style="margin-top:12px"></div>
@@ -395,7 +401,7 @@ function renderVeille() {
   const p = $('#panel-veille');
   const NR = '<td class="nr">Non renseigné</td>';
   const c = (v, src) => `<td>${v}<small>${src}</small></td>`;
-  p.innerHTML = `<div class="head"><div><h2>Veille concurrentielle</h2><p>${md(intro)}</p></div><span class="src">Source : <code>donnees/veille-concurrentielle.md</code></span></div>
+  p.innerHTML = `<div class="head"><div><h2>Veille concurrentielle</h2><p>${md(intro)}</p></div>${srcLine('veille-concurrentielle.md')}</div>
   <div class="comp">${comp.map(s => { const id = s.title.slice(0, 2), name = s.title.split(' · ')[1]; const cf = conf(s); return `<article class="card comp-card"><div class="ch"><span class="av" style="background:${AV[id]}">${esc(name[0])}</span><div><h3>${esc(name)}</h3><span class="pill grey">${id}</span> ${cf ? `<span class="pill ${CONF_PILL[cf] || 'grey'}">Confiance ${cf}</span>` : ''}</div></div><p class="src" style="margin:0">${esc(s.title.split(' · ').slice(2).join(' · ').replace(/[()]/g, ''))}</p><ul>${s.items.map(i => `<li>${md(i)}</li>`).join('')}</ul></article>`; }).join('')}</div>
   ${reg ? `<article class="card reg"><h3>${esc(reg.title)}</h3><ul>${reg.items.map(i => `<li>${md(i)}</li>`).join('')}</ul></article>` : ''}
   <div class="tbl-head"><h3>Tableau comparatif</h3><span class="src">Chaque case renvoie à sa source. « Non renseigné » : la note ne dit rien sur ce point.</span></div>
@@ -424,7 +430,7 @@ function show(tab) {
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 document.addEventListener('click', e => {
   const raw = e.target.closest('[data-raw]'), fl = e.target.closest('[data-filtered]');
-  if (raw) download(raw.dataset.raw, SRC[raw.dataset.raw]);
+  if (raw) { e.preventDefault(); download(raw.dataset.raw.split('/').pop(), SRC[raw.dataset.raw]); }
   if (fl) { const f = filtered[fl.dataset.filtered]; if (f) download(f.file, toCSV(f.rows, f.cols)); }
 });
 show(location.hash.slice(1));
