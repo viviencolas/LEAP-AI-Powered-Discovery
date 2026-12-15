@@ -35,6 +35,16 @@ h1,h2,h3{color:var(--ink);letter-spacing:-.025em}
 .hero h1 span{color:var(--poppy)}
 .hero .lead{margin:0 0 26px;font-size:clamp(16px,1.6vw,18.5px);color:rgba(60,60,67,.82);max-width:720px;font-weight:300}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:1fr auto auto 1fr;column-gap:clamp(28px,5vw,72px);margin-bottom:30px}
+.hero-text{grid-column:1;grid-row:2;align-self:end}.hero-text-2{grid-row:3;align-self:start}
+.hero-grid .cta{margin-bottom:0}
+.phone{grid-column:2;grid-row:1/5;margin:0;justify-self:end;width:280px}
+.phone-screen{position:relative;aspect-ratio:390/844;border-radius:44px;background:#f4f6f6;overflow:hidden;border:11px solid #26262b;box-shadow:0 0 0 1px #3c3c43}
+.phone-screen video,.phone-screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.phone-poster{visibility:hidden}
+.phone-island{position:absolute;top:9px;left:50%;width:31%;height:22px;margin-left:-15.5%;border-radius:999px;background:#26262b}
+.phone figcaption{margin-top:10px;text-align:center;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.phone-screen video{display:none}.phone-poster{visibility:visible}}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;background:#fff;overflow:hidden}
 .facts div{padding:16px 20px;border-right:1px solid var(--line)}
 .facts div:last-child{border-right:0}
@@ -84,6 +94,9 @@ footer{padding:28px 0 40px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 footer a{color:var(--muted)}
 @media(max-width:860px){
+  .hero-grid{display:flex;flex-direction:column}
+  .hero-text{display:contents}
+  .phone{justify-self:center;width:min(240px,62vw);margin:4px 0 24px}
   .sec-head{grid-template-columns:1fr}
   .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
   .facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
@@ -111,18 +124,35 @@ footer a{color:var(--muted)}
 
 <main>
 <section class="hero"><div class="wrap">
-  <span class="eyebrow">LEAP · Module 18 · Session de 2 heures</span>
+  <div class="hero-grid">
+  <div class="hero-text">
+  <span class="eyebrow">LEAP · Module 18 · Session en ligne de 2 heures</span>
   <h1>Des signaux bruts <span>à l’opportunité validée.</span></h1>
-  <p class="lead">Une discovery produit augmentée par l’IA, de bout en bout : synthétiser des entretiens, croiser tickets, avis et données d’usage, faire émerger les vrais problèmes, puis prototyper et tester un concept avant d’investir dans le delivery. En vérifiant à chaque étape ce que l’IA a produit.</p>
+  </div>
+  <figure class="phone" aria-label="Démonstration de l’application fictive Tablée : précommande d’un plat, puis recharge automatique du badge">
+    <div class="phone-screen">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/video/tablee-demo-poster.jpg" width="390" height="844" aria-hidden="true">
+        <source src="assets/video/tablee-demo.webm" type="video/webm">
+        <source src="assets/video/tablee-demo.mp4" type="video/mp4">
+      </video>
+      <img class="phone-poster" src="assets/video/tablee-demo-poster.jpg" width="390" height="844" alt="L’application fictive Tablée : la semaine de déjeuners sur site, prête à précommander">
+      <span class="phone-island" aria-hidden="true"></span>
+    </div>
+    <figcaption>Tablée, l’application fictive du cas · prototype</figcaption>
+  </figure>
+  <div class="hero-text hero-text-2">
+  <p class="lead">Une discovery produit augmentée par l’IA, de bout en bout : synthétiser des entretiens, croiser tickets, avis et données d’usage, faire émerger les vrais problèmes, puis préparer le test d’un concept avant d’investir dans le delivery. En vérifiant à chaque étape ce que l’IA a produit.</p>
   <div class="cta">
     <a class="btn primary" href="guide-participant/index.html">Ouvrir le guide participant</a>
     <a class="btn secondary" href="explorateur/index.html#contexte">Explorer les données Tablée</a>
   </div>
+  </div>
+  </div>
   <div class="facts">
-    <div><b>Durée</b><span>2 h, dont 68 min de pratique</span></div>
+    <div><b>Durée</b><span>2 h, dont 71 min de pratique</span></div>
     <div><b>Pour</b><span>PO, PM, Product Designers, Développeurs</span></div>
     <div><b>Prérequis</b><span>M4 Prompt Engineering</span></div>
-    <div><b>Format</b><span>Individuel, test en binôme</span></div>
+    <div><b>Format</b><span>En ligne, en individuel</span></div>
   </div>
 </div></section>
 
@@ -132,14 +162,14 @@ footer a{color:var(--muted)}
     <div class="tools">
       <div class="tool"><span class="tag rec">Recommandé</span><h3>Un chat IA</h3><p>Le plus simple : vous joignez un fichier et vous collez les prompts du guide.</p><ul><li>ChatGPT, gratuit ou Plus</li><li>Claude, gratuit ou Pro</li></ul></div>
       <div class="tool"><span class="tag">Si vous codez</span><h3>Un agent de code</h3><p>Vous travaillez sur une copie du dépôt, les résultats sont écrits dans des fichiers.</p><ul><li>Codex, inclus dans ChatGPT Plus</li><li>Claude Code, inclus dans Claude Pro</li><li>Cursor</li></ul></div>
-      <div class="tool wide"><span class="tag">Pour l’exercice 4</span><h3>Un outil de prototypage</h3><p>Lovable, avec son offre gratuite, donne un lien à partager. À défaut, Claude ou ChatGPT génèrent le prototype dans la conversation, et un prototype de référence est prévu en dernier recours.</p></div>
+      <div class="tool wide"><span class="tag">Optionnel · pour aller plus loin</span><h3>Un outil de prototypage</h3><p>Pas nécessaire pour terminer le module. Si vous voulez prototyper le concept, Lovable, avec son offre gratuite, donne un lien à partager ; à défaut, Claude ou ChatGPT génèrent le prototype dans la conversation.</p></div>
     </div>
     <div class="advice"><b>Vous hésitez ?</b>Prenez le chat IA du compte que vous avez déjà, ChatGPT ou Claude. Vous changerez d’outil en cours de route si un quota bloque : les données et les prompts sont les mêmes partout.</div>
     <ul class="checklist" aria-label="À préparer">
       <li>Votre compte ouvert dans le navigateur</li>
-      <li>Un compte Lovable, si vous voulez l’utiliser</li>
+      <li>La visio ouverte, avec le partage d’écran autorisé</li>
       <li>Deux onglets : le guide et l’explorateur de données</li>
-      <li>Un binôme pour le test de l’exercice 4</li>
+      <li>Facultatif : un compte Lovable pour prototyper</li>
     </ul>
   </div>
 </div></section>
@@ -147,15 +177,15 @@ footer a{color:var(--muted)}
 <section class="block" id="commencer"><div class="wrap sec-head">
   <div><span class="eyebrow">Par où commencer</span><h2>Quatre étapes, dans l’ordre</h2><p class="intro">Le guide participant est votre fil conducteur pendant toute la session : chaque exercice y a ses prompts, son résultat attendu et sa vérification.</p></div>
   <ol class="steps">
-    <li><div><h3>Ouvrir le guide participant</h3><p>La méthode, les dix prompts et les jalons de chaque exercice.</p></div><a class="btn primary small" href="guide-participant/index.html">Ouvrir le guide</a></li>
+    <li><div><h3>Ouvrir le guide participant</h3><p>La méthode, les prompts à copier et les jalons de chaque exercice.</p></div><a class="btn primary small" href="guide-participant/index.html">Ouvrir le guide</a></li>
     <li><div><h3>Choisir votre outil</h3><p>En haut du guide, dans « Mon outil » : chat IA ou agent de code. Les consignes s’adaptent à votre choix.</p></div><a class="btn secondary small" href="guide-participant/index.html#mon-setup">Mon outil</a></li>
     <li><div><h3>Découvrir Tablée dans l’explorateur</h3><p>Commencez par l’onglet Contexte : l’entreprise, le produit, la question de la mission. Puis parcourez les sources.</p></div><a class="btn secondary small" href="explorateur/index.html#contexte">Ouvrir le contexte</a></li>
-    <li><div><h3>Faire les exercices</h3><p>Charger les données, puis quatre exercices : synthèse, signaux, opportunités, prototype et test.</p></div><a class="btn secondary small" href="guide-participant/index.html#parcours-etapes">Voir les étapes</a></li>
+    <li><div><h3>Faire les exercices</h3><p>Charger les données, puis quatre exercices : synthèse, signaux, opportunités, carte de test. Le prototype est optionnel.</p></div><a class="btn secondary small" href="guide-participant/index.html#parcours-etapes">Voir les étapes</a></li>
   </ol>
 </div></section>
 
 <section class="block tint" id="deroule"><div class="wrap sec-head">
-  <div><span class="eyebrow">Le déroulé</span><h2>Deux heures, dont plus d’une heure de pratique</h2><p class="intro">Les 37 premières minutes sont collectives. Ensuite, chacun mène sa discovery sur le même jeu de données fictif.</p></div>
+  <div><span class="eyebrow">Le déroulé</span><h2>Deux heures, dont plus d’une heure de pratique</h2><p class="intro">En visioconférence. Les 37 premières minutes sont collectives, en partage d’écran ; ensuite, chacun mène sa discovery sur le même jeu de données fictif, avec le chat pour les questions.</p></div>
   <div>
     <table>
       <thead><tr><th>Repère</th><th>Activité</th><th class="d">Durée</th></tr></thead>
@@ -164,14 +194,14 @@ footer a{color:var(--muted)}
         <tr><td class="t">00:10</td><td>Exposé : les quatre temps de la discovery augmentée, les outils, les limites et les biais</td><td class="d">15 min</td></tr>
         <tr><td class="t">00:25</td><td>Démonstration de bout en bout par l’animateur</td><td class="d">12 min</td></tr>
         <tr><td class="t">00:37</td><td>Ouvrir son outil et charger les données <span class="kind">Pratique</span></td><td class="d">3 min</td></tr>
-        <tr><td class="t">00:40</td><td>Exercice 1 · Synthèse de la recherche utilisateur <span class="kind">Pratique</span></td><td class="d">15 min</td></tr>
-        <tr><td class="t">00:55</td><td>Exercice 2 · Analyse et triangulation des signaux <span class="kind">Pratique</span></td><td class="d">15 min</td></tr>
-        <tr><td class="t">01:10</td><td>Exercice 3 · Opportunités, hypothèses et proto-personas <span class="kind">Pratique</span></td><td class="d">15 min</td></tr>
-        <tr><td class="t">01:25</td><td>Exercice 4 · Prototyper le concept et le tester en binôme <span class="kind">Pratique</span></td><td class="d">20 min</td></tr>
-        <tr><td class="t">01:45</td><td>Bilan : restitutions, les pièges du jeu de données, le passage au delivery</td><td class="d">15 min</td></tr>
+        <tr><td class="t">00:40</td><td>Exercice 1 · Synthèse de la recherche utilisateur <span class="kind">Pratique</span></td><td class="d">18 min</td></tr>
+        <tr><td class="t">00:58</td><td>Exercice 2 · Analyse et triangulation des signaux <span class="kind">Pratique</span></td><td class="d">18 min</td></tr>
+        <tr><td class="t">01:16</td><td>Exercice 3 · Opportunités, hypothèses et proto-personas <span class="kind">Pratique</span></td><td class="d">18 min</td></tr>
+        <tr><td class="t">01:34</td><td>Exercice 4 · Valider le concept : une carte de test challengée par l’IA <span class="kind">Pratique</span></td><td class="d">14 min</td></tr>
+        <tr><td class="t">01:48</td><td>Bilan : restitutions dans le chat, les pièges du jeu de données, le passage au delivery</td><td class="d">12 min</td></tr>
       </tbody>
     </table>
-    <p class="note">Le cas fil rouge, Tablée, est entièrement fictif : vous pouvez l’envoyer à n’importe quel outil d’IA.</p>
+    <p class="note">Pour aller plus loin, en option : prototyper le concept, pendant la session si vous avez de l’avance ou après. Le cas fil rouge, Tablée, est entièrement fictif : vous pouvez l’envoyer à n’importe quel outil d’IA.</p>
   </div>
 </div></section>
 
@@ -180,9 +210,9 @@ footer a{color:var(--muted)}
   <div>
     <div class="takeaways">
       <div><b>4</b><h3>temps de méthode</h3><p>Collecter, comprendre, décider quoi tester, prototyper et tester.</p></div>
-      <div><b>10</b><h3>prompts réutilisables</h3><p>De la synthèse sourcée à la carte d’apprentissage, prêts pour vos missions.</p></div>
+      <div><b>11</b><h3>prompts réutilisables</h3><p>De la synthèse sourcée à la carte de test, prêts pour vos missions.</p></div>
       <div><b>5</b><h3>réflexes de vérification</h3><p>Pour repérer les citations inventées, les chiffres faux et les biais.</p></div>
-      <div><b>1</b><h3>concept testé</h3><p>Un prototype cliquable et ce qu’un vrai test vous a appris.</p></div>
+      <div><b>1</b><h3>carte de test</h3><p>Un test à mener à distance, aux seuils fixés à l’avance, relu par l’IA.</p></div>
       <div><b>1</b><h3>décision argumentée</h3><p>L’opportunité que vous avez choisie, avec ses preuves et ses limites.</p></div>
       <div><b>9</b><h3>sources pour s’entraîner</h3><p>Un jeu de données complet, à reprendre pour former une équipe.</p></div>
     </div>
@@ -198,5 +228,6 @@ footer a{color:var(--muted)}
   <span>LEAP · Devoteam · Module 18 · AI-Powered Discovery. Données entièrement fictives.</span>
   <span>Animateur : <a href="supports/support-animateur.html">support de présentation</a></span>
 </div></footer>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches){document.querySelectorAll(".phone video").forEach(v=>{v.removeAttribute("autoplay");v.pause();});}</script>
 </body>
 </html>

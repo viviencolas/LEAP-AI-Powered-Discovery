@@ -1,6 +1,6 @@
 # Démo animateur · « La note de l'application chute »
 
-Douze minutes, en direct, de bout en bout : des avis et tickets bruts jusqu'à un concept prototypé et testé avec un volontaire. La démo utilise le **même jeu de données** que les participants, mais une **autre question** : elle montre la méthode sans donner la réponse des exercices.
+Douze minutes, en direct et en partage d'écran : des avis et tickets bruts jusqu'à un concept prototypé et une carte de test prête à être menée. La démo utilise le **même jeu de données** que les participants, mais une **autre question** : elle montre la méthode sans donner la réponse des exercices.
 
 > **La question** (Claire Fontaine, responsable de la relation client de Restaura) : « Depuis début octobre, la note de l'application est passée de 4,1 à 3,4 sur les stores et les tickets explosent. Que se passe-t-il, et y a-t-il une opportunité au-delà du correctif ? »
 
@@ -8,7 +8,7 @@ Douze minutes, en direct, de bout en bout : des avis et tickets bruts jusqu'à u
 
 1. L'IA trie et compte vite ; **l'humain vérifie** (citations, chiffres, doublons).
 2. Un signal a trois destinations : le **bruit** (fermeture de Lyon, doublon), le **delivery** (le bug de la 3.2, déjà corrigé), la **discovery** (le problème structurel qui reste).
-3. Une opportunité se formule comme un problème utilisateur ; **l'IA présente les options, l'humain choisit** ; le choix se traduit en **hypothèse testable**, et se teste avec un **prototype minimal** et un **humain**.
+3. Une opportunité se formule comme un problème utilisateur ; **l'IA présente les options, l'humain choisit** ; le choix se traduit en **hypothèse testable**, en **prototype minimal** et en **carte de test** que l'IA challenge.
 
 ## Préparation (la veille, 15 minutes)
 
@@ -18,7 +18,7 @@ Douze minutes, en direct, de bout en bout : des avis et tickets bruts jusqu'à u
 | Outil de prototype | Lovable connecté, un projet vide prêt. Plan B : un artifact Claude, ou `demo/prototype/index.html` ouvert dans un onglet. |
 | Sorties attendues | Les fichiers de [`sorties-attendues/`](sorties-attendues/) ouverts dans un onglet : si l'outil est lent ou s'égare, vous les montrez et commentez. |
 | Fichiers source | `donnees/pack-complet.md` ouvert dans un éditeur, pour le test des trois citations (Ctrl+F). |
-| Volontaire | Prévenez une personne de la salle qu'elle testera le prototype à la fin (sans lui montrer avant). |
+| Visio | Partagez la fenêtre de l'outil (pas l'écran entier) ; gardez le chat de la visio visible pour les questions. |
 
 ## Déroulé minute par minute
 
@@ -29,7 +29,7 @@ Douze minutes, en direct, de bout en bout : des avis et tickets bruts jusqu'à u
 | 04:00–06:00 | 3 · Contredire | D3 | « Je cherche ce qui existait avant le bug. Et je vérifie trois citations. » |
 | 06:00–08:00 | 4 · Décider | D4a, votre choix, D4b | « Le bug n'est pas une opportunité : il part au delivery. L'IA me présente les options ; c'est moi qui choisis. » |
 | 08:00–11:00 | 5 · Prototyper | D5 | « Trois écrans, pas un de plus. » |
-| 11:00–12:00 | 6 · Tester | D6 | « Je me tais et j'observe. » Puis la carte d'apprentissage. |
+| 11:00–12:00 | 6 · Préparer le test | D6 | « Je fixe les seuils avant le test, et c'est moi qui choisis les remarques à garder. » |
 
 ## Les prompts
 
@@ -145,26 +145,19 @@ Contraintes :
 
 Plan B, ou pour comparer : [`prototype/index.html`](prototype/index.html), le résultat attendu, à ouvrir dans un navigateur. Description de la sortie : [`sorties-attendues/05-prototype.md`](sorties-attendues/05-prototype.md).
 
-### D6 · Tester · 1 min (puis carte d'apprentissage)
+### D6 · Préparer le test · 1 min
 
 ```text
-Prépare un script de test de 2 minutes pour ce prototype, avec un seul
-participant : une phrase d'introduction neutre, une tâche réaliste sans
-dire où cliquer, deux questions ouvertes, et les deux observations à
-noter pour valider ou invalider l'hypothèse.
+Rédige une carte de test pour l'hypothèse retenue : le test le moins
+cher faisable à distance cette semaine, le public et le nombre de
+personnes, les seuils décidés avant le test, un script avec une
+introduction neutre et trois questions ouvertes.
+Puis relis-la en chercheur UX exigeant : liste, numérotées, les
+questions orientées ou hypothétiques et les seuils flous. Ne réécris
+pas la carte.
 ```
 
-Faites passer la tâche au volontaire (« Vous ne voulez plus jamais être refusé en caisse. Faites ce qu'il faut dans l'application. »). Taisez-vous, notez ses mots. Puis :
-
-```text
-Voici mes notes brutes du test : [notes]. Remplis une carte
-d'apprentissage : hypothèse testée, ce que nous avons fait, ce que nous
-avons observé (faits uniquement, avec les mots du participant), ce que
-nous en concluons et avec quel niveau de confiance, prochaine étape.
-N'ajoute aucune observation qui n'est pas dans mes notes.
-```
-
-Sortie attendue (avec des notes d'exemple) : [`sorties-attendues/06-test.md`](sorties-attendues/06-test.md).
+Choisissez à voix haute une ou deux remarques à intégrer. Sortie attendue : [`sorties-attendues/06-test.md`](sorties-attendues/06-test.md).
 
 ## Si la démo déraille
 
@@ -174,5 +167,5 @@ Sortie attendue (avec des notes d'exemple) : [`sorties-attendues/06-test.md`](so
 | L'IA compte les avis de Lyon comme des problèmes de l'app | Excellent : c'est le piège. Relancez : « Lesquels de ces avis concernent l'application elle-même ? » |
 | L'IA invente une citation | Encore mieux : montrez le Ctrl+F qui échoue, puis demandez la correction. |
 | Lovable est à court de quota | Basculez sur l'artifact Claude ou ouvrez `prototype/index.html`. |
-| Le volontaire réussit tout sans hésiter | Concluez honnêtement : utilisabilité plausible, valeur non prouvée (un collègue n'est pas un convive). |
-| Retard de plus de deux minutes | Sautez D6 en direct : montrez la carte d'apprentissage d'exemple. |
+| L'IA réécrit la carte au lieu de lister ses remarques | Montrez-le : « Je lui ai demandé des remarques, pas une réécriture. » La décision reste à l'humain. |
+| Retard de plus de deux minutes | Sautez D6 en direct : montrez la carte de test d'exemple. |
