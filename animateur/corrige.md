@@ -90,16 +90,20 @@ Proto-personas attendus : « la salariée hybride qui planifie sa semaine » (E1
 
 Carte d'hypothèse type : « Nous croyons que précommander dès la veille, avec la portion réservée, pour la salariée hybride, résoudra le problème de l'heure limite. Nous le saurons quand 4 testeurs sur 5 réserveront deux jours de leur semaine sans aide en moins de deux minutes et diront spontanément qu'ils l'utiliseraient. Risque principal : valeur (changer d'habitude) puis faisabilité (publication du menu à J-1). »
 
-## Exercice 4 · Prototype et test
+## Exercice 4 · Valider le concept (carte de test)
 
 Pas de corrigé unique. Critères de réussite :
 
-- trois écrans au plus, un seul parcours, cliquable ;
-- un script avec une tâche sans indice et des questions ouvertes ;
-- une carte d'apprentissage qui ne contient que des observations réellement notées, et une confiance **faible** assumée (un participant, qui n'est pas un convive) ;
-- une prochaine étape qui nomme un test plus solide (5 convives d'un site pilote, faux bouton « Précommander pour demain » dans l'app, test A/B sur un site).
+- l'hypothèse testée est la plus risquée de la carte de l'exercice 3, et la raison est écrite ;
+- le test est faisable à distance et cette semaine (entretiens en visio, prototype partagé par lien, faux bouton, sondage court), avec un public et un nombre de personnes ;
+- les seuils sont chiffrés et écrits avant le test (validée, invalidée, incertaine) ;
+- le script ne contient aucune question hypothétique (« Utiliseriez-vous… ? ») ni orientée ; il fait raconter un comportement passé ou réaliser une tâche ;
+- le public inclut au moins un segment absent des entretiens (équipes postées, équipe de nuit), ou la carte dit pourquoi pas ;
+- la relecture de l'IA est une liste de remarques numérotées ; le participant écrit lesquelles il retient et pourquoi il écarte les autres.
 
-Le prototype de référence est [`prototype-reference/index.html`](prototype-reference/index.html).
+Exemple de carte attendue pour la précommande dès la veille : cinq entretiens de 15 minutes en visio avec des salariés hybrides de S1 et deux techniciens de S3, prototype partagé par lien ; tâche « réservez vos déjeuners de mardi et jeudi » ; validée si au moins 4 sur 5 réservent sans aide en moins de deux minutes et décrivent un usage réel, invalidée si 2 ou moins ; ne dit rien de l'effet sur le gaspillage ni de la faisabilité du back-office (E5-06).
+
+**Optionnel · prototype.** Si le participant prototype : trois écrans au plus, un seul parcours qui permet la tâche du script. Le prototype de référence est [`prototype-reference/index.html`](prototype-reference/index.html).
 
 ## Les huit pièges, en détail
 

@@ -28,6 +28,7 @@ FICHIERS = [
     "usage-horaires.csv",
     "usage-jours.csv",
     "veille-concurrentielle.md",
+    "pack-complet.md",
 ]
 
 

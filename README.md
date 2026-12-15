@@ -64,19 +64,19 @@ Tous les livrables du module. Les pages HTML s'ouvrent sur GitHub Pages ; les fi
 
 | | |
 |---|---|
-| **Durée** | 2 h, dont 68 minutes de pratique individuelle |
+| **Durée** | 2 h, dont 71 minutes de pratique individuelle |
 | **Public** | PO, PM, Product Designers, Développeurs |
 | **Prérequis** | M4 Prompt Engineering |
 | **Objectif** | Mener une discovery produit augmentée par l'IA, de la collecte des signaux à la validation d'une opportunité, en gardant un regard critique sur ses résultats. |
 | **Outils** | Une offre gratuite ou un abonnement individuel suffit : ChatGPT (gratuit ou Plus, Codex inclus dans Plus), Claude (gratuit ou Pro, Claude Code inclus dans Pro), Cursor, Lovable (offre gratuite). |
-| **Format** | Présentiel ou à distance, 8 à 20 participants, test de concept en binôme |
+| **Format** | 100 % en ligne (visioconférence), 8 à 20 participants, en individuel |
 
 ## Ce que couvre le module
 
 1. **Recherche utilisateur augmentée** : synthèse d'entretiens, de verbatims et de tickets support, avec citations sourcées et vérifiées.
 2. **Analyse de signaux** : avis, tickets, données d'usage et veille concurrentielle, triangulation, séparation du ponctuel et du structurel.
 3. **Hypothèses, opportunités et personas** : arbre d'opportunités, priorisation ICE, proto-personas sourcés, cartes d'hypothèse.
-4. **Prototypage rapide et test de concept** : Lovable, Claude, ChatGPT, Cursor, Claude Code ou Codex, puis test en binôme et carte d'apprentissage.
+4. **Validation de concept et prototypage rapide** : carte de test faisable à distance, challengée par l'IA ; en option, prototype avec Lovable, Claude, ChatGPT, Cursor, Claude Code ou Codex.
 5. **Limites et biais** : huit biais rencontrés dans le jeu de données, cinq réflexes de vérification, l'humain au cœur de la décision.
 
 ## Contenu du dépôt
@@ -105,8 +105,8 @@ Tous les livrables du module. Les pages HTML s'ouvrent sur GitHub Pages ; les fi
 │   ├── guide-animateur.md              Liste de contrôle, déroulé détaillé, plans B
 │   ├── corrige.md                      Attendus par exercice et les huit pièges du jeu de données
 │   └── prototype-reference/index.html  Prototype de référence (plan B de l'exercice 4)
-├── outils/                             Scripts qui régénèrent les CSV, le pack et les données de l'explorateur
-└── assets/                             Logos Devoteam et Devoteam | LEAP
+├── outils/                             Scripts qui régénèrent les CSV, le pack, les données de l'explorateur et la vidéo
+└── assets/                             Logos, portraits illustrés (personnes/), vidéo de l'accueil (video/)
 ```
 
 ## Déroulé de la session
@@ -115,13 +115,14 @@ Tous les livrables du module. Les pages HTML s'ouvrent sur GitHub Pages ; les fi
 |--------|-------|----------|
 | 00:00 | 10 min | Ouverture : pourquoi la discovery, ce que l'IA change, le cas Tablée |
 | 00:10 | 15 min | Exposé : les quatre temps de la discovery augmentée, outils, limites et biais |
-| 00:25 | 12 min | Démo de bout en bout : « la note de l'application chute », des avis bruts au concept testé |
+| 00:25 | 12 min | Démo de bout en bout : « la note de l'application chute », des avis bruts au concept prêt à tester |
 | 00:37 | 3 min | Étape 1 · Ouvrir son outil et charger les données |
-| 00:40 | 15 min | Étape 2 · Exercice 1 · Synthèse de la recherche utilisateur |
-| 00:55 | 15 min | Étape 3 · Exercice 2 · Analyse et triangulation des signaux |
-| 01:10 | 15 min | Étape 4 · Exercice 3 · Opportunités, hypothèses et proto-personas |
-| 01:25 | 20 min | Étape 5 · Exercice 4 · Prototyper le concept et le tester en binôme |
-| 01:45 | 15 min | Bilan : restitutions, les pièges du jeu de données, questions pour ancrer |
+| 00:40 | 18 min | Étape 2 · Exercice 1 · Synthèse de la recherche utilisateur |
+| 00:58 | 18 min | Étape 3 · Exercice 2 · Analyse et triangulation des signaux |
+| 01:16 | 18 min | Étape 4 · Exercice 3 · Opportunités, hypothèses et proto-personas |
+| 01:34 | 14 min | Étape 5 · Exercice 4 · Valider le concept : carte de test challengée par l'IA |
+| 01:48 | 12 min | Bilan : restitutions dans le chat, les pièges du jeu de données, le passage au delivery |
+| Après | optionnel | Pour aller plus loin : prototyper le concept (guide, section optionnelle) |
 
 ## Animer la session
 
